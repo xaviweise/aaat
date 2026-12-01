@@ -57,7 +57,7 @@ The boundary conditions become $H(T, q) = -b\,q$ (terminal liquidation cost) and
 
 ### The HJB equation and optimal placement
 
-Let $\Phi(t,q) \equiv -J(t,q)$ denote the minimised disutility ($\Phi > 0$, related to $H$ by $\Phi = e^{-\gamma H}$). Applying Bellman's principle over $[t, t+dt]$ and taking $dt \to 0$, the **Hamilton–Jacobi–Bellman equation** for $\Phi$ is:
+Let $\Phi(t,q) \equiv -J(t,q)$ denote the minimised disutility ($\Phi > 0$, related to $H$ by $\Phi = e^{-\gamma H}$). The state $q_t$ has no diffusive component — it only changes at fill times — so this is an instance of the pure point-process HJB equation of chapter {ref}`stochastic_optimal_control` ({ref}`sec:hjb`), with a single event type (a fill, intensity $\lambda(\delta_t)$) and jump $\Delta = -1$. Applying Bellman's principle over $[t, t+dt]$ and taking $dt \to 0$, the **Hamilton–Jacobi–Bellman equation** for $\Phi$ is:
 
 $$0 = \partial_t \Phi + \min_{\delta \geq 0}\; Ae^{-k\delta}\!\left[e^{-\gamma\delta}\Phi(t,q-1) - \Phi(t,q)\right]$$
 

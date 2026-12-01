@@ -7,7 +7,7 @@ Stochastic optimal control (SOC) is the mathematical theory of making sequential
 
 The mathematical tools developed in this chapter provide the foundation for two distinct classes of trading problems addressed later in this book: *optimal execution scheduling* (chapter {ref}`optimal_execution`) and *optimal market making* (chapter {ref}`optimal_market_making`). In the execution problem, the agent must liquidate an inventory at minimum expected cost while controlling timing risk; the state is the remaining inventory and the control is the trading rate. In the market making problem, the agent must quote bid and ask prices dynamically to maximise expected profit while managing inventory risk; the state is the inventory and the control is the spread quoted around the mid-price. Despite the different economic contexts, both problems share the same mathematical structure: a stochastic dynamical system, a cost functional, and a backward equation — the Bellman equation in discrete time, or the Hamilton–Jacobi–Bellman equation in continuous time — that determines the value of the optimal policy at each state and time.
 
-The chapter is organised as follows. We begin with *discrete-time dynamic programming* ({ref}`sec:soc_dp`), which introduces Bellman's principle of optimality and the backward induction algorithm in the simplest setting. We then extend to *continuous-time* control ({ref}`sec:hjb`), where the state follows a stochastic differential equation and the optimal value function satisfies the Hamilton–Jacobi–Bellman (HJB) partial differential equation. We next present the *variational approach* ({ref}`sec:el`), which simplifies the optimisation to an ordinary differential equation when the stochastic noise enters the cost functional only through the trajectory of the state — a structure that appears in the Almgren–Chriss model. Finally, we derive the *Linear–Quadratic Stochastic Control* (LQSC) framework ({ref}`sec:lqsc`), which yields closed-form solutions via Riccati equations and is the method of choice for execution and market making problems with quadratic cost structures.
+The chapter is organised as follows. We begin with *discrete-time dynamic programming* ({ref}`sec:soc_dp`), which introduces Bellman's principle of optimality and the backward induction algorithm in the simplest setting, together with the *action-value function* that underlies model-free reinforcement-learning methods such as Q-learning, used later in chapter {ref}`execution_tactics`. We then extend to *continuous-time* control ({ref}`sec:hjb`), where the state follows a stochastic differential equation and the optimal value function satisfies the Hamilton–Jacobi–Bellman (HJB) partial differential equation; we also extend the HJB equation itself to state dynamics driven by controlled jump and point processes, the structure underlying both the market-making and the order-placement problems treated later in the book. Finally, we derive the *Linear–Quadratic Stochastic Control* (LQSC) framework ({ref}`sec:lqsc`), which yields closed-form solutions via Riccati equations and is the method of choice for execution and market making problems with quadratic cost structures.
 
 (sec:soc_dp)=
 ## Dynamic programming in discrete time
@@ -49,6 +49,28 @@ $$\boxed{V_k(x) = \min_{u \in \mathcal{U}(x)} \mathbb{E}_{w_k}\left[c_k(x, u) + 
 with $V_N(x) = \psi(x)$. This is the **Bellman equation** (or *dynamic programming equation*). It reduces the optimisation over sequences of controls into a sequence of single-step optimisations, each requiring only the value function at the next step. The optimal policy at step $k$ is recovered from the minimiser:
 
 $$\pi_k^*(x) = \arg\min_{u \in \mathcal{U}(x)} \mathbb{E}_{w_k}\left[c_k(x, u) + V_{k+1}(f_k(x, u, w_k))\right]$$
+
+### The action-value function and model-free control
+
+The Bellman equation evaluates every candidate control $u$ at state $x$ and keeps the best one, but it does so implicitly: the minimisation and the evaluation happen in the same step, so nothing in the formula names "the cost of committing to control $u$ specifically" as an object in its own right. It is useful to separate the two by defining the **action-value function** (or $Q$**-function**) $Q_k(x, u)$ as the expected cost of applying control $u$ in state $x$ at time $k$, and then following the optimal policy from then on:
+
+$$Q_k(x, u) = c_k(x, u) + \mathbb{E}_{w_k}\left[V_{k+1}(f_k(x, u, w_k))\right]$$
+
+Comparing with the Bellman equation and its minimiser above, the value function and the optimal policy are both recovered from $Q_k$ by a simple minimisation over the second argument, with no reference to $f_k$, $c_k$, or $w_k$ needed at that point:
+
+$$V_k(x) = \min_{u \in \mathcal{U}(x)} Q_k(x, u), \qquad \pi_k^*(x) = \arg\min_{u \in \mathcal{U}(x)} Q_k(x, u)$$
+
+This looks like a purely notational repackaging — $Q_k$ is, after all, defined directly in terms of $V_{k+1}$ — but it isolates a distinction that matters a great deal in practice. Computing $Q_k$ from its definition, as the backward induction algorithm does, requires knowing the transition function $f_k$, the cost $c_k$, and the full distribution of the disturbance $w_k$, precisely enough to evaluate the expectation for every state and every candidate control. In several of the trading problems this book is concerned with — the rate at which resting limit orders are filled as a function of queue position and quoted depth, the price impact of a given order, the arrival process of client flow in response to a quoted spread — this model is only ever an approximation, is itself estimated from data with uncertainty, or is too intricate to integrate over in closed form. The $Q$-function reformulation matters because it admits an estimation procedure that never requires writing down $f_k$ or $w_k$'s distribution explicitly: it can be learned directly from *observed transitions*.
+
+To see why, rewrite the defining relation for $Q_k$ in **sample form**. Suppose a single transition $(x_k, u_k, c_k, x_{k+1})$ has been observed — the state and control at step $k$, the cost actually incurred, and the state that actually resulted — rather than computed from the model. Then $c_k + \min_{u'} Q_{k+1}(x_{k+1}, u')$ is one (noisy) sample of the quantity that the right-hand side of the Bellman equation would have computed in expectation over $w_k$. Treating it as such, it can be blended into a running estimate of $Q_k(x_k, u_k)$ by a stochastic-approximation update:
+
+$$Q_k(x_k, u_k) \; \leftarrow \; Q_k(x_k, u_k) + \alpha \Big[\, c_k(x_k, u_k) + \min_{u'} Q_{k+1}(x_{k+1}, u') \; - \; Q_k(x_k, u_k) \Big]$$
+
+where $\alpha \in (0, 1]$ is a learning rate and the bracketed quantity is known as the **temporal-difference error**: the discrepancy between the current estimate of $Q_k(x_k, u_k)$ and the one-sample update implied by what was just observed. Repeating this update across many observed, or simulated, transitions drives $Q_k$ towards the true solution of the Bellman equation — without the learner ever needing to know $f_k$ or the law of $w_k$, only to generate or observe transitions through them. This is **Q-learning**, the canonical model-free reinforcement-learning algorithm, and the $Q_k$ defined above is exactly the object it estimates. (The literature on reinforcement learning is usually phrased as *reward* maximisation rather than *cost* minimisation, so $\max_{a'}$ appears there where $\min_{u'}$ appears here; the two conventions are related by the sign flip $c_k \leftrightarrow -r_k$, and $x, u$ there are usually written $s, a$ — state and action.)
+
+The finite-horizon, time-indexed formulation used throughout this chapter also has an infinite-horizon, stationary counterpart that is more common in the reinforcement-learning literature: a constant per-step cost structure, no fixed terminal time $N$, and a **discount factor** $\rho \in (0, 1)$ applied to future costs so that the infinite sum stays finite. In that setting the optimal policy no longer depends on calendar time, only on the current state, so the time index $k$ drops and the relations above become $V(x) = \min_u Q(x, u)$ and $Q(x, u) = c(x, u) + \rho\, \mathbb{E}_w\left[V(f(x, u, w))\right]$, with the same sample-based update as before.
+
+When the state or control space is too large to tabulate $Q_k(x, u)$ explicitly for every pair — as happens quickly once the state is augmented with order-book or order-flow features beyond the handful of variables used in the closed-form models of this chapter — $Q_k$ is instead approximated by a parametric function $Q_{k, \theta}(x, u)$, such as a neural network with weights $\theta$, fitted by minimising the squared temporal-difference error over a batch of observed transitions. This is the **Deep Q-Network (DQN)** approach. Chapter {ref}`execution_tactics` ({ref}`sec:tact_rl`) applies exactly this machinery — tabular Q-learning and DQN — to the order-placement problem, as a model-free alternative to the HJB-based solution derived earlier in that same chapter, precisely for the case where the Poisson fill-rate model that the HJB solution rests on is judged too restrictive to capture the fill dynamics actually observed in the data.
 
 ### Backward induction algorithm
 
@@ -119,6 +141,40 @@ $$-\frac{\partial J}{\partial t} = \min_{u \in \mathcal{U}} \left[c(t, x, u) + \
 
 where $\nabla_x J$ is the gradient vector and $\nabla_{xx}^2 J$ is the Hessian matrix of $J$ with respect to $x$.
 
+### HJB for jump and point-process dynamics
+
+The derivation above assumes the state evolves continuously, driven only by a Wiener process. Several of the trading problems this book addresses instead have a state that changes through discrete *events* — a client order arriving and being filled, a resting limit order being executed — each of which moves the state by a finite amount at a random time, rather than diffusing continuously. The market maker's inventory in chapter {ref}`optimal_market_making` and the remaining quantity of a working limit order in chapter {ref}`execution_tactics` are both of this kind: between fills, nothing happens to them at all. Extending the derivation above to this setting requires only one new ingredient: the counting-process generalisation of Itô's lemma from chapter {ref}`stochastic_calculus` ({ref}`itos_lemma_jumps`), used in place of the diffusion-only Itô's lemma ({ref}`itos_lemma`) used earlier in this section.
+
+Consider a state that follows a jump-diffusion:
+
+$$dX_t = \mu(X_{t^-}, u_t, t)\,dt + \sigma(X_{t^-}, t)\,dW_t + \Delta(X_{t^-}, u_t, t)\, dN_t$$
+
+where $N_t$ is a point process whose **intensity is controlled**: $\mathbb{P}(dN_t = 1 \mid X_{t^-} = x, u_t = u) = \lambda(x, u, t)\,dt$, and each jump moves the state by $\Delta(x, u, t)$ — a quantity that, as in the market-making application below, may itself depend on both the pre-jump state and the control in force at the moment of the jump. (The jump-diffusion processes of chapter {ref}`stochastic_calculus` allow the jump size to be random as well; nothing in the argument below changes if $\Delta$ is replaced by its conditional expectation given that a jump occurs, so we keep it deterministic here for readability, matching every trading application in this book.) Applying the jump-Itô's lemma to $J(t+dt, X_{t+dt})$ in place of the purely diffusive expansion used earlier:
+
+$$dJ(X_t, t) = \left(\frac{\partial J}{\partial t} + \mu\,\frac{\partial J}{\partial x} + \frac{1}{2}\sigma^2\,\frac{\partial^2 J}{\partial x^2}\right) dt + \sigma\,\frac{\partial J}{\partial x}\,dW_t + \Big[J\big(t, X_{t^-}+\Delta(X_{t^-}, u_t, t)\big) - J(t, X_{t^-})\Big]\, dN_t$$
+
+The last term fires only at the instants a jump occurs, and adds the *finite* change in $J$ that the jump causes — not an infinitesimal derivative, since the state moves by a non-infinitesimal amount $\Delta$ when it moves at all. Taking expectations over $[t, t+dt]$ as before, now using $\mathbb{E}[dN_t \mid X_t = x, u_t = u] = \lambda(x, u, t)\,dt$ in place of $\mathbb{E}[dW_t] = 0$:
+
+$$\mathbb{E}[J(t+dt, X_{t+dt}) \mid X_t = x] = J(t,x) + \left(\frac{\partial J}{\partial t} + \mu\frac{\partial J}{\partial x} + \frac{1}{2}\sigma^2\frac{\partial^2 J}{\partial x^2} + \lambda(x,u,t)\Big[J(t, x+\Delta(x,u,t)) - J(t,x)\Big]\right) dt$$
+
+Substituting into the Bellman principle exactly as before and rearranging gives the **HJB equation for jump-diffusion dynamics**:
+
+$$\boxed{-\frac{\partial J}{\partial t} = \min_{u \in \mathcal{U}} \left[c(t,x,u) + \mu(x,u,t)\frac{\partial J}{\partial x} + \frac{1}{2}\sigma^2(x,t)\frac{\partial^2 J}{\partial x^2} + \lambda(x,u,t)\Big(J\big(t,x+\Delta(x,u,t)\big) - J(t,x)\Big)\right]}$$
+
+with the same terminal condition $J(T,x) = \psi(x)$ as before. The new term has a direct reading: $\lambda(x,u,t)\,dt$ is the probability that an event occurs in the next instant, and $J(t,x+\Delta)-J(t,x)$ is the finite change in value that the event causes; their product is the *expected instantaneous change in value due to jumps*, playing exactly the role that the second-order diffusion term $\frac{1}{2}\sigma^2\partial_{xx}J$ plays for continuous noise. Where the diffusion term is unaffected by the control in the setting of this chapter (we assumed $\sigma$ does not depend on $u$), the jump term typically *is* controlled, often through the intensity $\lambda(x,u,t)$ alone: in a market-making or order-placement context, quoting a smaller spread or posting at a shallower depth does not change how large a fill is, but it does change how likely a fill is to arrive.
+
+When several types of event can occur — as when a market maker can be filled on either the bid or the ask, each a separately controlled point process — the single jump term generalises to a sum over event types $i = 1, \ldots, m$, each with its own control-dependent intensity $\lambda_i(x,u,t)$ and state change $\Delta_i(x,u,t)$:
+
+$$-\frac{\partial J}{\partial t} = \min_{u \in \mathcal{U}} \left[c(t,x,u) + \mu(x,u,t)\frac{\partial J}{\partial x} + \frac{1}{2}\sigma^2(x,t)\frac{\partial^2 J}{\partial x^2} + \sum_{i=1}^m \lambda_i(x,u,t)\Big(J\big(t,x+\Delta_i(x,u,t)\big) - J(t,x)\Big)\right]$$
+
+**Pure point-process control.** Several of the applications in this book — the single-order placement problem of chapter {ref}`execution_tactics` ({ref}`sec:tact_single`) in particular — have no diffusive component in the controlled state at all: between fills, the state simply does not move ($\mu = \sigma = 0$), and the entire HJB equation reduces to
+
+$$-\frac{\partial J}{\partial t} = \min_{u \in \mathcal{U}} \left[c(t,x,u) + \lambda(x,u,t)\Big(J\big(t,x+\Delta(x,u,t)\big) - J(t,x)\Big)\right]$$
+
+a first-order equation (in fact, for a finite state space such as a remaining order quantity, a system of ordinary differential equations indexed by the discrete state) rather than a second-order one, since there is no diffusion term left to contribute a second derivative.
+
+Both chapter {ref}`execution_tactics` and chapter {ref}`optimal_market_making` work with this jump-driven HJB structure — the former in the pure point-process form above, for a single working order, the latter in the mixed jump-diffusion form (a diffusing mid-price together with jump-driven inventory and cash) for a market maker quoting continuously on both sides. Both pose the problem as the maximisation of an expected utility ($\sup$ over controls of the expectation of a utility of terminal wealth) rather than the minimisation of an expected cost as used throughout this chapter; the same Bellman-principle argument applies unchanged to that formulation, with $\min \to \max$, $c(t,x,u) \to$ minus the running reward, and $\mathcal{U}$ now typically a quoted spread or depth rather than a trading rate. Both chapters also apply a further change of variables — an exponential (CARA) transform of the value function — before solving the resulting equation; this simplifies the algebra of the control optimisation that follows but does not change the mechanism derived here.
+
 ### Terminal conditions and boundary conditions
 
 The HJB equation is solved backwards from the terminal condition $J(T, x) = \psi(x)$, which encodes the terminal cost at the end of the horizon. For execution problems, the most common terminal cost is a large penalty for failing to liquidate the full position:
@@ -138,64 +194,6 @@ where $\mu^* = \mu(x, u^*(t,x), t)$ and $c^* = c(t, x, u^*(t,x))$ are the optima
 $$J(t, x) = \mathbb{E}\left[\int_t^T e^{-r(s-t)} c^*(s, X_s) \, ds + e^{-r(T-t)}\psi(X_T) \,\Bigg|\, X_t = x\right]$$
 
 This confirms the probabilistic interpretation of the value function and provides a Monte Carlo method for computing $J$ numerically when the PDE is not analytically tractable.
-
-(sec:el)=
-## The variational approach
-
-### Calculus of variations
-
-The calculus of variations studies functionals — real-valued functions whose argument is itself a function — and asks: for what function is a given functional minimised or maximised? In the control problems of interest, the functional is the expected total cost and the unknown is the trajectory of the state variable.
-
-Consider minimising the functional
-
-$$\mathcal{F}[x] = \int_0^T L(t, x_t, \dot{x}_t) \, dt$$
-
-over smooth trajectories $x: [0, T] \to \mathbb{R}$ subject to fixed boundary conditions $x(0) = x_0$ and $x(T) = x_T$. The integrand $L(t, x, \dot{x})$ is called the *Lagrangian*. The trajectory $x^*$ that extremises $\mathcal{F}$ satisfies the **Euler–Lagrange equation**:
-
-$$\frac{\partial L}{\partial x} - \frac{d}{dt}\frac{\partial L}{\partial \dot{x}} = 0$$
-
-This is a second-order ordinary differential equation for $x_t$, solved subject to the two boundary conditions.
-
-The variational approach applies directly to stochastic optimal control problems in which the noise enters the cost functional only through the trajectory of the state — not through the control variable itself. This occurs in the Almgren–Chriss model, where:
-- the *expected* implementation shortfall depends deterministically on the trajectory $\{x_t\}$,
-- the *variance* of implementation shortfall depends deterministically on $\{x_t\}$,
-- the mean–variance objective is therefore a deterministic functional of the state trajectory.
-
-In such cases, the stochastic optimisation reduces to a deterministic variational problem.
-
-### Euler–Lagrange equation for execution
-
-In the Almgren–Chriss model (derived in detail in chapter {ref}`optimal_execution`), the Lagrangian takes the form
-
-$$L(x, \dot{x}) = \eta \dot{x}^2 + \lambda \sigma^2 x^2$$
-
-where $\eta > 0$ is the temporary market impact coefficient, $\sigma$ is the price volatility, and $\lambda \geq 0$ is the risk-aversion parameter. The Euler–Lagrange equation gives:
-
-$$\frac{\partial L}{\partial x} - \frac{d}{dt}\frac{\partial L}{\partial \dot{x}} = 2\lambda\sigma^2 x - 2\eta \ddot{x} = 0$$
-
-equivalently,
-
-$$\ddot{x} = \kappa^2 x, \quad \kappa \equiv \sqrt{\frac{\lambda \sigma^2}{\eta}}$$
-
-This is a second-order linear ODE with constant coefficients. The general solution is:
-
-$$x_t = A \sinh(\kappa t) + B \cosh(\kappa t)$$
-
-where $A$ and $B$ are determined by the boundary conditions $x_0 = X$ (initial inventory) and $x_T = 0$ (complete liquidation). This yields the unique optimal trajectory:
-
-$$x_t^* = X \, \frac{\sinh(\kappa(T-t))}{\sinh(\kappa T)}$$
-
-The parameter $\kappa$ controls the shape of the trajectory: for $\kappa \to 0$ (risk-neutral, $\lambda \to 0$), the trajectory reduces to a linear decrease $x_t^* = X(1 - t/T)$ — the TWAP schedule. For large $\kappa$ (highly risk-averse), the trajectory front-loads aggressively, liquidating most of the position early and leaving only a small residual towards the end.
-
-### Hyperbolic solution structure
-
-The hyperbolic sine and cosine functions that appear in the solution have a natural interpretation. Define the half-life $\tau^* = 1/\kappa$ as the characteristic time over which the optimal strategy departs significantly from the risk-neutral uniform schedule. For $T \ll \tau^*$ (short horizon relative to the risk-aversion scale), the solution is approximately linear: $x_t^* \approx X(1 - t/T)$. For $T \gg \tau^*$, the solution approximates an exponential decay in the early portion, then abruptly falls to zero near $T$.
-
-The trading rate is
-
-$$v_t^* = -\dot{x}_t^* = \kappa X \, \frac{\cosh(\kappa(T-t))}{\sinh(\kappa T)}$$
-
-This is a decreasing function of time: the optimal strategy sells most aggressively at time $t = 0$ and slows down as the horizon approaches — front-loading to reduce exposure to price risk from holding a large unexecuted inventory, at the cost of higher early market impact.
 
 (sec:lqsc)=
 ## Linear–Quadratic Stochastic Control
@@ -293,12 +291,10 @@ More precisely, in the VWAP problem (chapter {ref}`optimal_execution`), the stat
 
 1. Consider a one-dimensional control problem with dynamics $x_{k+1} = x_k - u_k$ (deterministic), cost $\sum_{k=0}^{N-1} u_k^2 + \lambda x_k^2$, and terminal cost $\psi(x_N) = A x_N^2$ with $A \to \infty$ (complete liquidation). Apply the LQSC backward recursion to find the optimal control $u_k^*(x)$ for $N = 3$ steps and $\lambda = 0$. Verify that the result is the equal-slicing TWAP schedule.
 
-2. Derive the Euler–Lagrange equation for the Lagrangian $L(x, \dot{x}) = \frac{\dot{x}^2}{f(t)} + \lambda g(t) x^2$, where $f(t)$ and $g(t)$ are positive functions of time. Show that the resulting ODE reduces to the Almgren–Chriss equation when $f(t) = \eta$ and $g(t) = \sigma^2$ are constants.
+2. Consider the HJB equation for a one-dimensional stochastic control problem with $dX_t = u_t \, dt + \sigma \, dW_t$, running cost $c(x, u) = u^2$ and terminal cost $\psi(x) = \lambda x^2$. Postulate $J(t, x) = a(t) x^2 + b(t)$ and derive the ODEs for $a(t)$ and $b(t)$ by substituting into the HJB equation. Solve for $a(t)$ and identify the optimal feedback control $u^*(t, x)$.
 
-3. Consider the HJB equation for a one-dimensional stochastic control problem with $dX_t = u_t \, dt + \sigma \, dW_t$, running cost $c(x, u) = u^2$ and terminal cost $\psi(x) = \lambda x^2$. Postulate $J(t, x) = a(t) x^2 + b(t)$ and derive the ODEs for $a(t)$ and $b(t)$ by substituting into the HJB equation. Solve for $a(t)$ and identify the optimal feedback control $u^*(t, x)$.
+3. In the LQSC framework with scalar state, let $A = 1$, $B = 1$, $Q = 0$, $R = \eta$, and terminal condition $P_N = A_{\text{term}}$. Write the Riccati recursion and solve it exactly for $N = 1$ and $N = 2$. What is the optimal control $u_0^*$ in each case given $x_0 = X$?
 
-4. In the LQSC framework with scalar state, let $A = 1$, $B = 1$, $Q = 0$, $R = \eta$, and terminal condition $P_N = A_{\text{term}}$. Write the Riccati recursion and solve it exactly for $N = 1$ and $N = 2$. What is the optimal control $u_0^*$ in each case given $x_0 = X$?
+4. Explain why the certainty-equivalence principle holds in LQSC: the optimal feedback gains are the same as in the deterministic version of the problem, regardless of the noise level $\sigma$. What structural property of the problem — linearity of dynamics, quadratic cost, Gaussian noise — is responsible for this? Would certainty equivalence still hold if the cost function were $|u_t|$ instead of $u_t^2$?
 
-5. Explain why the certainty-equivalence principle holds in LQSC: the optimal feedback gains are the same as in the deterministic version of the problem, regardless of the noise level $\sigma$. What structural property of the problem — linearity of dynamics, quadratic cost, Gaussian noise — is responsible for this? Would certainty equivalence still hold if the cost function were $|u_t|$ instead of $u_t^2$?
-
-6. Write the HJB equation for the following problem: a market maker holds inventory $q_t$ and quotes a spread of $\delta_t$ around the mid-price $S_t$. Trades arrive from clients at a Poisson rate $\lambda(\delta_t)$ (decreasing in $\delta_t$), and each trade changes the inventory by $\pm 1$. The price $S_t$ follows a Brownian motion with volatility $\sigma$. The market maker maximises expected profit $\mathbb{E}[\int_0^T \delta_t \lambda(\delta_t) dt - \phi q_T^2]$ where $\phi$ is an inventory penalty. Identify the state variables, the control, and the structure of the HJB equation, without solving it. (This problem is treated in chapter {ref}`optimal_market_making`.)
+5. Write the HJB equation for the following problem: a market maker holds inventory $q_t$ and quotes a spread of $\delta_t$ around the mid-price $S_t$. Trades arrive from clients at a Poisson rate $\lambda(\delta_t)$ (decreasing in $\delta_t$), and each trade changes the inventory by $\pm 1$. The price $S_t$ follows a Brownian motion with volatility $\sigma$. The market maker maximises expected profit $\mathbb{E}[\int_0^T \delta_t \lambda(\delta_t) dt - \phi q_T^2]$ where $\phi$ is an inventory penalty. Identify the state variables, the control, and the structure of the HJB equation, without solving it. (This problem is treated in chapter {ref}`optimal_market_making`.)

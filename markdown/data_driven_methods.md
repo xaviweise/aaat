@@ -350,7 +350,7 @@ The bracketed term is the **temporal-difference (TD) error** between the current
 
 $$\nabla_\theta J(\theta) = \mathbb{E}_{\pi_\theta}\!\left[\nabla_\theta\log\pi_\theta(a\mid s)\cdot Q^{\pi_\theta}(s,a)\right]$$
 
-which can be estimated from sampled trajectories without knowledge of $P$. **Actor-critic** methods combine a parameterised policy (the actor) with a learned value function (the critic) to reduce the variance of the policy gradient estimator, using the advantage $A^\pi(s,a) = Q^\pi(s,a) - V^\pi(s)$ instead of $Q^\pi$ as the learning signal. RL provides the theoretical basis for applications in market making and optimal execution, where a trading agent must take sequential decisions under uncertainty about the order flow and market impact.
+which can be estimated from sampled trajectories without knowledge of $P$. **Actor-critic** methods combine a parameterised policy (the actor) with a learned value function (the critic) to reduce the variance of the policy gradient estimator, using the advantage $A^\pi(s,a) = Q^\pi(s,a) - V^\pi(s)$ instead of $Q^\pi$ as the learning signal. RL provides the theoretical basis for the applications developed later in this book: order-placement tactics (chapter {ref}`execution_tactics`, {ref}`sec:tact_rl`), execution-scheduling policies (chapter {ref}`optimal_execution`, {ref}`sec:exec_rl`), and market making (chapter {ref}`optimal_market_making`), in each of which a trading agent must take sequential decisions under uncertainty about the order flow and market impact.
 
 ## Exercises
 

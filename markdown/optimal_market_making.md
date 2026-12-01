@@ -192,7 +192,7 @@ Substituting the ansatz into the HJB equation (see chapter {ref}`stochastic_opti
 
 $$\frac{1}{2}\mathrm{tr}\bigl(\boldsymbol{\Sigma}\boldsymbol{\Sigma}^T \nabla^2_\mathbf{s} V\bigr) = V\cdot\frac{\gamma^2}{2}\,\mathbf{q}^T\boldsymbol{\Gamma}\mathbf{q}$$
 
-For each instrument $i$, a bid arrival (buy order) transforms the state by $x \to x - (s^i - \delta^{b,i})$ and $q^i \to q^i + 1$, so the change in $V$ is:
+The inventory and cash components of the state jump rather than diffuse, so the remaining terms of the HJB equation come from the jump-process extension derived in that same section: each of the $2d$ order flows (bid and ask, for each of the $d$ instruments) is a separately controlled point process contributing its own $\lambda_i(x,u,t)\bigl(V(t,x+\Delta_i(x,u,t)) - V(t,x,\mathbf{q},\mathbf{s})\bigr)$ term, with the jump $\Delta_i$ itself a function of the quoted depth because it moves both inventory and cash together. For each instrument $i$, a bid arrival (buy order) transforms the state by $x \to x - (s^i - \delta^{b,i})$ and $q^i \to q^i + 1$, so the change in $V$ is:
 
 $$V(t, x-(s^i-\delta^{b,i}), \mathbf{q}+\mathbf{e}_i, \mathbf{s}) = V \cdot e^{-\gamma\bigl(\delta^{b,i} + \Delta^+_i u\bigr)}$$
 

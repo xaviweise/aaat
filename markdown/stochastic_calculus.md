@@ -1427,6 +1427,7 @@ $$dJ_t = Y \, dN_t$$
 
 with $P(dN_t = 1) = \lambda dt$.
 
+(itos_lemma_jumps)=
 **Ito's Lemma with Jumps**
 
 To analyze functions of jump diffusion processes, we need to extend the classical Ito's lemma to account for jumps. The Ito's lemma with jumps provides a framework for calculating the differential of a function applied to a process that includes both continuous and jump components.

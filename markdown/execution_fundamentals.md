@@ -43,7 +43,7 @@ When executing a large order, a trader incurs a variety of costs beyond the nomi
 
 - **Spreads**: the bid-ask spread is the implicit cost of consuming liquidity. A market order to buy executes at the ask price, which exceeds the theoretical fair-value mid-price by half the spread. The spread compensates market makers for inventory risk and adverse selection, and is directly related to the instrument's liquidity.
 
-- **Delay cost**: the cost arising from the gap between the time a trading decision is made ($t_d$, at price $p_d$) and the time the first order reaches the market ($t_a$, at price $p_a$). During this interval, driven by processing latency and order routing, prices may move adversely.
+- **Delay cost**: the cost arising from the gap between the time a trading decision is made ($t_d$, at mid-price $m_{t_d}$) and the time the first order reaches the market ($t_a$, at mid-price $m_{t_a}$). During this interval, driven by processing latency and order routing, prices may move adversely.
 
 - **Market impact**: adverse price movements caused by the trader's own orders. Market impact arises because large orders reveal information about trading intent and consume the available liquidity at favorable prices, forcing subsequent executions to occur at progressively worse levels.
 
@@ -56,7 +56,7 @@ The following figure illustrates the relationship between these cost components 
 ```{figure} figures/exec_cost_timeline.png
 :name: fig:exec_cost_timeline
 :width: 9in
-Transaction cost components along the execution timeline of a buy order. At decision time $t_d$ the trader decides to buy at mid-price $p_d$. Delay cost arises from price movement between $t_d$ and arrival time $t_a$. Price risk captures the stochastic movement of the mid-price during the execution window. The spread is the half-width between the mid and the best ask. Market impact lifts the execution price $p_{exec}$ above the ask due to the order's own price pressure.
+Transaction cost components along the execution timeline of a buy order. Let $m_t$ denote the mid-price at time $t$, and $p_{exec}$ the realized trade price. At decision time $t_d$ the trader decides to buy at mid-price $m_{t_d}$. Delay cost, measured at arrival time $t_a$, is the move in mid-price from $m_{t_d}$ to $m_{t_a}$. The remaining components are measured at execution time $t_{exec}$ and stack from $m_{t_a}$ up to the trade price: price risk is the move in mid-price from $m_{t_a}$ to $m_{t_{exec}}$; the spread is the half-spread paid crossing from the execution-time mid-price $m_{t_{exec}}$ to the best ask; and market impact lifts the trade price $p_{exec}$ above the ask due to the order's own price pressure.
 ```
 
 ### Market impact
@@ -98,12 +98,12 @@ The fundamental trade-off in execution design arises from the opposing effects o
 - **Market impact** is larger when the execution is compressed into a shorter time window, because each child order must consume more of the available liquidity per unit of time.
 - **Timing risk** is larger when the execution is spread over a longer time window, because the unexecuted portion is exposed to price uncertainty for a longer period.
 
-The resulting *efficient trading frontier* (introduced by Almgren and Chriss {cite:p}`almgren2000optimal` and popularized in practice by Kissell {cite:p}`kissell2014science`) traces the Pareto-optimal set of strategies in the (timing risk, market impact) plane, as illustrated in {numref}`fig:exec_frontier`. Any execution strategy that is simultaneously minimum-impact and minimum-risk is impossible. Strategies that lie above and to the right of the frontier—such as point D in the figure—are dominated: there exists a better strategy for the same level of risk.
+The resulting *efficient trading frontier* (introduced by Almgren and Chriss {cite:p}`almgren2000optimal` and popularized in practice by Kissell {cite:p}`kissell2014science`) traces the Pareto-optimal set of strategies in the (timing risk, market impact) plane, as illustrated in {numref}`fig:exec_frontier`. Any execution strategy that is simultaneously minimum-impact and minimum-risk is impossible. Strategies that lie above the frontier—such as point D in the figure—are dominated: there exists a strategy on the frontier with the same level of risk and strictly lower cost. Strategies below the frontier are infeasible: no execution can achieve lower cost without accepting more risk, or lower risk without accepting more cost.
 
 ```{figure} figures/exec_efficient_frontier.png
 :name: fig:exec_frontier
 :width: 7in
-The efficient trading frontier in the market impact–timing risk plane {cite:p}`almgren2000optimal` {cite:p}`kissell2014science`. Point A (high impact, low risk) corresponds to aggressive, fast execution. Point C (low impact, high risk) corresponds to passive, slow execution. Point B lies on the frontier at an intermediate position. Point D lies above the frontier: it is a dominated strategy for which a lower-cost, lower-risk alternative exists.
+The efficient trading frontier in the market impact–timing risk plane {cite:p}`almgren2000optimal` {cite:p}`kissell2014science`. Point A (high impact, low risk) corresponds to aggressive, fast execution. Point C (low impact, high risk) corresponds to passive, slow execution. Point B lies on the frontier at an intermediate position. The shaded region below the frontier is infeasible: no strategy can achieve a lower cost for a given risk, or a lower risk for a given cost, than the frontier allows. The region above the frontier is feasible but dominated: point D has the same risk as B but strictly higher cost, so B is strictly preferable to D.
 ```
 
 The optimal position on the frontier depends on the **risk tolerance** of the trader. A risk-neutral trader who cares only about expected cost minimizes market impact by spreading the execution uniformly over the allowed window. A risk-averse trader accepts higher expected cost in exchange for lower variance—executing more aggressively early to avoid adverse price drift. The Almgren-Chriss framework, derived in chapter {ref}`optimal_execution`, formalizes this trade-off and produces optimal execution schedules parameterized by a risk aversion coefficient $\lambda$.
