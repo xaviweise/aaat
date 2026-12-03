@@ -600,7 +600,7 @@ $$ C_{t}(0) = \mathbb{E}_0[ e^{-r(T-t)}f(S_T)] = \int dS_T g(S_T) e^{-r(T-t)}f(S
 
 And for small, but positive risk aversion:
 
-$$ C_t^d = C_{t}(0) +  \frac{\gamma_d}{2}\int dS_T g(S_T) e^{-2r(T-t)}f^2(S_T) + O(\gamma_d^2)$$
+$$ C_t^d = C_{t}(0) +  \frac{\gamma_d}{2}\left(\int dS_T g(S_T) e^{-2r(T-t)}f^2(S_T) - C_{t}(0)^2\right) + O(\gamma_d^2)$$
 
 We can derive the same expression for an investor; we get:
 
@@ -608,7 +608,7 @@ $$ C_t^i =  -\frac{1}{\gamma_i} \log \mathbb{E}_0[e^{-\gamma_i \left(e^{-r(T-t)}
 
 If the investor has a small but positive risk aversion:
 
-$$ C_t^i = C_{t}(0)- \frac{\gamma_i}{2}\int dS_T g(S_T) e^{-2r(T-t)}f^2(S_T) + O(\gamma_i^2)$$
+$$ C_t^i = C_{t}(0)- \frac{\gamma_i}{2}\left(\int dS_T g(S_T) e^{-2r(T-t)}f^2(S_T) - C_{t}(0)^2\right) + O(\gamma_i^2)$$
 
 We see immediately that $C_t^i \leq C_t^d$, so there is only agreement if both investor and dealer are risk neutral, or at least one is sufficiently risk prone. Dealers are expected to be naturally risk averse, and some clients (speculative ones) will be risk prone, but not all. This would imply that derivatives transactions happen less often that what we empirically observe. What's going on? There are two caveats to this discussion
 * Some clients might use derivatives to hedge their risks, i.e. they have an existing exposure into a risky instrument, and are willing to pay a premium to reduce the risk. This exposure needs to be introduced into the pricing framework to derive the correct certain equivalence price.
@@ -700,15 +700,19 @@ $$ = S_t e^{(\mu - \frac{\sigma^2}{2})(T-t)} \int_{-d_2(\mu)}^\infty \frac{dZ}{\
 
 $$ = S_t e^{\mu (T-t)} \left(1-N(-d_1(\mu))\right)$$
 
-where we have defined the functions:
+where we have defined the function:
 
 $$d_1(\mu) = \frac{1}{\sigma \sqrt{T-t}} \left(\log \frac{S_t}{K} + (\mu + \frac{\sigma^2}{2})(T-t)\right) $$
 
-$$d_2(\mu) = \frac{1}{\sigma \sqrt{T-t}} \left(\log \frac{S_t}{K} + (\mu - \frac{\sigma^2}{2})(T-t)\right) $$
+and $N(x)$ is the cumulative distribution function of the standard normal distribution. 
 
-and $N(x)$ is the cumulative distribution function of the standard normal distribution. The second integral is then:
+We can proceed in a similar way with the second integral:
 
 $$ \int_K^\infty dS_T g(S_T) = \int_{-d_2(\mu)}^\infty \frac{1}{\sqrt{2 \pi}} e^{-\frac{Z^2}{2}} = 1-N(-d_2(\mu))$$
+
+where:
+
+$$d_2(\mu) = \frac{1}{\sigma \sqrt{T-t}} \left(\log \frac{S_t}{K} + (\mu - \frac{\sigma^2}{2})(T-t)\right) $$
 
 Wrapping up all we get:
 
@@ -812,7 +816,10 @@ Fisher Black and Myron Scholes {cite:p}`black1973pricing`, and separately Robert
 $$ d S_t = \mu S_t dt + \sigma S_t d W_t $$
 
 <div style="margin-left: 40px;">
-We have considered the drift $\mu$ and volatility $\sigma$ constant, but the model can be generalized to time-dependent deterministic drifts and volatilities. Other dynamics can also be considered within the same framework. Also, we will consider a non-dividend paying stock, but the model can be adjusted to consider deterministic dividends. </div>
+
+We have considered the drift $\mu$ and volatility $\sigma$ constant, but the model can be generalized to time-dependent deterministic drifts and volatilities. Other dynamics can also be considered within the same framework. Also, we will consider a non-dividend paying stock, but the model can be adjusted to consider deterministic dividends.
+
+</div>
 
 * The replicating portfolio is composed of a position $\Delta_t$ in the underlying stock and a cash account $\beta_t$ from which we can borrow or lend money freely at a determinist risk-free rate $r$:
 
@@ -900,7 +907,7 @@ This is the infamous Black-Scholes-Merton option pricing formula. It provides de
 * the expected volatility of the stock $\sigma$
 * the risk-free interest rate $r$
 * the time to maturity $T-t$ 
-*  the option strike $K$.
+* the option strike $K$.
 
  It does not depend on the stock drift $\mu$, i.e. the expected trend of the market. This is because in the BSM framework, the dealer uses the dynamic hedging strategy to make the portfolio risk-free and therefore shielded from any market trend. 
  
