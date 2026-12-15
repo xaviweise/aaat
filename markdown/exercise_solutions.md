@@ -493,69 +493,77 @@ When an algorithm is large relative to market volume, its own trades inflate the
 
 ## Optimal Execution
 
-**Exercise 1 — IS derivation.**
+**Exercise 1 — Bertsimas-Lo: uniform slicing is optimal, with and without feedback.**
 
-Price model $dS_t = \sigma\,dW_t - \gamma v_t\,dt$, execution price $P_t = S_t - \eta v_t$. Cash proceeds from selling: $\int_0^T P_t v_t\,dt = \int_0^T (S_t - \eta v_t)v_t\,dt$. IS = $S_0 X - \int_0^T P_t v_t\,dt$. Substituting $S_t = S_0 - \gamma\int_0^t v_s\,ds + \sigma W_t$: $\mathbb{E}[IS] = \eta\int v_t^2\,dt + \gamma\int_0^T v_t\int_0^t v_s\,ds\,dt$. The second term: integration by parts on $\int_0^T v_t\int_0^t v_s\,ds\,dt = \frac{1}{2}(\int_0^T v_t\,dt)^2 = X^2/2$. Hence $\mathbb{E}[IS] = \eta\int v_t^2\,dt + \frac{\gamma X^2}{2}$.
+Static case: by Cauchy-Schwarz, $X^2=(\sum_k n_k)^2\leq N\sum_k n_k^2$, with equality iff all $n_k$ are equal; hence $\sum_k n_k^2\geq X^2/N$, attained uniquely at $n_k=X/N$ for every $k$, giving $\mathbb{E}_0[IS]=\eta X^2/N$.
 
----
-
-**Exercise 2 — IS variance.**
-
-$\text{Var}[IS] = \sigma^2\text{Var}[\int_0^T v_t W_t\,dt] = \sigma^2\int_0^T\left(\int_t^T v_s\,ds\right)^2 dt = \sigma^2\int_0^T x_t^2\,dt$ where $x_t = \int_t^T v_s\,ds$ is the remaining inventory. The middle equality uses Itô isometry after swapping the order of integration: $\int_0^T v_t W_t\,dt = \int_0^T v_t\left(\int_0^t dW_s\right) dt = \int_0^T\left(\int_s^T v_t\,dt\right) dW_s = \int_0^T x_s\,dW_s$ (no sign flip — $\int_s^T v_t\,dt = x_s$ directly, since $v_t\,dt = -dx_t$ and $x_t$ is already *decreasing* to $0$, so the two minus signs from "$v_t = -\dot{x}_t$" and from integrating by parts cancel).
+Feedback case: guess $V_k(x,S)=xS+a_kx^2$. At $k=N$, forced $n=x$: $V_N(x,S)=x(S-\eta x)=xS-\eta x^2$, so $a_N=-\eta$. For $k<N$, substituting the ansatz into the Bellman equation, $V_k(x,S)=\max_n\{n(S-\eta n)+(x-n)S+a_{k+1}(x-n)^2\}=xS+\max_n\{-\eta n^2+a_{k+1}(x-n)^2\}$: the terms in $S$ cancel exactly, so the maximiser $n^*$ cannot depend on $S$. Differentiating, $n^*=\dfrac{-a_{k+1}}{\eta-a_{k+1}}x$. Writing $a_k=-\eta/m_k$ with $m_k=N-k+1$ (periods remaining, inclusive) and inducting from $m_N=1$: assuming $a_{k+1}=-\eta/m_{k+1}$ with $m_{k+1}=m_k-1$ gives $n^*=x/m_k$, and substituting back confirms $a_k=-\eta/m_k$, closing the induction. Hence $n_k^*=x_k/(N-k+1)$ at every step, which, started from $x_1=X$, reproduces $n_k^*=X/N$ exactly: feedback changes nothing, confirming the static schedule is optimal even among policies that observe realised prices.
 
 ---
 
-**Exercise 3 — Almgren–Chriss trajectory.**
+**Exercise 2 — IS derivation.**
+
+Price model $dS_t = \sigma\,dW_t - \gamma v_t\,dt$, execution price $P_t = S_t - \eta v_t$. Cash proceeds from selling: $\int_0^T P_t v_t\,dt = \int_0^T (S_t - \eta v_t)v_t\,dt$. IS = $S_0 X - \int_0^T P_t v_t\,dt$. Substituting $S_t = S_0 - \gamma\int_0^t v_s\,ds + \sigma W_t$: $\mathbb{E}[IS] = \eta\int v_t^2\,dt + \gamma\int_0^T v_t\int_0^t v_s\,ds\,dt$. The second term: by the square/triangle symmetry argument, $\int_0^T v_t\int_0^t v_s\,ds\,dt = \frac{1}{2}(\int_0^T v_t\,dt)^2 = X^2/2$. Hence $\mathbb{E}[IS] = \eta\int v_t^2\,dt + \frac{\gamma X^2}{2}$.
+
+---
+
+**Exercise 3 — IS variance.**
+
+$\text{Var}[IS] = \sigma^2\text{Var}[\int_0^T v_t W_t\,dt] = \sigma^2\int_0^T\left(\int_t^T v_s\,ds\right)^2 dt = \sigma^2\int_0^T x_t^2\,dt$ where $x_t = \int_t^T v_s\,ds$ is the remaining inventory. The middle equality uses Itô isometry after swapping the order of integration: $\int_0^T v_t W_t\,dt = \int_0^T v_t\left(\int_0^t dW_s\right) dt = \int_0^T\left(\int_s^T v_t\,dt\right) dW_s = \int_0^T x_s\,dW_s$. No sign is lost in this step: $\int_s^T v_t\,dt = x_s$ directly, since $v_t\,dt = -dx_t$ and $x_t$ is already decreasing to $0$, so the two minus signs, from $v_t = -\dot{x}_t$ and from integrating by parts, cancel.
+
+---
+
+**Exercise 4 — Almgren–Chriss trajectory.**
 
 ODE $\ddot{x} = \kappa^2 x$ has general solution $x_t = Ae^{\kappa t} + Be^{-\kappa t}$. Boundary conditions $x_0 = X$, $x_T = 0$: $A + B = X$, $Ae^{\kappa T} + Be^{-\kappa T} = 0$. Solving: $x_t^* = X\sinh(\kappa(T-t))/\sinh(\kappa T)$. Verify: $x_0^* = X\sinh(\kappa T)/\sinh(\kappa T) = X$ ✓; $x_T^* = X\sinh(0)/\sinh(\kappa T) = 0$ ✓.
 
 ---
 
-**Exercise 4 — Euler–Lagrange for general $f(t)$, $g(t)$.**
+**Exercise 5 — Euler–Lagrange for general $f(t)$, $g(t)$.**
 
-$\mathcal{L} = \dot{x}^2/f(t) + \lambda g(t) x^2$. Euler–Lagrange: $\frac{d}{dt}\frac{\partial\mathcal{L}}{\partial\dot{x}} - \frac{\partial\mathcal{L}}{\partial x} = 0$ gives $\frac{d}{dt}(2\dot{x}/f) - 2\lambda g x = 0$, or $\ddot{x}/f - \dot{x}\dot{f}/f^2 = \lambda g x$. For $f=\eta$, $g=\sigma^2$ constant: $\ddot{x}/\eta = \lambda\sigma^2 x$, i.e., $\ddot{x} = \kappa^2 x$ with $\kappa^2 = \lambda\sigma^2/\eta$ — the Almgren–Chriss equation.
+$\mathcal{L} = \dot{x}^2/f(t) + \lambda g(t) x^2$. Euler–Lagrange: $\frac{d}{dt}\frac{\partial\mathcal{L}}{\partial\dot{x}} - \frac{\partial\mathcal{L}}{\partial x} = 0$ gives $\frac{d}{dt}(2\dot{x}/f) - 2\lambda g x = 0$, or $\ddot{x}/f - \dot{x}\dot{f}/f^2 = \lambda g x$. For $f=\eta$, $g=\sigma^2$ constant: $\ddot{x}/\eta = \lambda\sigma^2 x$, i.e., $\ddot{x} = \kappa^2 x$ with $\kappa^2 = \lambda\sigma^2/\eta$, the Almgren–Chriss equation.
 
 ---
 
-**Exercise 5 — Numerical AC computation.**
+**Exercise 6 — Numerical AC computation.**
 
 $\sigma=0.02$, $\eta=10^{-5}$, $\lambda=10^{-4}$, $T=1$ day, $X=10^6$.
 
 $\kappa = \sqrt{\lambda\sigma^2/\eta} = \sqrt{10^{-4}\times4\times10^{-4}/10^{-5}} = \sqrt{4\times10^{-3}} = 0.0632$ day$^{-1}$.
 
-$\kappa T = 0.0632$. Since $\kappa T$ is small, the trajectory is nearly linear (close to TWAP).
+$\kappa T = 0.0632$. Since $\kappa T$ is small, the trajectory is nearly linear, close to TWAP.
 
-Initial rate $v_0 = \kappa X\cosh(\kappa T)/\sinh(\kappa T) = \kappa X/\tanh(\kappa T) \approx X/T \times (1 + (\kappa T)^2/3)$ — only ~0.13% faster than TWAP.
+Initial rate $v_0 = \kappa X\cosh(\kappa T)/\sinh(\kappa T) = \kappa X/\tanh(\kappa T) \approx X/T \times (1 + (\kappa T)^2/3)$, only about 0.13% faster than TWAP.
 
-First quarter ($t = T/4$): $x_{T/4}^* = X\sinh(3\kappa T/4)/\sinh(\kappa T) \approx 75\%X$ — very close to the TWAP fraction.
-
----
-
-**Exercise 6 — TWAP limit of IS.**
-
-As $\kappa \to 0$: $\sinh(\kappa t)\approx\kappa t$, $v_t^* = \kappa X\cosh(\kappa(T-t))/\sinh(\kappa T) \to X/T$. Then $\eta\int_0^T v_t^2\,dt \to \eta X^2/T$ and $\sigma^2\int_0^T x_t^2\,dt \to \sigma^2 X^2 T/3$. Expected cost $\to \gamma X^2/2 + \eta X^2/T$: the permanent impact is constant (path-independent); the temporary impact falls as $T$ grows (slower execution is cheaper). Variance $\to \sigma^2 X^2 T/3$: grows with $T$ because more time means more exposure to random price drift.
+First quarter ($t = T/4$): $x_{T/4}^* = X\sinh(3\kappa T/4)/\sinh(\kappa T) \approx 75\%X$, very close to the TWAP fraction.
 
 ---
 
-**Exercise 7 — Dynamic VWAP reduces to static.**
+**Exercise 7 — TWAP limit of IS.**
+
+As $\kappa \to 0$: $\sinh(\kappa t)\approx\kappa t$, $v_t^* = \kappa X\cosh(\kappa(T-t))/\sinh(\kappa T) \to X/T$. Then $\eta\int_0^T v_t^2\,dt \to \eta X^2/T$ and $\sigma^2\int_0^T x_t^2\,dt \to \sigma^2 X^2 T/3$. Expected cost $\to \gamma X^2/2 + \eta X^2/T$: the permanent impact is constant and path-independent, while the temporary impact falls as $T$ grows, since slower execution is cheaper. Variance $\to \sigma^2 X^2 T/3$: it grows with $T$ because more time means more exposure to random price drift.
+
+---
+
+**Exercise 8 — Dynamic VWAP reduces to static.**
 
 With $V_n = 0$, $Q_n = 0$, $\mathbb{E}_n[\cdot] = \mathbb{E}_0[\cdot]$: $q_n^* = \Pi(0 + \mathbb{E}_0[v_n])/\mathbb{E}_0[V_M] - 0 = \Pi\mathbb{E}_0[v_n]/\mathbb{E}_0[V_M] = q_n^\text{static}$. ✓
 
 ---
 
-**Exercise 8 — Two-asset portfolio eigenmodes.**
+**Exercise 9 — Two-asset portfolio eigenmodes.**
 
-$K^2 = \lambda H^{-1}\Sigma$ with $H = \eta I$, $\Sigma = \sigma^2\begin{pmatrix}1&\rho\\\rho&1\end{pmatrix}$. $K^2 = (\lambda\sigma^2/\eta)\begin{pmatrix}1&\rho\\\rho&1\end{pmatrix}$. Eigenvalues: $\kappa_{\pm}^2 = (\lambda\sigma^2/\eta)(1\pm\rho)$. Eigenvectors: $(1,1)^T/\sqrt{2}$ (sum) and $(1,-1)^T/\sqrt{2}$ (difference). The sum mode has $\kappa_+^2 > \kappa_-^2$ (for $\rho > 0$), so it is **more aggressive**: correlated assets must be traded faster together to control correlated risk. The difference (spread) mode has lower risk and can be executed more slowly.
+$K^2 = \lambda H^{-1}\Sigma$ with $H = \eta I$, $\Sigma = \sigma^2\begin{pmatrix}1&\rho\\\rho&1\end{pmatrix}$. $K^2 = (\lambda\sigma^2/\eta)\begin{pmatrix}1&\rho\\\rho&1\end{pmatrix}$. Eigenvalues: $\kappa_{\pm}^2 = (\lambda\sigma^2/\eta)(1\pm\rho)$. Eigenvectors: $(1,1)^T/\sqrt{2}$ (sum) and $(1,-1)^T/\sqrt{2}$ (difference). The sum mode has $\kappa_+^2 > \kappa_-^2$ for $\rho > 0$, so it is **more aggressive**: correlated assets must be traded faster together to control correlated risk. The difference (spread) mode carries lower risk and can be executed more slowly.
 
 ---
 
-**Exercise 9 — Residual Q-learning update.**
+**Exercise 10 — Residual Q-learning update.**
 
 With state $s_k = (N-k, x_k, z_k)$ and action $\beta_k \in \{0, 0.5, 1, 1.5, 2\}$, the trade actually sent to the market is $n_k = \beta_k \cdot n_k^{\text{AC}}$, and a single observed transition updates:
 
 $$Q(s_k, \beta_k) \leftarrow Q(s_k, \beta_k) + \alpha\Big[r_k + \max_{\beta'} Q(s_{k+1}, \beta') - Q(s_k, \beta_k)\Big]$$
 
-where $r_k$ is the realised reward for period $k$ (e.g. the price improvement, or negative realised cost, obtained from trading $n_k$ shares that period). Constraining $\beta$ to a 5-point grid around the AC baseline, rather than letting the agent pick $n_k \in \{0, 1, \ldots, x_k\}$ freely, has two distinct advantages: (i) **sample efficiency** — the action space has 5 elements regardless of $x_k$, instead of up to $x_k + 1$, so far fewer episodes are needed to obtain a reliable estimate of $Q$ for every (state, action) pair visited, since the AC baseline already encodes the known shape of the optimal schedule (front-loading under risk aversion, inventory decaying to zero) and the agent only has to learn a multiplicative correction to it, not the schedule's overall shape from scratch; (ii) **safety** — even with no learning at all ($\beta_k \equiv 1$ for every state), the policy exactly reproduces the Almgren–Chriss trajectory, so the worst case during training is "as good as the closed-form solution," whereas a policy free to choose $n_k$ directly can produce arbitrarily bad schedules (e.g. liquidating everything immediately, or never trading) before enough experience has been collected to rule those out.
+where $r_k$ is the realised reward for period $k$, for example the price improvement, or negative realised cost, obtained from trading $n_k$ shares that period. Constraining $\beta$ to a 5-point grid around the AC baseline, rather than letting the agent pick $n_k \in \{0, 1, \ldots, x_k\}$ freely, has two distinct advantages. The first is **sample efficiency**: the action space has 5 elements regardless of $x_k$, instead of up to $x_k + 1$, so far fewer episodes are needed to obtain a reliable estimate of $Q$ for every (state, action) pair visited, since the AC baseline already encodes the known shape of the optimal schedule, the front-loading under risk aversion, the inventory decaying to zero, and the agent only has to learn a multiplicative correction to it, not the schedule's overall shape from scratch. The second is **safety**: even with no learning at all ($\beta_k \equiv 1$ for every state), the policy exactly reproduces the Almgren–Chriss trajectory, so the worst case during training is as good as the closed-form solution, whereas a policy free to choose $n_k$ directly can produce arbitrarily bad schedules, for instance liquidating everything immediately or never trading at all, before enough experience has been collected to rule those out.
 
 ---
 
