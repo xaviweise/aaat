@@ -681,13 +681,13 @@ Consistently negative flow value for one client indicates **adverse selection**:
 
 $p=0.5$, $n=3$, $\sigma_\text{intra} = 0.015$, $i=200$, $\gamma=5$.
 
-Equilibrium bid: $b = \mu - \frac{\gamma\sigma_\text{intra}^2 i}{n+1} = \mu - \frac{5\times(0.015)^2\times200}{4} = \mu - \frac{5\times0.000225\times200}{4} = \mu - 0.05625$.
+Equilibrium bid: $p_\text{bid} = \mu - \frac{\gamma\sigma_\text{intra}^2 i}{2n} = \mu - \frac{5\times0.015^2\times200}{6} = \mu - \frac{0.225}{6} = \mu - 0.0375$.
 
-Spread: $S = 2\times0.05625 = 0.1125$.
+Spread: $S = \frac{\gamma\sigma_\text{intra}^2 i}{n} = \frac{0.225}{3} = 0.075$.
 
-$n=4$: $S = 2\times\frac{5\times0.000225\times200}{5} = 0.09$. Spread narrows with competition.
+$n=4$: $S = 0.225/4 = 0.05625$. Spread narrows with competition.
 
-$n\to\infty$: $S\to0$ — perfectly competitive market.
+$n\to\infty$: $S\to0$, a perfectly competitive market.
 
 ---
 
@@ -695,45 +695,45 @@ $n\to\infty$: $S\to0$ — perfectly competitive market.
 
 $p=0.7$, $V_H=105$, $V_L=95$, $\alpha=0.3$. $\mu = 0.7\times105 + 0.3\times95 = 73.5 + 28.5 = 102$.
 
-Zero-profit ask: informed buys at H with prob $\alpha p=0.21$; uninformed buys at rate $0.5(1-\alpha)=0.35$. Ask must satisfy: $\alpha p(V_H - a) + 0.5(1-\alpha)(\mu - a) = 0$, so $a(\alpha p + 0.5(1-\alpha)) = \alpha p V_H + 0.5(1-\alpha)\mu$. $a = (0.21\times105 + 0.35\times102)/(0.21+0.35) = (22.05 + 35.7)/0.56 = 57.75/0.56 = 103.13$.
+Zero-profit ask: an informed trader buys only when $v=V_H$, with probability $\alpha p=0.21$; uninformed traders buy regardless of $v$ at rate $0.5(1-\alpha)=0.35$. The ask must satisfy $\alpha p(V_H-a)+0.5(1-\alpha)(\mu-a)=0$, so $a = (0.21\times105 + 0.35\times102)/(0.21+0.35) = 57.75/0.56 = 103.13$.
 
-Symmetrically: $b = (0.21\times95 + 0.35\times102)/0.56 = (19.95+35.7)/0.56 = 99.38$.
+Zero-profit bid: an informed trader sells only when $v=V_L$, with probability $\alpha(1-p)=0.3\times0.3=0.09$, *not* $\alpha p$: the bid is driven by the probability of an informed sale, a different event from an informed buy once $p\neq\frac12$. The bid must satisfy $\alpha(1-p)(V_L-b)+0.5(1-\alpha)(\mu-b)=0$, so $b = (0.09\times95+0.35\times102)/(0.09+0.35) = 44.25/0.44 = 100.57$.
 
-Spread: $103.13 - 99.38 = 3.75$. For $p=0.5$: spread $= \alpha(V_H-V_L) = 0.3\times10 = 3.0$. The asymmetric case widens the spread because $p>0.5$ increases the risk on the ask side.
+Spread: $103.13-100.57=2.56$. For $p=0.5$ with the same $\alpha$, the symmetric formula gives spread $=\alpha(V_H-V_L)=0.3\times10=3.0$: the asymmetric case here is *narrower*, not wider. The reason is that $p=0.7$ makes an informed sale ($\alpha(1-p)=0.09$) considerably rarer than an informed buy ($\alpha p=0.21$), pulling the bid much closer to $\mu$ than the symmetric formula would place it. The spread does depend on $p$ in the general case, but no particular direction can be asserted from $p$ alone: a prior skewed the other way would instead compress the ask side, and whether the net spread widens or narrows depends on which side's informed flow becomes relatively more likely.
 
 ---
 
 **Exercise 3 — Multi-asset skew.**
 
-Single-trade expected cost for the dealer holding inventory $\mathbf{q}_0 = (10,-5)^T$ before the trade, and quoting to buy $\bar{q}=8$ EUR bonds (becoming $q_\text{new}^1 = 18$):
+Per the chapter's own convention, a buy RfQ means the dealer *sells*, so her inventory decreases: $\mathbf{q}_1=\mathbf{q}_0-\bar q\,\mathbf{e}_1=(10-8,-5)=(2,-5)$, not $(18,-5)$.
 
-$\delta^{1*} = \frac{\gamma}{2}\tau(\mathbf{q}_\text{new}^T\boldsymbol{\Gamma}\mathbf{q}_\text{new} - \mathbf{q}_0^T\boldsymbol{\Gamma}\mathbf{q}_0)/\bar{q} + \frac{1}{k} + \Delta\ell/\bar{q}$.
+$(\boldsymbol\Gamma\mathbf q_0)_1 = 4\times10^{-4}\times10+2\times10^{-4}\times(-5) = 4\times10^{-3}-1\times10^{-3}=3\times10^{-3}$.
 
-$\mathbf{q}_0^T\boldsymbol{\Gamma}\mathbf{q}_0 = 10^{-4}(4\times100 + 2\times2\times10\times(-5) + 3\times25) = 10^{-4}(400-200+75) = 0.0275$.
+$$\delta^{1*} = \frac1k+\frac{\Delta\ell}{\bar q}-\gamma\tau(\boldsymbol\Gamma\mathbf q_0)_1+\frac{\gamma\tau\Gamma_{11}}{2}\bar q = \frac1{20}+0.002-10\times0.5\times0.003+\frac{10\times0.5\times4\times10^{-4}}{2}\times8 = 0.05+0.002-0.015+0.008 = 0.045$$
 
-$\mathbf{q}_\text{new}^T\boldsymbol{\Gamma}\mathbf{q}_\text{new}= 10^{-4}(4\times324 + 2\times2\times18\times(-5)+3\times25) = 10^{-4}(1296-360+75) = 0.1011$.
-
-$\delta^{1*} = \frac{10}{2}\times0.5\times(0.1011-0.0275)/8 + 1/20 + 0.002 = 5\times0.5\times0.0736/8 + 0.052 = 0.023 + 0.052 = 0.075$ (normalised units). The negative USD inventory reduces the incremental risk (negative cross-term helps the hedge), so $\delta^*$ is lower than the clean-book case.
+Compare to the clean-book case ($\mathbf q_0=\mathbf 0$): $\delta^*_\text{clean}=1/k+\Delta\ell/\bar q+\gamma\tau\Gamma_{11}\bar q/2=0.05+0.002+0.008=0.06$. Here $(\boldsymbol\Gamma\mathbf q_0)_1=0.003>0$: the dealer's existing book is still net long exposure to EUR-bond moves even after netting out the short USD leg, so a further sale of EUR bonds *reduces* rather than adds to that risk. The cross-hedge term $-\gamma\tau(\boldsymbol\Gamma\mathbf q_0)_1=-0.015$ is therefore negative, pulling the spread down to $0.045$, below the clean-book spread of $0.06$: the dealer is willing to sell more cheaply here because doing so reduces her book's overall risk.
 
 ---
 
-**Exercise 4 — AS optimal spreads.**
+**Exercise 4 — AS/GLF optimal spreads.**
 
-(a) $\eta = \frac{1}{\gamma}\ln(1+\gamma/k) = \frac{1}{0.1}\ln(1+0.1/1.5) = 10\ln(1.0667) = 10\times0.0645 = 0.645$ (in spread units).
+(a) $2\eta_0=\frac2\gamma\ln(1+\gamma/k)=\frac2{0.1}\ln(1+0.1/1.5)=20\times0.0645=1.290$, so $\eta_0=0.645$.
 
-(b) GLF quadratic approximation: $\theta = \frac{1}{2}\gamma k\sigma^2(T-t) = \frac{1}{2}\times0.1\times1.5\times(0.01)^2\times1800 = 0.0135$.
+(b) $\theta=\sqrt{\dfrac{\gamma\sigma^2}{2Ak}\left(1+\dfrac\gamma k\right)^{1+k/\gamma}}=\sqrt{\dfrac{0.1\times0.01^2}{2\times2\times1.5}\times(1.0667)^{16}}=\sqrt{\dfrac{10^{-5}}{6}\times2.807}=\sqrt{4.68\times10^{-6}}=0.00216$.
 
-For $q=5$: bid $\delta^b \approx \eta - \theta q = 0.645 - 0.0135\times5 = 0.645 - 0.0675 = 0.578$; ask $\delta^a \approx \eta + \theta q = 0.645 + 0.0675 = 0.713$. Skew: tighter bid (buy more urgently), wider ask — consistent with positive inventory.
+Realised spread: $2\eta=2\eta_0+\theta=1.290+0.0022=1.292$, so $\eta=0.6465$.
+
+(c) For $q=5$: $p^{b*}=S-\eta-\theta q=S-0.6465-0.0108=S-0.6573$ and $p^{a*}=S+\eta-\theta q=S+0.6465-0.0108=S+0.6357$. The bid sits further below mid than the ask sits above it: with a positive (long) inventory, the market maker quotes a wider bid-side discount and a tighter ask, buying less eagerly and selling more eagerly, consistent with wanting to reduce the long position.
 
 ---
 
 **Exercise 5 — GLF sensitivities.**
 
-(a) $\eta = \frac{1}{0.2}\ln(1 + 0.2/1.0) = 5\ln(1.2) = 0.912$. $\theta = \frac{1}{2}\times0.2\times1.0\times(0.012)^2\times T$. Without $T$ specified, $\theta \propto \sigma^2$.
+(a) $\eta_0=\frac1{0.2}\ln(1+0.2/1.0)=5\ln(1.2)=0.9116$, so $2\eta_0=1.823$. $\theta=\sqrt{\dfrac{0.2\times0.012^2}{2\times1.5\times1.0}\times1.2^{6}}=\sqrt{\dfrac{2.88\times10^{-5}}{3}\times2.986}=\sqrt{2.866\times10^{-5}}=0.00535$. Realised spread: $2\eta_0+\theta=1.823+0.0054=1.828$.
 
-(b) $\sigma\to 0.024$: $\eta$ unchanged (doesn't depend on $\sigma$). $\theta$ doubles ($\propto \sigma^2$) — skew becomes more aggressive.
+(b) $\sigma\to0.024$: $\eta_0$ is unchanged, since it does not depend on $\sigma$ at all. $\theta$ depends on $\sigma$ only through $\sigma^2$ under a square root, so it scales *linearly* with $\sigma$, not quadratically: doubling $\sigma$ exactly doubles $\theta$, to $0.0107$.
 
-(c) $A\to 3.0$: $\theta = \frac{\gamma\sigma^2}{2k}\frac{k}{A}$ (in the GLF formula $\theta$ decreases with $A$) — higher arrival rate means inventory turns over faster, reducing the incentive to skew. Economically: with more client flow, the MM can rebalance inventory through client trades rather than forcing an aggressive skew.
+(c) $A\to3.0$: every other factor in the $\theta$ formula is unchanged, so $\theta\propto A^{-1/2}$ exactly; doubling $A$ scales $\theta$ by $1/\sqrt2\approx0.707$, to $0.00379$. Economically, with twice the order flow the market maker can rebalance any given inventory imbalance through ordinary client trading roughly $\sqrt2$ times faster, so she needs correspondingly less aggressive skewing to achieve the same effective control.
 
 ---
 
@@ -743,7 +743,7 @@ For $q=5$: bid $\delta^b \approx \eta - \theta q = 0.645 - 0.0135\times5 = 0.645
 
 (b) $\eta_A = \frac{1}{\gamma_A}\ln(1+\gamma_A/k_A) = 4\ln(1 + 0.25/3) = 4\ln(1.0833) = 0.320$. $\eta_B = 2\ln(1 + 0.5/1) = 2\ln(1.5) = 0.811$.
 
-(c) With a large long position: the MM skews bids downward and asks upward uniformly. Uninformed retail clients (class A) are more useful for inventory rebalancing because their trades are random and uncorrelated with the MM's inventory risk — the MM can offer them tighter prices to attract offsetting flow. Fund managers (class B) have high $\alpha_B$, so trading with them is expensive (high effective $\gamma_B$), and the MM will prefer to widen the spread or decline.
+(c) With a large long position, the MM skews bids downward and asks upward uniformly. Uninformed retail clients (class A) are more useful for inventory rebalancing because their trades are random and uncorrelated with the MM's inventory risk, so the MM can offer them tighter prices to attract offsetting flow. Fund managers (class B) have high $\alpha_B$, so trading with them is expensive (high effective $\gamma_B$), and the MM will prefer to widen the spread or decline.
 
 ---
 
