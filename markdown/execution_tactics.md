@@ -7,12 +7,12 @@ Chapter {ref}`optimal_execution` addressed the *scheduling* problem: given a lar
 
 A slice, however, is not an execution. Sending a market order of size $v_i$ to the exchange is always an option, but it is rarely optimal: it consumes the spread and accelerates local price impact within the slice. **Execution tactics** are the micro-level algorithms that implement each slice in the limit order book, deciding dynamically whether to post a limit order (and at what price level), upgrade to a market order, or split the slice across multiple venues. Where strategies resolve the tension between market impact and timing risk at the scale of minutes to hours, tactics resolve the analogous tension between execution probability and price improvement at the scale of seconds to minutes.
 
-This chapter develops the theory and practice of execution tactics. Section {ref}`sec:tact_fill` recalls the fill probability model from Chapter {ref}`lob_models` — the core stochastic ingredient for all tactic design. Section {ref}`sec:tact_single` formulates the single-market placement problem as an optimal stochastic control problem, derives the Hamilton–Jacobi–Bellman equation, and characterizes the solution as an **aggressiveness matrix** indexed by remaining time and remaining quantity. Section {ref}`sec:tact_sor` extends the framework to **smart order routing** across multiple venues. Section {ref}`sec:tact_heuristics` describes the menu of heuristic tactics offered by brokers and exchanges, and section {ref}`sec:tact_rl` develops the reinforcement learning approach to tactic design, which bypasses the need for explicit model calibration.
+This chapter develops the theory and practice of execution tactics. {numref}`Section %s <sec:tact_fill>` recalls the fill probability model from Chapter {ref}`lob_models` — the core stochastic ingredient for all tactic design. {numref}`Section %s <sec:tact_single>` formulates the single-market placement problem as an optimal stochastic control problem, derives the Hamilton–Jacobi–Bellman equation, and characterizes the solution as an **aggressiveness matrix** indexed by remaining time and remaining quantity. {numref}`Section %s <sec:tact_sor>` extends the framework to **smart order routing** across multiple venues. {numref}`Section %s <sec:tact_heuristics>` describes the menu of heuristic tactics offered by brokers and exchanges, and {numref}`Section %s <sec:tact_rl>` develops the reinforcement learning approach to tactic design, which bypasses the need for explicit model calibration.
 
 (sec:tact_fill)=
 ## Fill probability model
 
-Section {ref}`sec:lob_fill_probability` of Chapter {ref}`lob_models` develops the fill probability model in full, including derivation, calibration, extensions with additional LOB features, and monotonicity constraints. Here we recall the key result needed for tactic design.
+{numref}`Section %s <sec:lob_fill_probability>` of Chapter {ref}`lob_models` develops the fill probability model in full, including derivation, calibration, extensions with additional LOB features, and monotonicity constraints. Here we recall the key result needed for tactic design.
 
 Following Avellaneda and Stoikov {cite:p}`AvellanedaStoikov2008` and Cont, Stoikov, and Talreja {cite:p}`cont2010stochastic`, fill events for a limit order placed $\delta$ ticks from the mid-price are modelled as a Poisson process with depth-dependent intensity:
 
@@ -22,7 +22,7 @@ where $A > 0$ is the base fill rate and $k > 0$ is the depth sensitivity. The pr
 
 $$P(\text{fill} \mid \delta, \tau) = 1 - e^{-\lambda(\delta)\tau} = 1 - \exp\!\left(-A e^{-k\delta} \tau\right).$$
 
-In practice, $A$ and $k$ are calibrated from historical LOB data by regressing observed fill rates against placement depth, controlling for spread, order imbalance, and time of day (see Section {ref}`sec:lob_fill_probability`). Typical values for liquid equity markets are $A \sim 0.5$–$2.0$ fills per minute at zero depth and $k \sim 1$–$3$ per tick.
+In practice, $A$ and $k$ are calibrated from historical LOB data by regressing observed fill rates against placement depth, controlling for spread, order imbalance, and time of day (see {numref}`Section %s <sec:lob_fill_probability>`). Typical values for liquid equity markets are $A \sim 0.5$–$2.0$ fills per minute at zero depth and $k \sim 1$–$3$ per tick.
 
 (sec:tact_single)=
 ## Single-market execution tactic
@@ -57,7 +57,7 @@ The boundary conditions become $H(T, q) = -b\,q$ (terminal liquidation cost) and
 
 ### The HJB equation and optimal placement
 
-Let $\Phi(t,q) \equiv -J(t,q)$ denote the minimised disutility ($\Phi > 0$, related to $H$ by $\Phi = e^{-\gamma H}$). The state $q_t$ has no diffusive component — it only changes at fill times — so this is an instance of the pure point-process HJB equation of chapter {ref}`stochastic_optimal_control` ({ref}`sec:hjb`), with a single event type (a fill, intensity $\lambda(\delta_t)$) and jump $\Delta = -1$. Applying Bellman's principle over $[t, t+dt]$ and taking $dt \to 0$, the **Hamilton–Jacobi–Bellman equation** for $\Phi$ is:
+Let $\Phi(t,q) \equiv -J(t,q)$ denote the minimised disutility ($\Phi > 0$, related to $H$ by $\Phi = e^{-\gamma H}$). The state $q_t$ has no diffusive component — it only changes at fill times — so this is an instance of the pure point-process HJB equation of chapter {ref}`stochastic_optimal_control` ({numref}`Section %s <sec:hjb>`), with a single event type (a fill, intensity $\lambda(\delta_t)$) and jump $\Delta = -1$. Applying Bellman's principle over $[t, t+dt]$ and taking $dt \to 0$, the **Hamilton–Jacobi–Bellman equation** for $\Phi$ is:
 
 $$0 = \partial_t \Phi + \min_{\delta \geq 0}\; Ae^{-k\delta}\!\left[e^{-\gamma\delta}\Phi(t,q-1) - \Phi(t,q)\right]$$
 
@@ -216,7 +216,7 @@ PoV tactics are natural for VWAP strategies (see chapter {ref}`optimal_execution
 
 ### RL formulation
 
-The optimal placement problem of section {ref}`sec:tact_single` rests on explicit assumptions: Poisson fill processes with exponential depth dependence, a known terminal liquidation cost, and a model that is stationary within the execution window. In practice, fill rates vary with LOB state, intraday patterns, and recent order flow in ways that are difficult to capture parsimoniously. **Reinforcement learning (RL)** provides an alternative that learns the optimal policy from simulated or historical experience, without requiring explicit model specification.
+The optimal placement problem of {numref}`Section %s <sec:tact_single>` rests on explicit assumptions: Poisson fill processes with exponential depth dependence, a known terminal liquidation cost, and a model that is stationary within the execution window. In practice, fill rates vary with LOB state, intraday patterns, and recent order flow in ways that are difficult to capture parsimoniously. **Reinforcement learning (RL)** provides an alternative that learns the optimal policy from simulated or historical experience, without requiring explicit model specification.
 
 The tactic is formulated as a Markov Decision Process (MDP):
 

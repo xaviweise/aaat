@@ -1,3 +1,7 @@
+---
+numbering: false
+---
+
 # Welcome
 
 Welcome to the online book Advanced Analytics and Algorithmic Trading. This book is currently a work in progress and I will be updating it with monthly releases. The aim is to cover the proposed table of contents. Check the {ref}`release_notes` for the latest updates.

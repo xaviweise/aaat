@@ -5,7 +5,7 @@
 
 The limit order book (LOB) is the core market mechanism in most modern electronic equity and derivatives markets. Understanding its statistical properties — how orders arrive, how they interact with existing quotes, and how prices emerge — is essential for designing execution algorithms, calibrating market impact models, and building realistic simulations for strategy backtesting.
 
-This chapter develops models for the LOB from the ground up. We begin with **models for order arrival** in Section {ref}`sec:lob_order_arrival`: the stochastic processes (Poisson, Hawkes) that govern when and how orders reach the market. Section {ref}`sec:lob_market_impact` covers **market impact models** that quantify how individual trades move prices. Section {ref}`sec:lob_volume_prediction` develops **volume prediction models** for anticipating the participation rate of the market at different times of day. Section {ref}`sec:lob_features` catalogues the standard **LOB features** — order imbalance, spread, depth ratios — used throughout the execution and market-making chapters. Section {ref}`sec:lob_fill_probability` derives the **probability of filling a limit order**, the key stochastic building block for execution tactic design. Section {ref}`sec:lob_short_term` covers **short-term price prediction** from LOB data, and Section {ref}`sec:lob_asymmetry` discusses **information asymmetry** models that link order flow to adverse selection. The chapter closes with **LOB simulation** in Section {ref}`sec:lob_simulation`, covering both probabilistic generative models and the agent-based model of McGroarty et al. {cite:p}`McGroarty2019`.
+This chapter develops models for the LOB from the ground up. We begin with **models for order arrival** in {numref}`Section %s <sec:lob_order_arrival>`: the stochastic processes (Poisson, Hawkes) that govern when and how orders reach the market. {numref}`Section %s <sec:lob_market_impact>` covers **market impact models** that quantify how individual trades move prices. {numref}`Section %s <sec:lob_volume_prediction>` develops **volume prediction models** for anticipating the participation rate of the market at different times of day. {numref}`Section %s <sec:lob_features>` catalogues the standard **LOB features** — order imbalance, spread, depth ratios — used throughout the execution and market-making chapters. {numref}`Section %s <sec:lob_fill_probability>` derives the **probability of filling a limit order**, the key stochastic building block for execution tactic design. {numref}`Section %s <sec:lob_short_term>` covers **short-term price prediction** from LOB data, and {numref}`Section %s <sec:lob_asymmetry>` discusses **information asymmetry** models that link order flow to adverse selection. The chapter closes with **LOB simulation** in {numref}`Section %s <sec:lob_simulation>`, covering both probabilistic generative models and the agent-based model of McGroarty et al. {cite:p}`McGroarty2019`.
 
 (sec:lob_order_arrival)=
 ## Models for order arrival
@@ -14,9 +14,9 @@ Order arrival is the fundamental stochastic process driving LOB dynamics. Three 
 
 ### Poisson process
 
-The simplest model treats orders as a homogeneous Poisson process with constant intensity $\lambda$. Under this model, inter-arrival times are exponentially distributed with mean $1/\lambda$, and the number of orders in any window of length $\tau$ follows $\mathcal{P}(\lambda \tau)$. Despite its simplicity, the Poisson model forms the analytical backbone of many LOB models — including the fill-probability model in Section {ref}`sec:lob_fill_probability` and the Avellaneda-Stoikov market-making model in Chapter {ref}`optimal_market_making`.
+The simplest model treats orders as a homogeneous Poisson process with constant intensity $\lambda$. Under this model, inter-arrival times are exponentially distributed with mean $1/\lambda$, and the number of orders in any window of length $\tau$ follows $\mathcal{P}(\lambda \tau)$. Despite its simplicity, the Poisson model forms the analytical backbone of many LOB models — including the fill-probability model in {numref}`Section %s <sec:lob_fill_probability>` and the Avellaneda-Stoikov market-making model in Chapter {ref}`optimal_market_making`.
 
-A direct empirical observation rules out constant intensity: trading activity follows a strong intraday pattern, peaking at the open and close and troughing at midday — the well-known U-shaped volume curve discussed in Section {ref}`sec:lob_volume_prediction`. The natural extension replaces $\lambda$ with a deterministic time-varying intensity $\lambda(t)$, producing a **non-homogeneous Poisson process**. Conditional on $\lambda(t)$, the process retains independent increments; only the marginal rates change.
+A direct empirical observation rules out constant intensity: trading activity follows a strong intraday pattern, peaking at the open and close and troughing at midday — the well-known U-shaped volume curve discussed in {numref}`Section %s <sec:lob_volume_prediction>`. The natural extension replaces $\lambda$ with a deterministic time-varying intensity $\lambda(t)$, producing a **non-homogeneous Poisson process**. Conditional on $\lambda(t)$, the process retains independent increments; only the marginal rates change.
 
 ### Hawkes self-exciting process
 
@@ -134,7 +134,7 @@ Simple exponential smoothing, linear regression, and gradient boosting all perfo
 (sec:lob_features)=
 ## LOB features
 
-The raw limit order book — the full set of resting limit orders at every price level — is a high-dimensional object. For machine learning models (short-term prediction, execution tactic design, market making), it is standard to compute a smaller set of **LOB features** that capture the economically relevant information. We document the most commonly used features here, as they are referenced throughout the remainder of this chapter and in Chapters {ref}`execution_tactics` and {ref}`optimal_market_making`.
+The raw limit order book — the full set of resting limit orders at every price level — is a high-dimensional object. For machine learning models (short-term prediction, execution tactic design, market making), it is standard to compute a smaller set of **LOB features** that capture the economically relevant information. We document the most commonly used features here, as they are referenced throughout the remainder of this chapter and in the chapters on {ref}`execution_tactics` and {ref}`optimal_market_making`.
 
 ### Spread and mid-price
 
@@ -176,7 +176,7 @@ $$
 \text{TFI}_{t,\tau} = \frac{\sum_{t_i \in [t-\tau, t]} s_i v_i}{\sum_{t_i \in [t-\tau, t]} v_i},
 $$
 
-where $s_i = +1$ for buyer-initiated trades and $s_i = -1$ for seller-initiated trades, and $v_i$ is the trade volume. A positive TFI indicates recent net buying pressure. TFI is related to the concept of order flow toxicity discussed in Section {ref}`sec:lob_asymmetry`.
+where $s_i = +1$ for buyer-initiated trades and $s_i = -1$ for seller-initiated trades, and $v_i$ is the trade volume. A positive TFI indicates recent net buying pressure. TFI is related to the concept of order flow toxicity discussed in {numref}`Section %s <sec:lob_asymmetry>`.
 
 ### Depth and volatility features
 
@@ -269,7 +269,7 @@ The parameters vary systematically across market conditions:
 
 The simple two-parameter model $\lambda(\delta) = Ae^{-k\delta}$ is a strong baseline, but richer models can improve calibration and fill-probability estimation:
 
-**Additional features.** Including LOB features (Section {ref}`sec:lob_features`) alongside depth $\delta$ in the fill-rate model substantially improves predictive accuracy. Key covariates include the current spread $S_t$ (a wide spread indicates lower fill probability at a given depth relative to mid), order imbalance $\text{OI}_t$ (an imbalanced book toward the same side as the order reduces fill probability), and micro-volatility $\hat{\sigma}$ (higher volatility increases fill probability by raising the chance that the mid-price moves to the order). A generalized fill-rate model takes the form:
+**Additional features.** Including LOB features ({numref}`Section %s <sec:lob_features>`) alongside depth $\delta$ in the fill-rate model substantially improves predictive accuracy. Key covariates include the current spread $S_t$ (a wide spread indicates lower fill probability at a given depth relative to mid), order imbalance $\text{OI}_t$ (an imbalanced book toward the same side as the order reduces fill probability), and micro-volatility $\hat{\sigma}$ (higher volatility increases fill probability by raising the chance that the mid-price moves to the order). A generalized fill-rate model takes the form:
 
 $$
 \lambda(\delta, \mathbf{x}_t) = A(\mathbf{x}_t)\, e^{-k(\mathbf{x}_t)\,\delta},
@@ -288,7 +288,7 @@ Short-term price prediction models attempt to forecast the direction (or magnitu
 
 ### Order imbalance as a predictor
 
-The simplest and most robust short-term predictor is **order imbalance** $\text{OI}_t$, introduced in Section {ref}`sec:lob_features`. The key empirical finding is:
+The simplest and most robust short-term predictor is **order imbalance** $\text{OI}_t$, introduced in {numref}`Section %s <sec:lob_features>`. The key empirical finding is:
 
 $$
 \mathbb{E}[\Delta M_{t+\Delta} \mid \text{OI}_t] \approx \kappa \cdot \text{OI}_t,
@@ -339,7 +339,7 @@ $$
 
 The spread is proportional to the **fraction of informed flow** $\alpha$ and the **magnitude of the information event** $V_H - V_L$. When $\alpha = 0$ the competitive spread is zero; as informed flow increases, the spread widens so that losses on informed trades are subsidised by gains on uninformed ones.
 
-From a LOB perspective, $\alpha$ is not directly observable, but its short-run fluctuations leave a signature in order flow. When informed traders dominate one side of the book — buying because they expect $V_H$ — order flow becomes one-sided: trade flow imbalance $\text{TFI}$ rises and order imbalance $\text{OI}$ shifts in the direction of the information. This is the microstructural link between adverse selection and the features of Section {ref}`sec:lob_features`. The PIN and VPIN measures below operationalise this connection by estimating $\alpha$ from observed order flow statistics.
+From a LOB perspective, $\alpha$ is not directly observable, but its short-run fluctuations leave a signature in order flow. When informed traders dominate one side of the book — buying because they expect $V_H$ — order flow becomes one-sided: trade flow imbalance $\text{TFI}$ rises and order imbalance $\text{OI}$ shifts in the direction of the information. This is the microstructural link between adverse selection and the features of {numref}`Section %s <sec:lob_features>`. The PIN and VPIN measures below operationalise this connection by estimating $\alpha$ from observed order flow statistics.
 
 ### PIN: Probability of Informed Trading
 
@@ -367,7 +367,7 @@ $$
 \text{VPIN}_t = \frac{1}{n} \sum_{i=t-n+1}^{t} \frac{|V_i^B - V_i^S|}{V}.
 $$
 
-High VPIN indicates that recent order flow is highly one-sided — a signature of informed trading. Easley et al. showed that VPIN was elevated in the minutes before the May 2010 Flash Crash, suggesting that high order-flow toxicity may be a leading indicator of liquidity stress. VPIN is closely related to the trade flow imbalance feature $\text{TFI}_{t,\tau}$ from Section {ref}`sec:lob_features`.
+High VPIN indicates that recent order flow is highly one-sided — a signature of informed trading. Easley et al. showed that VPIN was elevated in the minutes before the May 2010 Flash Crash, suggesting that high order-flow toxicity may be a leading indicator of liquidity stress. VPIN is closely related to the trade flow imbalance feature $\text{TFI}_{t,\tau}$ from {numref}`Section %s <sec:lob_features>`.
 
 ### Amihud illiquidity
 
@@ -386,7 +386,7 @@ where $|r_{t,d}|$ is the absolute daily return and $V_{t,d}$ is the daily dollar
 
 As discussed in Chapter {ref}`intro_bayesian`, a probabilistic generative model describes the joint probability distribution of the relevant variables of the problem. For a simulated limit order book, this means modelling the probability distribution of the orders, e.g. limit or market orders in a limit order book. A typical way to construct these generative models is to proceed hierarchically:
 
-* First, we model the distribution of the arrival of orders to the market. These are point processes in continuous time, and a natural choice of models are the jump processes introduced in Chapter {ref}`stochastic_calculus`. The most simple process is the Poisson process, in which orders arrive independently. More realistic choices are for instance Hawkes processes (Section {ref}`sec:lob_order_arrival`), that incorporate the empirical observation that orders tend to cluster in time, something that can be explained if they are self-exciting.
+* First, we model the distribution of the arrival of orders to the market. These are point processes in continuous time, and a natural choice of models are the jump processes introduced in Chapter {ref}`stochastic_calculus`. The most simple process is the Poisson process, in which orders arrive independently. More realistic choices are for instance Hawkes processes ({numref}`Section %s <sec:lob_order_arrival>`), that incorporate the empirical observation that orders tend to cluster in time, something that can be explained if they are self-exciting.
 
 * Since a market has at least limit and market orders available, and possibly more, a second model can be used to choose the type of order conditional on the arrival of one order. This can be simply modelled with a categorical distribution (a generalization of a Bernoulli distribution for more than two discrete categories). Alternatively, a separate jump process can be modelled for each different order type.
 

@@ -1,5 +1,18 @@
 version: 1
 project:
+  numbering:
+    continue: true
+    title:
+      enabled: true
+    heading_1:
+      enabled: false
+    heading_3:
+      enabled: true
+      template: "Section %s"
+    heading_4:
+      enabled: true
+    heading_5:
+      enabled: true
   title: Advanced Analytics and Algorithmic Trading
   authors:
     - name: Javier Sabio González

@@ -340,7 +340,7 @@ ${\bf W}_t= (W_{1t}, W_{2t}, ..., W_{Nt})$ with the following properties:
 -   Each of the components of ${\bf W}_t$ has continuous trajectories
 
 (itos_lemma)=
-**Ito's Lemma**
+### Ito's Lemma
 We have seen that given the trajectory of a deterministic dynamical system, $y_t = f(t, {X_t})$, its behavior over a infinitesimal time-step is described by the following differential equation:
 
 $$dy = \frac{\partial f}{\partial t}dt + \sum_{n=1}^N \frac{\partial f}{\partial X_{i,t}} d X_{i,t}$$
@@ -635,7 +635,7 @@ which again follows a Gaussian distribution:
 
 $$S_t \sim N(S_0 + \int_0^t \mu_u du, \int_0^t \sigma_u^2 du)$$
 
-where we have used the properties of the stochastic integral discussed in section {ref}`sde`:
+where we have used the properties of the stochastic integral discussed in {numref}`Section %s <sde>`:
 
 **Connection to Gaussian processes**
 
@@ -1428,7 +1428,7 @@ $$dJ_t = Y \, dN_t$$
 with $P(dN_t = 1) = \lambda dt$.
 
 (itos_lemma_jumps)=
-**Ito's Lemma with Jumps**
+### Ito's Lemma with Jumps
 
 To analyze functions of jump diffusion processes, we need to extend the classical Ito's lemma to account for jumps. The Ito's lemma with jumps provides a framework for calculating the differential of a function applied to a process that includes both continuous and jump components.
 

@@ -277,7 +277,7 @@ A natural Bayesian approach to this trade-off is **Thompson Sampling** (also kno
 
 **Exploitation** arises naturally because, most of the time, the sampled parameters will be close to the posterior mean — the current best estimate — and the optimal action under the mean is also the optimal action under a typical sample. **Exploration** arises because the posterior is not a point mass: occasionally the sampler will draw parameters from the tail of the posterior, temporarily favoring a less-tried action. As data accumulates and the posterior concentrates, exploration decays automatically without requiring a separate tuning schedule.
 
-**Application: Bayesian demand estimation.** In the dynamic pricing setting described in {ref}`rfq_models`, a dealer continuously estimates a demand curve $D(\delta; w) = Q e^{-w_1 \delta}$ from historical price–demand pairs $\mathcal{D}_n = \{(\delta_i, d_i)\}_{i=1}^n$. Using log-linearization ($\log d_i = \log Q - w_1 \delta_i + \varepsilon_i$) and a Gaussian prior $w \sim \mathcal{N}(w_0, \Lambda_0)$, the posterior remains Gaussian (see {ref}`blr-section`):
+**Application: Bayesian demand estimation.** In the dynamic pricing setting described in {ref}`rfq_models`, a dealer continuously estimates a demand curve $D(\delta; w) = Q e^{-w_1 \delta}$ from historical price–demand pairs $\mathcal{D}_n = \{(\delta_i, d_i)\}_{i=1}^n$. Using log-linearization ($\log d_i = \log Q - w_1 \delta_i + \varepsilon_i$) and a Gaussian prior $w \sim \mathcal{N}(w_0, \Lambda_0)$, the posterior remains Gaussian (see {numref}`Section %s <blr-section>`):
 
 $$w | \mathcal{D}_n, \sigma^2 \sim \mathcal{N}(\mu_n, \Lambda_n)$$
 

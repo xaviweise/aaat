@@ -7,7 +7,7 @@ Stochastic optimal control (SOC) is the mathematical theory of making sequential
 
 The mathematical tools developed in this chapter provide the foundation for two distinct classes of trading problems addressed later in this book: *optimal execution scheduling* (chapter {ref}`optimal_execution`) and *optimal market making* (chapter {ref}`optimal_market_making`). In the execution problem, the agent must liquidate an inventory at minimum expected cost while controlling timing risk; the state is the remaining inventory and the control is the trading rate. In the market making problem, the agent must quote bid and ask prices dynamically to maximise expected profit while managing inventory risk; the state is the inventory and the control is the spread quoted around the mid-price. Despite the different economic contexts, both problems share the same mathematical structure: a stochastic dynamical system, a cost functional, and a backward equation — the Bellman equation in discrete time, or the Hamilton–Jacobi–Bellman equation in continuous time — that determines the value of the optimal policy at each state and time.
 
-The chapter is organised as follows. We begin with *discrete-time dynamic programming* ({ref}`sec:soc_dp`), which introduces Bellman's principle of optimality and the backward induction algorithm in the simplest setting, together with the *action-value function* that underlies model-free reinforcement-learning methods such as Q-learning, used later in chapter {ref}`execution_tactics`. We then extend to *continuous-time* control ({ref}`sec:hjb`), where the state follows a stochastic differential equation and the optimal value function satisfies the Hamilton–Jacobi–Bellman (HJB) partial differential equation; we also extend the HJB equation itself to state dynamics driven by controlled jump and point processes, the structure underlying both the market-making and the order-placement problems treated later in the book. Finally, we derive the *Linear–Quadratic Stochastic Control* (LQSC) framework ({ref}`sec:lqsc`), which yields closed-form solutions via Riccati equations and is the method of choice for execution and market making problems with quadratic cost structures.
+The chapter is organised as follows. We begin with *discrete-time dynamic programming* ({numref}`Section %s <sec:soc_dp>`), which introduces Bellman's principle of optimality and the backward induction algorithm in the simplest setting, together with the *action-value function* that underlies model-free reinforcement-learning methods such as Q-learning, used later in chapter {ref}`execution_tactics`. We then extend to *continuous-time* control ({numref}`Section %s <sec:hjb>`), where the state follows a stochastic differential equation and the optimal value function satisfies the Hamilton–Jacobi–Bellman (HJB) partial differential equation; we also extend the HJB equation itself to state dynamics driven by controlled jump and point processes, the structure underlying both the market-making and the order-placement problems treated later in the book. Finally, we derive the *Linear–Quadratic Stochastic Control* (LQSC) framework ({numref}`Section %s <sec:lqsc>`), which yields closed-form solutions via Riccati equations and is the method of choice for execution and market making problems with quadratic cost structures.
 
 (sec:soc_dp)=
 ## Dynamic programming in discrete time
@@ -70,7 +70,7 @@ where $\alpha \in (0, 1]$ is a learning rate and the bracketed quantity is known
 
 The finite-horizon, time-indexed formulation used throughout this chapter also has an infinite-horizon, stationary counterpart that is more common in the reinforcement-learning literature: a constant per-step cost structure, no fixed terminal time $N$, and a **discount factor** $\rho \in (0, 1)$ applied to future costs so that the infinite sum stays finite. In that setting the optimal policy no longer depends on calendar time, only on the current state, so the time index $k$ drops and the relations above become $V(x) = \min_u Q(x, u)$ and $Q(x, u) = c(x, u) + \rho\, \mathbb{E}_w\left[V(f(x, u, w))\right]$, with the same sample-based update as before.
 
-When the state or control space is too large to tabulate $Q_k(x, u)$ explicitly for every pair — as happens quickly once the state is augmented with order-book or order-flow features beyond the handful of variables used in the closed-form models of this chapter — $Q_k$ is instead approximated by a parametric function $Q_{k, \theta}(x, u)$, such as a neural network with weights $\theta$, fitted by minimising the squared temporal-difference error over a batch of observed transitions. This is the **Deep Q-Network (DQN)** approach. Chapter {ref}`execution_tactics` ({ref}`sec:tact_rl`) applies exactly this machinery — tabular Q-learning and DQN — to the order-placement problem, as a model-free alternative to the HJB-based solution derived earlier in that same chapter, precisely for the case where the Poisson fill-rate model that the HJB solution rests on is judged too restrictive to capture the fill dynamics actually observed in the data.
+When the state or control space is too large to tabulate $Q_k(x, u)$ explicitly for every pair — as happens quickly once the state is augmented with order-book or order-flow features beyond the handful of variables used in the closed-form models of this chapter — $Q_k$ is instead approximated by a parametric function $Q_{k, \theta}(x, u)$, such as a neural network with weights $\theta$, fitted by minimising the squared temporal-difference error over a batch of observed transitions. This is the **Deep Q-Network (DQN)** approach. Chapter {ref}`execution_tactics` ({numref}`Section %s <sec:tact_rl>`) applies exactly this machinery — tabular Q-learning and DQN — to the order-placement problem, as a model-free alternative to the HJB-based solution derived earlier in that same chapter, precisely for the case where the Poisson fill-rate model that the HJB solution rests on is judged too restrictive to capture the fill dynamics actually observed in the data.
 
 ### Backward induction algorithm
 
@@ -84,7 +84,7 @@ The Bellman equation defines a **backward induction** algorithm for computing th
 
 The algorithm sweeps backwards from the terminal time, propagating value information from the future into the current decision. Once all $V_k$ and $\pi_k^*$ are computed, the optimal forward trajectory is obtained by simulating the system under $\pi^*$ from $x_0$.
 
-The feasibility of the algorithm depends on the structure of the problem. When $\mathcal{X}$ is finite and small, the expectation and minimisation can be computed explicitly. When $\mathcal{X}$ is continuous, the value function is defined over an uncountable domain, and special structure must be exploited to obtain tractable solutions. The LQSC framework in {ref}`sec:lqsc` provides one such tractable case.
+The feasibility of the algorithm depends on the structure of the problem. When $\mathcal{X}$ is finite and small, the expectation and minimisation can be computed explicitly. When $\mathcal{X}$ is continuous, the value function is defined over an uncountable domain, and special structure must be exploited to obtain tractable solutions. The LQSC framework in {numref}`Section %s <sec:lqsc>` provides one such tractable case.
 
 ### Example: discrete inventory liquidation
 
@@ -117,7 +117,7 @@ Applying the Bellman principle over the short interval $[t, t + dt]$:
 
 $$J(t, x) = \min_{u \in \mathcal{U}} \, \mathbb{E}\left[c(t, x, u) \, dt + J(t + dt, X_{t+dt}) \,\Big|\, X_t = x\right]$$
 
-Using Ito's lemma (chapter {ref}`stochastic_calculus`, {ref}`itos_lemma`) to expand $J(t + dt, X_{t+dt})$:
+Using Ito's lemma (chapter {ref}`stochastic_calculus`, {numref}`Section %s <itos_lemma>`) to expand $J(t + dt, X_{t+dt})$:
 
 $$J(t + dt, X_{t+dt}) = J(t, x) + \frac{\partial J}{\partial t} dt + \frac{\partial J}{\partial x} dX_t + \frac{1}{2} \frac{\partial^2 J}{\partial x^2} (dX_t)^2$$
 
@@ -143,7 +143,7 @@ where $\nabla_x J$ is the gradient vector and $\nabla_{xx}^2 J$ is the Hessian m
 
 ### HJB for jump and point-process dynamics
 
-The derivation above assumes the state evolves continuously, driven only by a Wiener process. Several of the trading problems this book addresses instead have a state that changes through discrete *events* — a client order arriving and being filled, a resting limit order being executed — each of which moves the state by a finite amount at a random time, rather than diffusing continuously. The market maker's inventory in chapter {ref}`optimal_market_making` and the remaining quantity of a working limit order in chapter {ref}`execution_tactics` are both of this kind: between fills, nothing happens to them at all. Extending the derivation above to this setting requires only one new ingredient: the counting-process generalisation of Itô's lemma from chapter {ref}`stochastic_calculus` ({ref}`itos_lemma_jumps`), used in place of the diffusion-only Itô's lemma ({ref}`itos_lemma`) used earlier in this section.
+The derivation above assumes the state evolves continuously, driven only by a Wiener process. Several of the trading problems this book addresses instead have a state that changes through discrete *events* — a client order arriving and being filled, a resting limit order being executed — each of which moves the state by a finite amount at a random time, rather than diffusing continuously. The market maker's inventory in chapter {ref}`optimal_market_making` and the remaining quantity of a working limit order in chapter {ref}`execution_tactics` are both of this kind: between fills, nothing happens to them at all. Extending the derivation above to this setting requires only one new ingredient: the counting-process generalisation of Itô's lemma from chapter {ref}`stochastic_calculus` ({numref}`Section %s <itos_lemma_jumps>`), used in place of the diffusion-only Itô's lemma ({numref}`Section %s <itos_lemma>`) used earlier in this section.
 
 Consider a state that follows a jump-diffusion:
 
@@ -167,7 +167,7 @@ When several types of event can occur — as when a market maker can be filled o
 
 $$-\frac{\partial J}{\partial t} = \min_{u \in \mathcal{U}} \left[c(t,x,u) + \mu(x,u,t)\frac{\partial J}{\partial x} + \frac{1}{2}\sigma^2(x,t)\frac{\partial^2 J}{\partial x^2} + \sum_{i=1}^m \lambda_i(x,u,t)\Big(J\big(t,x+\Delta_i(x,u,t)\big) - J(t,x)\Big)\right]$$
 
-**Pure point-process control.** Several of the applications in this book — the single-order placement problem of chapter {ref}`execution_tactics` ({ref}`sec:tact_single`) in particular — have no diffusive component in the controlled state at all: between fills, the state simply does not move ($\mu = \sigma = 0$), and the entire HJB equation reduces to
+**Pure point-process control.** Several of the applications in this book — the single-order placement problem of chapter {ref}`execution_tactics` ({numref}`Section %s <sec:tact_single>`) in particular — have no diffusive component in the controlled state at all: between fills, the state simply does not move ($\mu = \sigma = 0$), and the entire HJB equation reduces to
 
 $$-\frac{\partial J}{\partial t} = \min_{u \in \mathcal{U}} \left[c(t,x,u) + \lambda(x,u,t)\Big(J\big(t,x+\Delta(x,u,t)\big) - J(t,x)\Big)\right]$$
 
@@ -185,7 +185,7 @@ which forces $x_T \approx 0$ in the limit. The terminal condition thus encodes t
 
 ### Connection to the Feynman–Kac theorem
 
-Once the optimal control $u^*(t, x)$ is substituted back into the HJB equation, the resulting PDE is linear in $J$ and takes the form covered by the Feynman–Kac theorem (chapter {ref}`stochastic_calculus`, section {ref}`feynman_kac`):
+Once the optimal control $u^*(t, x)$ is substituted back into the HJB equation, the resulting PDE is linear in $J$ and takes the form covered by the Feynman–Kac theorem (chapter {ref}`stochastic_calculus`, {numref}`Section %s <feynman_kac>`):
 
 $$\frac{\partial J}{\partial t} + \mu^*(x, t) \frac{\partial J}{\partial x} + \frac{1}{2}\sigma^2(x,t) \frac{\partial^2 J}{\partial x^2} - r \, J + c^*(t, x) = 0$$
 

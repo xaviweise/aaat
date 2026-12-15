@@ -1,3 +1,7 @@
+---
+numbering: false
+---
+
 (exercise_solutions)=
 
 # Exercise Solutions

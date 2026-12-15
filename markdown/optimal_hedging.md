@@ -11,7 +11,7 @@ For **derivative instruments** — options and other nonlinear payoff structures
 
 A third dimension — particular to dealer markets — is the interaction between hedging and quote management. In the Avellaneda-Stoikov framework of {ref}`optimal_market_making`, the dealer manages inventory through **quote skewing**: biasing bid and ask prices to attract trades in the direction that reduces inventory. Hedging in the market and skewing in quotes are substitutes, each with its own cost, and the optimal policy combines both. The connection between these two approaches and the conditions under which one dominates the other is a key result of this chapter.
 
-The chapter is organised as follows. We begin with **hedging flow products** ({ref}`sec:oh_flow`): minimum variance hedging ({ref}`sec:oh_mvh`), the compression of covariance structure via factor models and autoencoders ({ref}`sec:oh_factors`), sparse hedging under transaction costs ({ref}`sec:oh_lasso`), the pre-hedging decision when an anticipated client order is not yet executed ({ref}`sec:oh_prehedge`), and the unified analysis of skewing versus hedging ({ref}`sec:oh_skewhedge`). We then turn to **hedging derivatives** ({ref}`sec:oh_derivatives`): the discrete and transaction-cost-aware extension of BSM delta hedging ({ref}`sec:oh_bsm`), machine learning surrogates for large-scale Greeks computation ({ref}`sec:oh_ml`), and the model-free deep hedging framework ({ref}`sec:oh_deep`).
+The chapter is organised as follows. We begin with **hedging flow products** ({numref}`Section %s <sec:oh_flow>`): minimum variance hedging ({numref}`Section %s <sec:oh_mvh>`), the compression of covariance structure via factor models and autoencoders ({numref}`Section %s <sec:oh_factors>`), sparse hedging under transaction costs ({numref}`Section %s <sec:oh_lasso>`), the pre-hedging decision when an anticipated client order is not yet executed ({numref}`Section %s <sec:oh_prehedge>`), and the unified analysis of skewing versus hedging ({numref}`Section %s <sec:oh_skewhedge>`). We then turn to **hedging derivatives** ({numref}`Section %s <sec:oh_derivatives>`): the discrete and transaction-cost-aware extension of BSM delta hedging ({numref}`Section %s <sec:oh_bsm>`), machine learning surrogates for large-scale Greeks computation ({numref}`Section %s <sec:oh_ml>`), and the model-free deep hedging framework ({numref}`Section %s <sec:oh_deep>`).
 
 (sec:oh_flow)=
 ## Hedging Flow Products
@@ -74,7 +74,7 @@ $$\sum_j h_j B_{jk}^{(\text{hedge})} = \sum_i q_i B_{ik}^{(\text{book})}, \qquad
 
 This is a system of $K$ linear equations in $K$ unknowns (assuming exactly $K$ hedge instruments), easily solved. When more hedge instruments are available, the system is under-determined and an additional criterion — minimum gross notional, minimum turnover, or maximum $R^2$ — is needed.
 
-**PCA hedging of the yield curve.** In fixed income, the factors are naturally extracted from the principal components of the historical yield changes $\Delta\mathbf{r}_t \in \mathbb{R}^D$, where $D$ is the number of maturities on the curve. As shown in {ref}`sec:ddm_pca`, the PCA factors ordered by explained variance correspond to:
+**PCA hedging of the yield curve.** In fixed income, the factors are naturally extracted from the principal components of the historical yield changes $\Delta\mathbf{r}_t \in \mathbb{R}^D$, where $D$ is the number of maturities on the curve. As shown in {numref}`Section %s <sec:ddm_pca>`, the PCA factors ordered by explained variance correspond to:
 
 - **Level** ($k=1$): a near-parallel shift of the yield curve, explaining 70–85% of variance
 - **Slope** ($k=2$): a steepening or flattening, explaining 10–15%
@@ -96,7 +96,7 @@ Top row: sample yield curves (left) and the first three PCA eigenvectors (right)
 
 **Autoencoders for nonlinear factor hedging.** The PCA decomposition is linear: it maps the yield curve into a linear subspace. When the yield curve dynamics contain significant nonlinearities — as they often do during stress periods when the curve can invert sharply or exhibit unusual curvature patterns — a linear projection into three factors can leave substantial unexplained variance that a nonlinear factor model would capture.
 
-Autoencoders, introduced in {ref}`sec:ddm_autoencoders`, learn a nonlinear compressed representation. An autoencoder trained on a dataset of historical yield curves $\{\mathbf{r}_t\}$ learns:
+Autoencoders, introduced in {numref}`Section %s <sec:ddm_autoencoders>`, learn a nonlinear compressed representation. An autoencoder trained on a dataset of historical yield curves $\{\mathbf{r}_t\}$ learns:
 
 - Encoder $f_\phi: \mathbb{R}^D \to \mathbb{R}^M$: compresses the yield curve to $M$ latent factors
 - Decoder $g_\psi: \mathbb{R}^M \to \mathbb{R}^D$: reconstructs the curve from the factors
@@ -118,7 +118,7 @@ The minimum variance hedge uses all $K$ available instruments, potentially with 
 
 $$\min_{\mathbf{h}} \left[\frac{1}{2}\mathbf{h}^T\boldsymbol{\Sigma}_{HH}\mathbf{h} - q\,\mathbf{h}^T\boldsymbol{\sigma}_{XH}\right] + \lambda\|\mathbf{h}\|_1$$
 
-The first bracket is the negative of the covariance between hedge and exposure — minimising it promotes variance reduction. The $\ell_1$ penalty encourages sparse solutions: for sufficiently large $\lambda$, many components of $\mathbf{h}$ are set exactly to zero, leaving a small subset of active hedge instruments. As shown in {ref}`sec:ddm_regularization`, the Lasso path traces out the solution as $\lambda$ varies from 0 (full minimum variance solution) to $\infty$ (zero hedge): instruments enter the active set one by one in decreasing order of their marginal contribution to variance reduction. The tuning parameter $\lambda$ is chosen by cross-validation or by explicit transaction cost accounting: set $\lambda = c \cdot \text{bid-ask}$, where $c$ is the expected frequency of rebalancing.
+The first bracket is the negative of the covariance between hedge and exposure — minimising it promotes variance reduction. The $\ell_1$ penalty encourages sparse solutions: for sufficiently large $\lambda$, many components of $\mathbf{h}$ are set exactly to zero, leaving a small subset of active hedge instruments. As shown in {numref}`Section %s <sec:ddm_regularization>`, the Lasso path traces out the solution as $\lambda$ varies from 0 (full minimum variance solution) to $\infty$ (zero hedge): instruments enter the active set one by one in decreasing order of their marginal contribution to variance reduction. The tuning parameter $\lambda$ is chosen by cross-validation or by explicit transaction cost accounting: set $\lambda = c \cdot \text{bid-ask}$, where $c$ is the expected frequency of rebalancing.
 
 **Elastic net hedge.** An extension combines $\ell_1$ and $\ell_2$ penalties:
 
@@ -255,7 +255,7 @@ Machine learning surrogates — functions learned from a training set of $(x, C(
 
 **Monotonicity constraints.** The key challenge for pricing surrogates is preserving **no-arbitrage monotonicity**: a call price must be non-increasing in strike $K$ (for fixed other parameters), non-decreasing in spot $S$, non-decreasing in volatility $\sigma$, and non-decreasing in time to maturity $T$ (for vanilla options without discrete cash flows). A standard neural network violates these constraints in regions of the input space where training data are sparse, producing negative deltas or decreasing prices as volatility rises — outputs that would imply arbitrage in the option book.
 
-As discussed in {ref}`sec:ddm_monotone`, **monotone neural networks** enforce these constraints at the architectural level by restricting weight matrices to be element-wise non-negative for the inputs that require monotone behavior, combined with a non-decreasing activation function. The practical approach for option pricing:
+As discussed in {numref}`Section %s <sec:ddm_monotone>`, **monotone neural networks** enforce these constraints at the architectural level by restricting weight matrices to be element-wise non-negative for the inputs that require monotone behavior, combined with a non-decreasing activation function. The practical approach for option pricing:
 
 1. Train a monotone network $\hat{C}_\theta(S, K, T, \sigma, r)$ on a grid of BSM prices (or on implied vol surface fits to market data)
 2. Compute the delta via automatic differentiation: $\hat{\Delta} = \partial\hat{C}_\theta/\partial S$
@@ -328,4 +328,4 @@ Left: P&L distribution of deep hedging versus BSM delta hedging for a short call
 
 5. In the deep hedging framework with variance risk measure and no transaction costs, show that the optimal policy $\pi^*_t(I_t) = N(d_1(S_t))$ (BSM delta) achieves the global minimum of the variance objective. *(Hint: use the fact that the BSM replicating portfolio achieves $Z^{\boldsymbol{\delta}} = 0$ almost surely under GBM dynamics.)*
 
-6. Consider the skew-versus-hedge problem ({ref}`sec:oh_skewhedge`) with a single instrument and symmetric arrival rates. Show that the no-trade band threshold $q^*$ from {cite:t}`barzykin2023skewhedge` increases linearly in $c$ (the unit hedging cost) and decreases as $A^{-1/2}$ (the inverse square root of the order arrival rate). Explain the economic intuition behind each dependence.
+6. Consider the skew-versus-hedge problem ({numref}`Section %s <sec:oh_skewhedge>`) with a single instrument and symmetric arrival rates. Show that the no-trade band threshold $q^*$ from {cite:t}`barzykin2023skewhedge` increases linearly in $c$ (the unit hedging cost) and decreases as $A^{-1/2}$ (the inverse square root of the order arrival rate). Explain the economic intuition behind each dependence.

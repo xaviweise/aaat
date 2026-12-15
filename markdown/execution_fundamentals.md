@@ -7,7 +7,7 @@ As introduced in chapter {ref}`algorithmic_trading`, execution algorithms have a
 
 The challenge of execution is fundamentally a consequence of market microstructure. In a hypothetical market with unlimited and instantaneous liquidity at a single price, every order would be filled at that price and transaction costs would reduce to simple commissions. In reality, liquidity at any given price level is finite, large orders move prices against the trader, and delay exposes the unexecuted portion to price uncertainty. Managing these effects—collectively known as *transaction costs*—is the central problem that execution algorithms are designed to solve.
 
-This chapter develops the conceptual and quantitative framework for algorithmic execution. We examine the economic motivations for execution optimization ({ref}`sec:exec_objective`), catalogue the costs that arise when trading large orders ({ref}`sec:exec_risks`), and introduce the benchmarks used to evaluate and price execution quality ({ref}`sec:exec_benchmarks`). The section on execution strategies and tactics ({ref}`sec:exec_strategies`) provides an overview of the algorithmic landscape, which is treated in depth in the subsequent chapters: chapter {ref}`optimal_execution` derives optimal execution schedules mathematically, and chapter {ref}`execution_tactics` addresses the micro-level problem of optimal order placement. The quantitative models of limit order book dynamics that underpin tactic design — order arrival processes, fill probability, market impact, and short-term price prediction — are developed in Chapter {ref}`lob_models` of the preceding Advanced Analytics for Financial Markets block.
+This chapter develops the conceptual and quantitative framework for algorithmic execution. We examine the economic motivations for execution optimization ({numref}`Section %s <sec:exec_objective>`), catalogue the costs that arise when trading large orders ({numref}`Section %s <sec:exec_risks>`), and introduce the benchmarks used to evaluate and price execution quality ({numref}`Section %s <sec:exec_benchmarks>`). The section on execution strategies and tactics ({numref}`Section %s <sec:exec_strategies>`) provides an overview of the algorithmic landscape, which is treated in depth in the subsequent chapters: chapter {ref}`optimal_execution` derives optimal execution schedules mathematically, and chapter {ref}`execution_tactics` addresses the micro-level problem of optimal order placement. The quantitative models of limit order book dynamics that underpin tactic design — order arrival processes, fill probability, market impact, and short-term price prediction — are developed in Chapter {ref}`lob_models` of the preceding Advanced Analytics for Financial Markets block.
 
 (sec:exec_objective)=
 ## The execution business objective
@@ -24,7 +24,7 @@ This problem is particularly acute for large asset managers—mutual funds, pens
 
 Banks, broker-dealers, and specialized execution firms frequently execute orders on behalf of clients who prefer to delegate this function. This *agency execution* business is commercially significant: clients compensate providers through commissions, bid-offer spreads, or agreed benchmark-relative pricing arrangements.
 
-In a competitive market for execution services, providers have a strong incentive to optimize their algorithms, since better execution allows more competitive pricing or higher margins. This competitive dynamic also creates a need for *transparency and measurement*: a client who delegates execution must be able to assess the quality of what was delivered. This requirement drives the use of standardized benchmarks—reference prices against which execution cost is measured—and gives rise to the practice of Transaction Cost Analysis (TCA), discussed in {ref}`sec:exec_tca`.
+In a competitive market for execution services, providers have a strong incentive to optimize their algorithms, since better execution allows more competitive pricing or higher margins. This competitive dynamic also creates a need for *transparency and measurement*: a client who delegates execution must be able to assess the quality of what was delivered. This requirement drives the use of standardized benchmarks—reference prices against which execution cost is measured—and gives rise to the practice of Transaction Cost Analysis (TCA), discussed in {numref}`Section %s <sec:exec_tca>`.
 
 (sec:exec_risks)=
 ## Execution Risks and Tradeoffs
@@ -132,7 +132,7 @@ When a client delegates a block order to a broker-dealer, a benchmark is used to
 3. Select a percentile of the loss tail—aggressive providers may target around the 50th percentile; conservative ones typically use between the 5th and 35th percentile—sufficient to make the business profitable on average.
 4. Quote the client: **price = benchmark + selected percentile**.
 
-This mechanism aligns the incentives of broker and client and allows objective performance reporting. The transparency it enables is also a regulatory requirement under best execution rules (see {ref}`sec:exec_tca`).
+This mechanism aligns the incentives of broker and client and allows objective performance reporting. The transparency it enables is also a regulatory requirement under best execution rules (see {numref}`Section %s <sec:exec_tca>`).
 
 ### Implementation Shortfall
 

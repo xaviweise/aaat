@@ -1,3 +1,7 @@
+---
+numbering: false
+---
+
 (release_notes)=
 
 # Release Notes
