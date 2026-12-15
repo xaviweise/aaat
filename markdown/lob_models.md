@@ -108,6 +108,10 @@ typically computed separately for different day types (Monday vs Friday, option 
 
 The static curve is robust and easy to implement but ignores all intraday information. It is appropriate when the forecast horizon covers most of the remaining trading day and no intraday context is available. For shorter horizons where intraday context has accumulated, dynamic models are preferable.
 
+### Multivariate log-normal model
+
+{cite:t}`busseti2015vwap` model the intraday volume profile as a multivariate log-normal distribution, with three components layered on top of each other: an average intraday seasonal shape, the U-shaped curve already described; a stock-specific scale factor capturing how liquid a given name typically is; and a covariance structure across bins, since volume in one bin is informative about volume in the next, captured with a low-rank-plus-banded covariance matrix that is tractable to update as the day unfolds. Conditioning this log-normal model on the volume observed through bin $n-1$ is a standard Gaussian conditioning, a Schur complement calculation, and gives closed-form conditional moments for the volume still to trade. These conditional moments are exactly the inputs a dynamic, volume-adaptive execution strategy needs at every bin to update its forecast of the volume remaining in the day, for instance the VWAP-tracking strategy of {numref}`Section %s <sec:vwap_target>`.
+
 ### Dynamic prediction with KNN
 
 **$k$-nearest-neighbour (KNN) regression** uses the partial intraday volume history to find "similar" historical days and predict the remaining volume profile from their realized outcomes. Given a feature vector $\mathbf{x}_t$ capturing the cumulative volume fraction up to time $t$ (and optionally other context variables such as day-of-week, realized volatility, or the volume of a leading correlated instrument), the KNN forecast is:
@@ -116,9 +120,17 @@ $$
 \hat{V}_{t:\text{eod}} = \frac{1}{k} \sum_{j \in \mathcal{N}_k(\mathbf{x}_t)} V_{j,t:\text{eod}},
 $$
 
-where $\mathcal{N}_k(\mathbf{x}_t)$ is the set of $k$ historical days most similar to the current feature vector under some distance metric (typically Euclidean or cosine distance). KNN requires no parametric assumptions about the volume curve shape and automatically adapts to the intraday context. Busseti and Boyd {cite:p}`busseti2015vwap` discuss this class of volume-adaptive VWAP strategies.
+where $\mathcal{N}_k(\mathbf{x}_t)$ is the set of $k$ historical days most similar to the current feature vector under some distance metric (typically Euclidean or cosine distance). KNN requires no parametric assumptions about the volume curve shape and automatically adapts to the intraday context.
 
 For large historical datasets, exact KNN search scales as $O(N)$ per query. **Approximate nearest-neighbour (ANN)** methods — ball-trees, locality-sensitive hashing, or FAISS — reduce this to $O(\log N)$, making real-time volume prediction tractable over multi-year historical databases. ANN methods are discussed further in Chapter {ref}`data_driven_methods` in the context of retrieval-augmented models.
+
+### State-space forecasting with a Kalman filter
+
+{cite:t}`chen2016forecasting` cast intraday volume prediction as a state-space model and estimate it with a Kalman filter, which updates its volume forecast recursively as each new bin is observed rather than re-estimating the whole model from scratch. This recursive structure makes it a natural, low-latency companion to any downstream strategy that itself updates bin by bin, since the filter's updating step and the strategy's correction step can run on the same cadence.
+
+### Cross-sectional machine-learning forecasts
+
+More recently, {cite:t}`cucuringu2025forecasting` revisit the problem with machine-learning models trained on a wide set of high-frequency predictors, and find that intraday volume is considerably more predictable than the simple seasonal-plus-noise picture suggests, once cross-sectional information, the fact that volume co-moves across related stocks on the same day, is exploited alongside each stock's own history.
 
 ### Total daily volume
 
@@ -130,6 +142,8 @@ Predicting the total day volume $V_{\text{day}}$ at the start of trading is usef
 - **Return on open**: a large gap at the open predicts elevated intraday activity as participants adjust positions.
 
 Simple exponential smoothing, linear regression, and gradient boosting all perform well in practice; the choice matters less than feature engineering.
+
+A practical caution applies regardless of which model is used: outliers deserve particular care, since a handful of abnormal days, crashes, outages, erroneous prints, can distort an average-based estimate of the seasonal curve disproportionately, and medians or other robust estimators are generally preferable to means when building the historical baseline a forecasting model is trained against. In practice, most data vendors and brokers do not expect every desk to build this machinery from scratch, and instead supply a pre-computed static volume curve per instrument each day, leaving the choice of forecasting model, and whether to use it in a static or dynamic execution strategy, to the user.
 
 (sec:lob_features)=
 ## LOB features
