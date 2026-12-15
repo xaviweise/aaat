@@ -2,6 +2,10 @@
 
 # Release Notes
 
+## 12.26 
+Restructured both optimal execution and optimal market making chapters to improve readability, fix bugs, include new simulations, 
+
+
 ## 11.26
 Reviewed chapter one. Various improvements in execution theory and stochastic optimal control sections using feedback from students.
 
