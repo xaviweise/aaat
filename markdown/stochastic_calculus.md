@@ -1333,7 +1333,7 @@ $$ P(N_{t_i+\Delta t} = n \mid N_{t_i} = n) \simeq 1-\lambda \Delta t$$
 
 which is a random binary variable with probability $\Delta t$. Therefore, starting at $t = 0$, we can build paths of the Poisson process by using samples of this binary variable. At every time-step $t_i$ we keep or increase the counter $N_{t_i}$ depending on the result. The following plot shows such simulation of a Poisson process.
 
-```{figure} figures/poisson_process.png
+```{figure} figures/Poisson_process.png
 :name: fig:poisson_process
 :width: 8in
 Simulation of a Poisson process in a discrete grid with 50 time-steps and intensity $\lambda = 0.2$

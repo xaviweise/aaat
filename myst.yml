@@ -16,7 +16,7 @@ project:
   title: Advanced Analytics and Algorithmic Trading
   authors:
     - name: Javier Sabio González
-  github: https://xaviweise.github.io/aaat/
+  github: https://github.com/xaviweise/aaat
   bibliography:
     - references.bib
   exports:
@@ -93,7 +93,8 @@ site:
   options:
     folders: true
     base_url: "/"
-  template: book-theme
+  # Pinned (book-theme v1.3.1) so that local and CI builds render the same site.
+  template: https://github.com/myst-templates/book-theme/archive/45706bc.zip
   actions:
     - title: Advanced Analytics and Algorithmic Trading
       url: https://www.datasciencealgotrading.com

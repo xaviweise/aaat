@@ -1,0 +1,83 @@
+# Builds the book on every pull request, and publishes it on every push to main.
+# The site is served from the gh-pages branch (Settings > Pages > "Deploy from a branch").
+name: Build and publish book
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SITE_DOMAIN: www.datasciencealgotrading.com
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install Jupyter Book
+        run: pip install jupyter-book==2.1.0
+      - name: Build HTML
+        # The site lives at the root of its domain, so BASE_URL must stay unset.
+        run: jupyter-book build --html
+      - name: Check that every referenced figure exists
+        # MyST reports a missing image but still exits successfully.
+        run: |
+          missing=0
+          for figure in $(grep -hoE 'figures/[A-Za-z0-9_.-]+\.(png|jpg|svg)' markdown/*.md | sort -u); do
+            if [ ! -f "markdown/$figure" ]; then
+              echo "::error::Missing image markdown/$figure (file names are case-sensitive)"
+              missing=1
+            fi
+          done
+          exit $missing
+      - name: Set the public domain in the sitemap and robots.txt
+        # The static build writes its temporary localhost address into these files.
+        run: |
+          sed -i "s#http://localhost:[0-9]*#https://$SITE_DOMAIN#g" \
+            _build/html/sitemap.xml _build/html/robots.txt
+          ! grep -n localhost _build/html/sitemap.xml _build/html/robots.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: _build/html
+          retention-days: 7
+
+  publish:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+    concurrency:
+      group: publish-site
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: _build/html
+      - name: Publish to gh-pages
+        run: |
+          pip install ghp-import==2.1.0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --depth=1 origin +refs/heads/gh-pages:refs/remotes/origin/gh-pages
+          ghp-import -n -p -f -c "$SITE_DOMAIN" -m "Publish $GITHUB_SHA" _build/html
+      - name: Request the GitHub Pages build
+        # Pushes made with GITHUB_TOKEN do not trigger a Pages build on their own.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

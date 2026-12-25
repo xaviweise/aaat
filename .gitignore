@@ -1,5 +1,5 @@
 # MyST build outputs
 _build
 
-# MyST build outputs
-_build
+# Machine-specific Claude Code settings
+.claude/settings.local.json
