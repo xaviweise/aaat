@@ -1,6 +1,17 @@
+---
+numbering: false
+---
+
 (release_notes)=
 
 # Release Notes
+
+## 12.26 
+Restructured both optimal execution and optimal market making chapters to improve readability, fix bugs, and include new simulations.
+
+
+## 11.26
+Reviewed chapter one. Various improvements in execution theory and stochastic optimal control sections using feedback from students.
 
 ## 07.26
 Changed the book blocks structure to introduce a new block on Advanced Analytics for Financial Markets. Completed first version of execution tactics and LOB modelling chapters. Updated the glossary section. Provided extra supporting notebooks. Fixed errors.

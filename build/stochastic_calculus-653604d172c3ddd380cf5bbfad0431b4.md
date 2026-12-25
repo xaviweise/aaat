@@ -340,7 +340,7 @@ ${\bf W}_t= (W_{1t}, W_{2t}, ..., W_{Nt})$ with the following properties:
 -   Each of the components of ${\bf W}_t$ has continuous trajectories
 
 (itos_lemma)=
-**Ito's Lemma**
+### Ito's Lemma
 We have seen that given the trajectory of a deterministic dynamical system, $y_t = f(t, {X_t})$, its behavior over a infinitesimal time-step is described by the following differential equation:
 
 $$dy = \frac{\partial f}{\partial t}dt + \sum_{n=1}^N \frac{\partial f}{\partial X_{i,t}} d X_{i,t}$$
@@ -1333,7 +1333,7 @@ $$ P(N_{t_i+\Delta t} = n \mid N_{t_i} = n) \simeq 1-\lambda \Delta t$$
 
 which is a random binary variable with probability $\Delta t$. Therefore, starting at $t = 0$, we can build paths of the Poisson process by using samples of this binary variable. At every time-step $t_i$ we keep or increase the counter $N_{t_i}$ depending on the result. The following plot shows such simulation of a Poisson process.
 
-```{figure} figures/poisson_process.png
+```{figure} figures/Poisson_process.png
 :name: fig:poisson_process
 :width: 8in
 Simulation of a Poisson process in a discrete grid with 50 time-steps and intensity $\lambda = 0.2$
@@ -1428,7 +1428,7 @@ $$dJ_t = Y \, dN_t$$
 with $P(dN_t = 1) = \lambda dt$.
 
 (itos_lemma_jumps)=
-**Ito's Lemma with Jumps**
+### Ito's Lemma with Jumps
 
 To analyze functions of jump diffusion processes, we need to extend the classical Ito's lemma to account for jumps. The Ito's lemma with jumps provides a framework for calculating the differential of a function applied to a process that includes both continuous and jump components.
 

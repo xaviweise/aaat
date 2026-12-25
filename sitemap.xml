@@ -1,136 +1,136 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?xml-stylesheet type="text/xsl" href="http://localhost:3000/sitemap_style.xsl" ?>
+<?xml-stylesheet type="text/xsl" href="https://www.datasciencealgotrading.com/sitemap_style.xsl" ?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>http://localhost:3000</loc>
+    <loc>https://www.datasciencealgotrading.com</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/markdown/releases</loc>
+    <loc>https://www.datasciencealgotrading.com/markdown/releases</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/markdown/dedication</loc>
+    <loc>https://www.datasciencealgotrading.com/markdown/dedication</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/markdown/preface</loc>
+    <loc>https://www.datasciencealgotrading.com/markdown/preface</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/markdown/symbollist</loc>
+    <loc>https://www.datasciencealgotrading.com/markdown/symbollist</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/markdown/intro-financial-markets</loc>
+    <loc>https://www.datasciencealgotrading.com/markdown/intro-financial-markets</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/markdown/intro-financial-instruments</loc>
+    <loc>https://www.datasciencealgotrading.com/markdown/intro-financial-instruments</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/markdown/algorithmic-trading</loc>
+    <loc>https://www.datasciencealgotrading.com/markdown/algorithmic-trading</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/markdown/intro-bayesian</loc>
+    <loc>https://www.datasciencealgotrading.com/markdown/intro-bayesian</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/markdown/intro-causal</loc>
+    <loc>https://www.datasciencealgotrading.com/markdown/intro-causal</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/markdown/stochastic-calculus</loc>
+    <loc>https://www.datasciencealgotrading.com/markdown/stochastic-calculus</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/markdown/stochastic-optimal-control</loc>
+    <loc>https://www.datasciencealgotrading.com/markdown/stochastic-optimal-control</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/markdown/data-driven-methods</loc>
+    <loc>https://www.datasciencealgotrading.com/markdown/data-driven-methods</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/markdown/generative-ai</loc>
+    <loc>https://www.datasciencealgotrading.com/markdown/generative-ai</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/markdown/market-microstructure</loc>
+    <loc>https://www.datasciencealgotrading.com/markdown/market-microstructure</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/markdown/lob-models</loc>
+    <loc>https://www.datasciencealgotrading.com/markdown/lob-models</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/markdown/rfq-models</loc>
+    <loc>https://www.datasciencealgotrading.com/markdown/rfq-models</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/markdown/fair-price-estimation</loc>
+    <loc>https://www.datasciencealgotrading.com/markdown/fair-price-estimation</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/markdown/liquidity-modelling</loc>
+    <loc>https://www.datasciencealgotrading.com/markdown/liquidity-modelling</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/markdown/execution-fundamentals</loc>
+    <loc>https://www.datasciencealgotrading.com/markdown/execution-fundamentals</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/markdown/optimal-execution</loc>
+    <loc>https://www.datasciencealgotrading.com/markdown/optimal-execution</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/markdown/execution-tactics</loc>
+    <loc>https://www.datasciencealgotrading.com/markdown/execution-tactics</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/markdown/market-making-fundamentals</loc>
+    <loc>https://www.datasciencealgotrading.com/markdown/market-making-fundamentals</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/markdown/optimal-market-making</loc>
+    <loc>https://www.datasciencealgotrading.com/markdown/optimal-market-making</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/markdown/optimal-hedging</loc>
+    <loc>https://www.datasciencealgotrading.com/markdown/optimal-hedging</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/markdown/quant-investment-fundamentals</loc>
+    <loc>https://www.datasciencealgotrading.com/markdown/quant-investment-fundamentals</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/markdown/optimal-investment-theory</loc>
+    <loc>https://www.datasciencealgotrading.com/markdown/optimal-investment-theory</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/markdown/glossary</loc>
+    <loc>https://www.datasciencealgotrading.com/markdown/glossary</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/markdown/exercise-solutions</loc>
+    <loc>https://www.datasciencealgotrading.com/markdown/exercise-solutions</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/markdown/references</loc>
+    <loc>https://www.datasciencealgotrading.com/markdown/references</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/notebooks/stochastic-calculus</loc>
+    <loc>https://www.datasciencealgotrading.com/notebooks/stochastic-calculus</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/notebooks/bayesian-theory</loc>
+    <loc>https://www.datasciencealgotrading.com/notebooks/bayesian-theory</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/notebooks/market-microstructure</loc>
+    <loc>https://www.datasciencealgotrading.com/notebooks/market-microstructure</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/notebooks/lob-models</loc>
+    <loc>https://www.datasciencealgotrading.com/notebooks/lob-models</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/notebooks/execution-algorithms</loc>
+    <loc>https://www.datasciencealgotrading.com/notebooks/execution-algorithms</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/notebooks/execution-tactics</loc>
+    <loc>https://www.datasciencealgotrading.com/notebooks/execution-tactics</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/notebooks/fair-price-estimation</loc>
+    <loc>https://www.datasciencealgotrading.com/notebooks/fair-price-estimation</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/notebooks/liquidity-modelling</loc>
+    <loc>https://www.datasciencealgotrading.com/notebooks/liquidity-modelling</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/notebooks/rfq-models</loc>
+    <loc>https://www.datasciencealgotrading.com/notebooks/rfq-models</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/notebooks/market-making</loc>
+    <loc>https://www.datasciencealgotrading.com/notebooks/market-making</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/notebooks/generative-ai</loc>
+    <loc>https://www.datasciencealgotrading.com/notebooks/generative-ai</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/notebooks/data-driven-methods</loc>
+    <loc>https://www.datasciencealgotrading.com/notebooks/data-driven-methods</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/notebooks/optimal-hedging</loc>
+    <loc>https://www.datasciencealgotrading.com/notebooks/optimal-hedging</loc>
   </url>
   <url>
-    <loc>http://localhost:3000/notebooks/quant-investment</loc>
+    <loc>https://www.datasciencealgotrading.com/notebooks/quant-investment</loc>
   </url>
 </urlset>
