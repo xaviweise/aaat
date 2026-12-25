@@ -7,7 +7,7 @@ numbering: false
 # Release Notes
 
 ## 12.26 
-Restructured both optimal execution and optimal market making chapters to improve readability, fix bugs, include new simulations, 
+Restructured both optimal execution and optimal market making chapters to improve readability, fix bugs, and include new simulations.
 
 
 ## 11.26
