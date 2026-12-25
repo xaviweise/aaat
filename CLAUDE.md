@@ -115,10 +115,11 @@ still wrong.
 
 ## Writing style
 
-- Write narrative, pedagogical prose in full sentences. Do not use em dashes ("—") or short,
-  semicolon-chained clauses strung together; restructure into two plain sentences or a
-  comma/parenthetical instead. Before finishing any prose edit, grep the touched file for "—" and
-  rewrite any hits.
+- Write narrative, pedagogical prose in full sentences. Avoid overusing em dashes ("—"): the
+  author's own style is separate sentences or parentheses, with a comma where it reads naturally.
+  This is a strong preference rather than a ban, so an occasional dash can stay where it is clearly
+  the best option. Do not string together short, semicolon-chained clauses either. Before finishing
+  any prose edit, grep the touched file for "—" and rewrite the hits that are not needed.
 - Avoid stacking many short "epigraph-style" bolded run-in labels in a paragraph (e.g. **Setup:**,
   **State space:**, **Riccati solution:** each starting its own mini-paragraph). A short list of
   genuinely parallel, enumerable items inside one paragraph (e.g. "On safety: ... On sample
