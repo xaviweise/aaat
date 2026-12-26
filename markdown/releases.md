@@ -7,7 +7,7 @@ numbering: false
 # Release Notes
 
 ## 12.26 
-Restructured both optimal execution and optimal market making chapters to improve readability, fix bugs, and include new simulations.
+Restructured both optimal execution and optimal market making chapters to improve readability, fix bugs, and include new simulations. Reviewed the Financial Markets chapter: updated regulation and market data, and added figures, exercises, and a supporting notebook with a model of bank runs.
 
 
 ## 11.26
