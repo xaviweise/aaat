@@ -179,7 +179,7 @@ Negotiable CDs are issued at face value and pay interest at maturity, making the
 
 $$\text{Proceeds at maturity} = N \left(1 + r \cdot \frac{T}{360}\right)$$
 
-where $r$ is the agreed deposit rate and $T$ is the term in days. The yield on negotiable CDs trades at a spread above comparable T-bill yields, reflecting the credit risk of the issuing bank and the lower liquidity of secondary markets relative to government paper. During periods of banking stress, CD spreads widen sharply, providing a real-time signal of perceived bank credit risk. Euro-dollar CDs (dollar-denominated CDs issued by banks outside the United States) form an important segment of the global money market, particularly in London, where the interbank market for dollar deposits was also the reference for LIBOR.
+where $r$ is the agreed deposit rate and $T$ is the term in days. The yield on negotiable CDs trades at a spread above comparable T-bill yields, reflecting the credit risk of the issuing bank and the lower liquidity of secondary markets relative to government paper. During periods of banking stress, CD spreads widen sharply, providing a real-time signal of perceived bank credit risk. Euro-dollar CDs (dollar-denominated CDs issued by banks outside the United States) form an important segment of the global money market, particularly in London.
 
 ##### Repurchase Agreements (Repos)
 
@@ -197,7 +197,7 @@ At maturity, the bank repays \$98.06 million and receives back its \$100 million
 
 Repos are also integral to the market-making business. Suppose a dealer sells a bond to an asset manager such as Amundi, but does not hold the bond in inventory. The dealer can borrow the bond in the repo market, for instance from another asset manager like BlackRock, who lends it against cash collateral. The dealer delivers the bond to the client and must then either wait for another client to take the opposite position, renew the repo agreement upon maturity, or buy the bond in the interbank market to close the position. This continuous use of repos allows dealers to provide liquidity and make markets without holding large inventories of bonds.
 
-Repos also underpin short selling in bonds, as they provide the mechanism by which short sellers borrow securities to sell them in anticipation of price declines. In equities, the same role is played by the *securities lending* market. However, short positions carry significant risk if prices rise. Public data on open short positions (such as the short‐interest reports published by FINRA, NYSE, and Nasdaq) allow regulators and market participants to monitor short activity and its potential influence on price pressure and funding conditions. For example, the GameStop short squeeze in early 2021 {cite:p}`SEC2021gamestop` demonstrated how short sellers can face extreme pressure when prices move unexpectedly, forcing them to cover positions at large losses. Being right is not enough either. The investors portrayed in *The Big Short* {cite:p}`Lewis2010bigshort`, who bet against subprime mortgages by buying credit default swaps instead of borrowing securities, had to pay premiums and post collateral for years before the market proved them right.
+Repos also underpin short selling, as they provide a mechanism by which short sellers borrow securities to sell them in anticipation of price declines. This is the usual channel in bonds. Equities are also traded in repos, mainly as baskets of shares used to raise cash, while a specific stock is more often borrowed in the closely related *securities lending* market {cite:p}`ICMARepoFAQ`. However, short positions carry significant risk if prices rise. Public data on open short positions (such as the short‐interest reports published by FINRA, NYSE, and Nasdaq) allow regulators and market participants to monitor short activity and its potential influence on price pressure and funding conditions. For example, the GameStop short squeeze in early 2021 {cite:p}`SEC2021gamestop` demonstrated how short sellers can face extreme pressure when prices move unexpectedly, forcing them to cover positions at large losses. Being right is not enough either: the investors portrayed in *The Big Short* {cite:p}`Lewis2010bigshort`, who bet against subprime mortgages, had to bear the cost of their positions for years before the market proved them right.
 
 (sec:ifi_fixed_income)=
 ### Fixed Income 
@@ -210,9 +210,9 @@ Across all cases, the dominant fixed income instrument is the **bond**, characte
 
 #### Valuation of fixed income instruments
 
-As we will discuss in chapter {ref}`fair_price_estimation`, the theoretical foundation of fixed income valuation is the **time value of money**: a payment received in the future is worth less than the same payment today, because money received today can be invested in the meantime. If the interest rate for a maturity of $t$ years is $r_t$, one unit paid at $t$ is worth $1/(1+r_t)^t$ today.
+As we will discuss in chapter {ref}`fair_price_estimation`, the theoretical foundation of fixed income valuation is the **time value of money**: a payment received in the future is worth less than the same payment today, because money received today can be invested in the meantime.
 
-This logic extends naturally to bonds, which deliver multiple future cash flows. For a bond with maturity $T$, coupon payments $C_t$, and face value $N$, the price $P$ is given by the sum of discounted promised payments:
+This logic extends naturally to bonds, which deliver multiple future cash flows. For a bond with maturity $T$, coupon payments $C_t$, and face value $N$, the price $P$ is given by the sum of the promised payments, each discounted at the interest rate $r_t$ for its maturity:
 
 $$P = \sum_{t=1}^{T} \frac{C_t}{(1+r_t)^t} + \frac{N}{(1+r_T)^T}$$
 
@@ -248,7 +248,7 @@ In most markets, bonds are quoted on a clean price basis, even though settlement
 
 $$\mathcal{D} = -\frac{1}{P}\frac{\partial P}{\partial y}$$
 
-For a fixed-coupon bond, modified duration is equal to the average time to receipt of cash flows, weighted by their present value (Macaulay duration), divided by $(1+y)$ when coupons are annual. A bond with duration of 5 years loses approximately 5% in price for a 100 basis point rise in yield. For portfolios, the aggregate DV01 (dollar value of a basis point) is the standard risk measure in fixed income trading. It gives the dollar change in portfolio value for a one-basis-point move in yields.
+For a fixed-coupon bond, modified duration is equal to the average time to receipt of cash flows, weighted by their present value (Macaulay duration), divided by $1+y$. This holds for any coupon frequency, as long as $y$ is an annually compounded yield, as in the formulas above. If the yield is quoted with $m$ compounding periods per year, as in US Treasuries ($m=2$), the divisor is $1+y/m$. A bond with duration of 5 years loses approximately 5% in price for a 100 basis point rise in yield. For portfolios, the aggregate DV01 (dollar value of a basis point) is the standard risk measure in fixed income trading. It gives the dollar change in portfolio value for a one-basis-point move in yields.
 
 Duration provides a first-order approximation. The second-order correction, **convexity**, captures the curvature of the price-yield relationship:
 
@@ -355,7 +355,7 @@ $$F = S \cdot e^{rT}$$
 
 The argument is simple: buying the asset today and financing it at $r$ for $T$ years must be equivalent to locking in the forward purchase. If $F > Se^{rT}$, one can buy the asset, sell the forward, and earn a riskless profit; if $F < Se^{rT}$, the reverse arbitrage applies. For assets that pay a continuous income yield $q$ (dividends for equities, foreign interest rate for FX), the forward price adjusts to $F = S \cdot e^{(r-q)T}$. For bonds, the net cost of carry subtracts the present value $I$ of coupon payments received during the holding period: $F = (S - I) \cdot e^{rT}$.
 
-**Futures contracts** serve the same economic purpose as forwards but are exchange-traded and standardized. Their prices are equal when interest rates are deterministic. When rates are random, daily settlement creates a small difference, known as the *convexity adjustment*, which is relevant for long-dated interest rate futures. Key institutional differences include:
+**Futures contracts** serve the same economic purpose as forwards but are exchange-traded and standardized. Key institutional differences include:
 
 - **Daily mark-to-market and margining**: futures gains and losses are settled daily in a margin account. If the margin falls below the maintenance level, the holder receives a margin call. This reduces counterparty credit risk to the losses of a single day, but introduces funding liquidity risk.
 - **Standardization**: contract size, delivery date, and underlying specifications are fixed by the exchange, enabling liquid secondary markets.
@@ -417,7 +417,7 @@ Profit and loss at expiry of common option strategies on an underlying that trad
 
 #### Valuation: time value, volatility, and Greeks
 
-At any time $t < T$, the option premium decomposes into **intrinsic value** (the payoff if exercised immediately, $\max(S_t - K, 0)$ for a call) and **time value** (the additional premium reflecting the possibility of favorable moves before expiry). Time value goes to zero as $t \to T$. It is usually positive, but not always. The holder of a European put that is deep in the money would prefer to receive $K - S_t$ now rather than wait until expiry, so the option is worth less than its intrinsic value. For instance, with $K = 100$, $S_t = 60$, one year to expiry, an interest rate of 5%, and a volatility of 20%, the put is worth 35.2 while its intrinsic value is 40 ({numref}`fig:ifi_option_time_value`). The same happens with calls on underlyings that pay high dividends. American options do not have this feature, since they can be exercised immediately.
+At any time $t < T$, the option premium decomposes into **intrinsic value** (the payoff if exercised immediately, $\max(S_t - K, 0)$ for a call) and **time value** (the additional premium reflecting the possibility of favorable moves before expiry). Time value is usually positive and goes to zero as $t \to T$. {numref}`fig:ifi_option_time_value` compares the premium and the intrinsic value of calls and puts one year before expiry, and it also shows an exception: a European put that is deep in the money can be worth less than its intrinsic value, because its holder has to wait until expiry to receive the money.
 
 ```{figure} figures/ifi_option_time_value.png
 ---
