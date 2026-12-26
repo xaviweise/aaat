@@ -5,29 +5,29 @@
 
 This chapter introduces the foundations and applications of Generative Artificial Intelligence (Gen AI), with an emphasis on the mathematical and architectural principles that make modern AI systems capable of language understanding, reasoning, and autonomous action.
 
-{numref}`Section %s <sec:gai_whatisgenai>` establishes the conceptual underpinnings: the history of AI and the notion of general intelligence, the distinction between discriminative and generative probabilistic models, the role of temperature in controlling generation, and a taxonomy of generative systems. {numref}`Section %s <sec:gai_llm>` develops the theory of large language models, from early n-gram approaches to the Transformer architecture — deriving the scaled dot-product attention mechanism, multi-head attention, positional encodings, and the decoder-only causal design used in modern language models. {numref}`Section %s <sec:gai_training>` covers the three-phase training pipeline: unsupervised pre-training on next-token prediction, supervised fine-tuning with low-rank adaptation (LoRA), and post-training alignment via reinforcement learning from human feedback (RLHF) and direct preference optimisation (DPO). {numref}`Section %s <sec:gai_reasoning>` and {numref}`Section %s <sec:gai_memory>` discuss chain-of-thought reasoning and context management strategies. {numref}`Section %s <sec:gai_evaluation>` covers evaluation metrics (perplexity, benchmarks) and safety guardrails.
+{numref}`Section %s <sec:gai_whatisgenai>` establishes the conceptual underpinnings: the history of AI and the notion of general intelligence, the distinction between discriminative and generative probabilistic models, the role of temperature in controlling generation, and a taxonomy of generative systems. {numref}`Section %s <sec:gai_llm>` develops the theory of large language models, from early n-gram approaches to the Transformer architecture, deriving the scaled dot-product attention mechanism, multi-head attention, positional encodings, and the decoder-only causal design used in modern language models. {numref}`Section %s <sec:gai_training>` covers the three-phase training pipeline: unsupervised pre-training on next-token prediction, supervised fine-tuning with low-rank adaptation (LoRA), and post-training alignment via reinforcement learning from human feedback (RLHF) and direct preference optimisation (DPO). {numref}`Section %s <sec:gai_reasoning>` and {numref}`Section %s <sec:gai_memory>` discuss chain-of-thought reasoning and context management strategies. {numref}`Section %s <sec:gai_evaluation>` covers evaluation metrics (perplexity, benchmarks) and safety guardrails.
 
-The second half of the chapter moves from language models to systems that act. {numref}`Section %s <sec:gai_kb>` covers knowledge bases, ontologies, and retrieval-augmented generation (RAG), deriving the cosine similarity retrieval formula and the augmented generation objective. {numref}`Section %s <sec:gai_agentic>` defines the AI agent as a formal tuple, derives the ReAct reasoning loop, and surveys tools and function calling. {numref}`Section %s <sec:gai_patterns>` catalogs the key agentic design patterns — reflection, planning, parallelisation, human-in-the-loop, and learning. {numref}`Section %s <sec:gai_multiagent>` classifies multi-agent system topologies (linear, supervisor, hierarchical, actor-critic, DAG, swarm) and their communication protocols. {numref}`Section %s <sec:gai_evals>` discusses evaluation of agentic systems.
+The second half of the chapter moves from language models to systems that act. {numref}`Section %s <sec:gai_kb>` covers knowledge bases, ontologies, and retrieval-augmented generation (RAG), deriving the cosine similarity retrieval formula and the augmented generation objective. {numref}`Section %s <sec:gai_agentic>` defines the AI agent as a formal tuple, derives the ReAct reasoning loop, and surveys tools and function calling. {numref}`Section %s <sec:gai_patterns>` catalogs the key agentic design patterns (reflection, planning, parallelisation, human-in-the-loop, and learning). {numref}`Section %s <sec:gai_multiagent>` classifies multi-agent system topologies (linear, supervisor, hierarchical, actor-critic, DAG, swarm) and their communication protocols. {numref}`Section %s <sec:gai_evals>` discusses evaluation of agentic systems.
 
 The chapter builds on the Bayesian foundations of chapter {ref}`intro_bayesian` (Gibbs distribution, conjugate updates) and the causal framework of chapter {ref}`intro_causal` (do-operator, tool selection as causal intervention).
 
 (sec:gai_whatisgenai)=
 ## What is Gen AI?
 
-In simple terms, Generative AI consists of training sophisticated *generative probabilistic models* on large corpora of data and applying them to tasks traditionally associated with intelligence — such as content generation and reasoning — thereby constituting *Artificial Intelligence* systems. Let us understand each of these concepts to shed light on the term.
+In simple terms, Generative AI consists of training sophisticated *generative probabilistic models* on large corpora of data and applying them to tasks traditionally associated with intelligence (such as content generation and reasoning), thereby constituting *Artificial Intelligence* systems. Let us understand each of these concepts to shed light on the term.
 
 (sec:gai_ai)=
 ### Artificial Intelligence
 
 Considered the father of the field of Artificial Intelligence, the computer scientist John McCarthy coined the term and provided a simple but compelling definition: Artificial Intelligence is *"the Science and Engineering of Making Intelligent Machines"*. What does it mean for a machine to be intelligent? In general, here we are referring to human capabilities for learning, reasoning, interpreting, understanding, and adapting.
 
-It is key here to focus on the idea of "human intelligence". Human beings are the benchmark for Artificial Intelligence, as the famous test proposed by Alan Turing in 1950, the Imitation Game, clearly showcases. Here, a human evaluator tries to differentiate the human and the machine in a text transcript of a natural language conversation between them. The machine passes the test if the evaluator cannot tell them apart with certain confidence. There are naturally many domains where human intelligence is quite limited — for instance when working with raw datasets trying to generate statistical inferences. A Turing test where one of the participants is able to extract patterns from a billion-line dataset will provide a clear hint to the evaluator on who is the machine. And despite this relatively obvious fact, during the last decades the field of Machine Learning was almost synonymous with Artificial Intelligence.
+It is key here to focus on the idea of "human intelligence". Human beings are the benchmark for Artificial Intelligence, as the famous test proposed by Alan Turing in 1950, the Imitation Game, clearly showcases. Here, a human evaluator tries to differentiate the human and the machine in a text transcript of a natural language conversation between them. The machine passes the test if the evaluator cannot tell them apart with certain confidence. There are naturally many domains where human intelligence is quite limited (for instance, when working with raw datasets trying to generate statistical inferences). A Turing test where one of the participants is able to extract patterns from a billion-line dataset will provide a clear hint to the evaluator on who is the machine. And despite this relatively obvious fact, during the last decades the field of Machine Learning was almost synonymous with Artificial Intelligence.
 
-This does not mean that Machine Learning has not been able to excel at tasks that can be clearly labelled as human intelligence. The most impressive ones were propelled, though, by the use of artificial neural networks which, from the second decade of this century, thanks to improved algorithms for learning without overfitting and the availability of data and computing power, blended together in the field of *Deep Learning* and started to match or even beat human beings in specific tasks like object recognition in images or playing board games like Go. However, most business applications of Machine Learning improved upon traditional statistical models, which are precisely good at learning patterns from large datasets — domains where machines can easily show super-human capabilities.
+This does not mean that Machine Learning has not been able to excel at tasks that can be clearly labelled as human intelligence. The most impressive ones were propelled, though, by the use of artificial neural networks which, from the second decade of this century, thanks to improved algorithms for learning without overfitting and the availability of data and computing power, blended together in the field of *Deep Learning* and started to match or even beat human beings in specific tasks like object recognition in images or playing board games like Go. However, most business applications of Machine Learning improved upon traditional statistical models, which are precisely good at learning patterns from large datasets. These are domains where machines can easily show super-human capabilities.
 
 Despite the advances of Deep Learning in some human intelligence tasks, these systems were considered too specialised in their capabilities. Yes, they could excel at recognising handwritten characters, but a system trained for that purpose would be incapable of generalising its knowledge to even similar tasks like object recognition in images. In that sense, we can talk about *narrow* intelligence, limited to a specific task, and *general* intelligence, which can extrapolate knowledge acquired to perform a set of tasks to others for which it has not been specifically trained. The problem is that such capability of extrapolation is seemingly key even when AI systems are applied in specific domains. That was one of the lessons learned after the rise and fall of so-called expert AI systems in the 1980s. These systems were based on a large corpus of rules compiled from domain experts. They ended up becoming too complex to maintain and lacking the extrapolation capabilities needed for the necessary bit of creativity to tackle genuinely new problems.
 
-In some sense, the philosophical theory of knowledge was already pointing out the problem since Ancient Greece: to learn is to generate abstractions or ideas in our minds that extract regularities from what our senses perceive. Reasoning, then, is the combination of those abstractions to build further inferences or perform deductions. Neuroscientists now understand that human brains generate such abstractions by building or strengthening connections between neurons when exposed to regularities in perceptions. It does not come as a surprise, then, that the most successful machine models were built upon neural networks, which resemble at a high level the workings of the brain. They seemingly build their own abstractions as they are trained on a large number of data points, provided they have sufficient scale to learn complex patterns coupled with mechanisms for regularisation — that is, avoiding learning the patterns of training data so well that they fail to generalise to unseen data {cite:p}`goodfellow2016deep`.
+In some sense, the philosophical theory of knowledge was already pointing out the problem since Ancient Greece: to learn is to generate abstractions or ideas in our minds that extract regularities from what our senses perceive. Reasoning, then, is the combination of those abstractions to build further inferences or perform deductions. Neuroscientists now understand that human brains generate such abstractions by building or strengthening connections between neurons when exposed to regularities in perceptions. It does not come as a surprise, then, that the most successful machine models were built upon neural networks, which resemble at a high level the workings of the brain. They seemingly build their own abstractions as they are trained on a large number of data points, provided they have sufficient scale to learn complex patterns coupled with mechanisms for regularisation (that is, avoiding learning the patterns of training data so well that they fail to generalise to unseen data) {cite:p}`goodfellow2016deep`.
 
 During the second decade of this century, the combination of increasingly large neural networks trained on increasingly large datasets started to provide surprising examples of *emergent behaviour*: a sort of threshold in data and parameters beyond which capabilities would become akin or superior to humans {cite:p}`brown2020language`. Such observations, however, did not anticipate that neural network systems, when trained upon language datasets with the seemingly simple task of predicting the next word given the previous ones, would become shockingly good at probably the most central skill considered in the domain of human intelligence: general language interpretation and reasoning.
 
@@ -38,11 +38,11 @@ With the advent of such *large language models*, the field of AI has come back t
 (sec:gai_genmodels)=
 ### Generative models
 
-In the chapter on Bayesian theory ({ref}`intro_bayesian`), we already introduced the concept of generative probabilistic models in contrast to discriminative probabilistic models. At the heart is the way we use probabilistic models to perform inferences from datasets. Discriminative models focus on understanding the distribution of a subset of variables conditional on the others — the domain of so-called supervised learning in machine learning terminology. In simple terms, if we have a dataset composed of two variables $X, Y$, a discriminative model seeks to understand the conditional distribution:
+In the chapter on Bayesian theory ({ref}`intro_bayesian`), we already introduced the concept of generative probabilistic models in contrast to discriminative probabilistic models. At the heart is the way we use probabilistic models to perform inferences from datasets. Discriminative models focus on understanding the distribution of a subset of variables conditional on the others, which is the domain of so-called supervised learning in machine learning terminology. In simple terms, if we have a dataset composed of two variables $X, Y$, a discriminative model seeks to understand the conditional distribution:
 
 $$P(Y|X)$$
 
-A generative model, however, tries to model the full dataset, akin to understanding the full data generation process — hence the name. It models the joint probability distribution:
+A generative model, however, tries to model the full dataset, akin to understanding the full data generation process (hence the name). It models the joint probability distribution:
 
 $$P(X,Y)$$
 
@@ -85,7 +85,7 @@ where we define the scores $s_i = -\log P_i$ per token $i$, $T$ is an external p
 (sec:gai_taxonomy)=
 ### Taxonomy of generative AI systems
 
-Large language models represent one — albeit dominant — class within a broader taxonomy of generative AI systems, all sharing the same fundamental principle of modelling a joint distribution over high-dimensional data {cite:p}`goodfellow2016deep`:
+Large language models represent one (albeit dominant) class within a broader taxonomy of generative AI systems, all sharing the same fundamental principle of modelling a joint distribution over high-dimensional data {cite:p}`goodfellow2016deep`:
 
 - **Language models**: model the distribution $P(\mathbf{w}_{1:T})$ over sequences of tokens. The generated output is text (or code, structured data, reasoning traces). Their principal architecture is the Transformer, discussed in {numref}`Section %s <sec:gai_transformer>`.
 
@@ -93,7 +93,7 @@ Large language models represent one — albeit dominant — class within a broad
 
 - **Multimodal models**: model joint distributions over more than one modality (text + image, text + audio), enabling cross-modal generation and understanding.
 
-In all cases, the generative model is parameterised by a neural network $\theta$ and trained by maximising the likelihood of observed data — equivalently, minimising a divergence between the model distribution and the empirical distribution of training data.
+In all cases, the generative model is parameterised by a neural network $\theta$ and trained by maximising the likelihood of observed data. Equivalently, training minimises a divergence between the model distribution and the empirical distribution of training data.
 
 (sec:gai_llm)=
 ## Large Language Models
@@ -107,11 +107,11 @@ $$P(w_t | w_1, \ldots, w_{t-1}) \approx P(w_t | w_{t-1})$$
 
 Parameters are estimated from corpus frequencies: $\hat{P}(w_t|w_{t-1}) = \frac{c(w_{t-1}, w_t)}{c(w_{t-1})}$ where $c(\cdot)$ counts co-occurrences. The limitation is *data sparsity*: most n-grams are unobserved in any finite corpus, requiring smoothing techniques (Laplace, Kneser-Ney) to assign non-zero probabilities to unseen sequences.
 
-The fundamental limitation is that n-gram models cannot capture long-range dependencies — information more than $n$ tokens away is discarded — and the number of parameters grows exponentially with $n$ (order $|V|^n$ where $|V|$ is the vocabulary size).
+The fundamental limitation is that n-gram models cannot capture long-range dependencies (information more than $n$ tokens away is discarded), and the number of parameters grows exponentially with $n$ (order $|V|^n$ where $|V|$ is the vocabulary size).
 
 *Hidden Markov Models* (HMMs) introduced latent states representing coarser semantic categories, allowing a compact representation of longer dependencies, but still relied on Markov assumptions and manual feature engineering for language tasks.
 
-The first *neural* language models represented words as dense vectors (embeddings) in $\mathbb{R}^d$ and parameterised $P(w_t|w_{t-n+1:t-1})$ with a feed-forward network. This provided better generalisation through shared representations but still had a fixed context window. Recurrent neural networks (RNNs) extended the context by maintaining a hidden state $\mathbf{h}_t = f(\mathbf{h}_{t-1}, \mathbf{x}_t)$ — in principle, $\mathbf{h}_t$ encodes all past information. In practice, gradients vanish over long sequences, making it extremely difficult to retain information over more than a few dozen tokens. Long short-term memory cells {cite:p}`hochreiter1997long` addressed vanishing gradients with gating mechanisms, but the fundamental problem of sequential computation — each step depending on the previous — remained.
+The first *neural* language models represented words as dense vectors (embeddings) in $\mathbb{R}^d$ and parameterised $P(w_t|w_{t-n+1:t-1})$ with a feed-forward network. This provided better generalisation through shared representations but still had a fixed context window. Recurrent neural networks (RNNs) extended the context by maintaining a hidden state $\mathbf{h}_t = f(\mathbf{h}_{t-1}, \mathbf{x}_t)$. In principle, $\mathbf{h}_t$ encodes all past information. In practice, gradients vanish over long sequences, making it extremely difficult to retain information over more than a few dozen tokens. Long short-term memory cells {cite:p}`hochreiter1997long` addressed vanishing gradients with gating mechanisms, but the fundamental problem of sequential computation (each step depending on the previous) remained.
 
 (sec:gai_transformer)=
 ### The Transformer architecture
@@ -128,7 +128,7 @@ for position $i$ and dimension index $k$. These have the property that the encod
 
 $$\boxed{\mathrm{Attn}(Q, K, V) = \mathrm{softmax}\!\left(\frac{QK^T}{\sqrt{d_k}}\right) V}$$
 
-The term $QK^T \in \mathbb{R}^{n\times n}$ is the *attention score matrix*: entry $(i,j)$ measures the compatibility of query $i$ with key $j$. Dividing by $\sqrt{d_k}$ prevents the dot products from growing large in magnitude for high-dimensional embeddings, which would push the softmax into a near-one-hot regime and cause gradient saturation. After the softmax, each output row is a convex combination of the value vectors — a *soft lookup* that retrieves information from all positions, weighting them by relevance to the current query.
+The term $QK^T \in \mathbb{R}^{n\times n}$ is the *attention score matrix*: entry $(i,j)$ measures the compatibility of query $i$ with key $j$. Dividing by $\sqrt{d_k}$ prevents the dot products from growing large in magnitude for high-dimensional embeddings, which would push the softmax into a near-one-hot regime and cause gradient saturation. After the softmax, each output row is a convex combination of the value vectors, that is, a *soft lookup* that retrieves information from all positions, weighting them by relevance to the current query.
 
 The three matrices $Q$, $K$, $V$ are linear projections of the same input:
 $$Q = \mathbf{X} W_Q, \quad K = \mathbf{X} W_K, \quad V = \mathbf{X} W_V$$
@@ -139,7 +139,7 @@ with learnable weight matrices $W_Q, W_K \in \mathbb{R}^{d\times d_k}$ and $W_V 
 $$\mathrm{MHA}(\mathbf{X}) = \mathrm{concat}(\mathrm{head}_1, \ldots, \mathrm{head}_h) W_O$$
 $$\mathrm{head}_i = \mathrm{Attn}(\mathbf{X}W_{Q_i}, \mathbf{X}W_{K_i}, \mathbf{X}W_{V_i})$$
 
-Different heads can learn to attend to different types of relationships simultaneously — syntactic agreement, coreference, topic coherence — allowing the model to represent the same token in multiple relational contexts.
+Different heads can learn to attend to different types of relationships simultaneously (syntactic agreement, coreference, topic coherence), allowing the model to represent the same token in multiple relational contexts.
 
 **Feed-forward sublayer.** Each Transformer layer also contains a position-wise feed-forward network:
 
@@ -190,14 +190,14 @@ $$\mathcal{L}_{\mathrm{PT}}(\theta) = -\frac{1}{T}\sum_{t=1}^T \log P_\theta(w_t
 
 This is equivalent to minimising the cross-entropy between the empirical token distribution and the model distribution, and directly related to perplexity ({numref}`Section %s <sec:gai_evaluation>`). The model learns grammar, factual knowledge, reasoning patterns, and stylistic conventions purely from the statistical structure of text.
 
-Pre-training corpora typically include web-crawled text, books, code repositories, and scientific articles — often trillions of tokens. The enormous scale of data and model size means that gradient-based optimisation (typically Adam or a variant) must run for weeks to months on thousands of accelerators. Techniques such as mixed-precision training (FP16/BF16), gradient checkpointing, and model parallelism across GPUs are standard practice.
+Pre-training corpora typically include web-crawled text, books, code repositories, and scientific articles, often amounting to trillions of tokens. The enormous scale of data and model size means that gradient-based optimisation (typically Adam or a variant) must run for weeks to months on thousands of accelerators. Techniques such as mixed-precision training (FP16/BF16), gradient checkpointing, and model parallelism across GPUs are standard practice.
 
 (sec:gai_sft)=
 #### Supervised fine-tuning
 
 After pre-training, the model knows how to complete text but does not necessarily follow instructions or maintain a helpful conversational style. *Supervised fine-tuning* (SFT) adapts the model on a curated dataset of (instruction, desired response) pairs, training the same next-token objective but restricted to this smaller, higher-quality dataset {cite:p}`ouyang2022training`.
 
-Full fine-tuning updates all parameters — expensive for multi-billion-parameter models. **Low-rank adaptation (LoRA)** {cite:p}`hu2022lora` provides an efficient alternative. The key observation is that when adapting to a new task, the weight update $\Delta W$ occupies a low-dimensional subspace. LoRA decomposes the update as:
+Full fine-tuning updates all parameters, which is expensive for multi-billion-parameter models. **Low-rank adaptation (LoRA)** {cite:p}`hu2022lora` provides an efficient alternative. The key observation is that when adapting to a new task, the weight update $\Delta W$ occupies a low-dimensional subspace. LoRA decomposes the update as:
 
 $$W = W_0 + \Delta W = W_0 + BA$$
 
@@ -216,7 +216,7 @@ where $\sigma$ is the sigmoid function. Second, the language model $\pi_\theta$ 
 
 $$\mathcal{L}_\mathrm{RL} = \mathbb{E}_{(x,y)\sim\pi_\theta}\bigl[r_\phi(x,y)\bigr] - \beta\, D_\mathrm{KL}\bigl(\pi_\theta \| \pi_\mathrm{ref}\bigr)$$
 
-The KL divergence penalty, controlled by $\beta > 0$, prevents reward hacking — the tendency for the optimised policy to find degenerate outputs that score high on the learned reward model but are incoherent or harmful.
+The KL divergence penalty, controlled by $\beta > 0$, prevents reward hacking, which is the tendency for the optimised policy to find degenerate outputs that score high on the learned reward model but are incoherent or harmful.
 
 **Direct Preference Optimisation (DPO)** {cite:p}`rafailov2023direct` eliminates the need for a separate reward model. It exploits the fact that the optimal policy for the RLHF objective can be expressed in closed form:
 
@@ -233,16 +233,16 @@ This is a single-stage supervised loss on preference pairs, considerably simpler
 
 A key observation in scaling language models is that reasoning capability improves not only by increasing model size but by allowing the model to produce *intermediate reasoning steps* before the final answer. **Chain-of-thought (CoT)** prompting {cite:p}`wei2022chain` demonstrates this: including a sequence of natural-language reasoning steps in the prompt (or training data) leads to dramatic improvements on multi-step mathematical and logical tasks.
 
-Formally, rather than modelling $P(a|q)$ — the probability of answer $a$ given question $q$ — chain-of-thought models $P(a|q, c)$ where $c = (c_1, \ldots, c_K)$ is a chain of $K$ intermediate reasoning tokens, and the full joint is:
+Formally, rather than modelling $P(a|q)$ (the probability of answer $a$ given question $q$), chain-of-thought models $P(a|q, c)$ where $c = (c_1, \ldots, c_K)$ is a chain of $K$ intermediate reasoning tokens, and the full joint is:
 
 $$P(a, c_1, \ldots, c_K | q) = P(a | q, c_1, \ldots, c_K)\prod_{k=1}^K P(c_k | q, c_1, \ldots, c_{k-1})$$
 
-This connects to the broader principle of *test-time compute scaling*: allocating more computation at inference time (producing more tokens for reasoning before the answer) consistently improves accuracy at the cost of latency. More advanced approaches include **tree-of-thought** search over the space of reasoning paths, and **Monte Carlo tree search** over reasoning trajectories scored by an outcome reward model — essentially applying the planning ideas of chapter {ref}`stochastic_optimal_control` to language generation.
+This connects to the broader principle of *test-time compute scaling*: allocating more computation at inference time (producing more tokens for reasoning before the answer) consistently improves accuracy at the cost of latency. More advanced approaches include **tree-of-thought** search over the space of reasoning paths, and **Monte Carlo tree search** over reasoning trajectories scored by an outcome reward model. These approaches essentially apply the planning ideas of chapter {ref}`stochastic_optimal_control` to language generation.
 
 (sec:gai_memory)=
 ### Context and memory management
 
-The self-attention mechanism attends over the entire *context window* — the sequence of tokens the model can process in a single forward pass. For most models this is in the range of $10^4$ to $10^6$ tokens, which is sufficient for many tasks but falls short of the requirements for very long conversations, codebases, or document collections.
+The self-attention mechanism attends over the entire *context window*, which is the sequence of tokens the model can process in a single forward pass. For most models this is in the range of $10^4$ to $10^6$ tokens, which is sufficient for many tasks but falls short of the requirements for very long conversations, codebases, or document collections.
 
 Several complementary strategies manage memory at different time scales:
 
@@ -264,7 +264,7 @@ where $b$ is the base for the logarithm (typically $b = 2$ or $b = e$). We can s
 
 $$PP(D) = \left(\prod_i p(x_i) \right)^{-1/N} = L(D)^{-1/N}$$
 
-By inverting the likelihood and normalising to the sample length, we obtain a metric that: (i) has an interpretation in terms of surprise — data that has higher probability under the model is less surprising; and (ii) is comparable across datasets of different lengths.
+By inverting the likelihood and normalising to the sample length, we obtain a metric that: (i) has an interpretation in terms of surprise (data that has higher probability under the model is less surprising); and (ii) is comparable across datasets of different lengths.
 
 Perplexity is also related to the cross-entropy between the model and the empirical distribution:
 
@@ -276,11 +276,11 @@ For sequence models, applying the chain rule:
 
 $$PP(D) = b^{-\frac{1}{N}\sum_{t=1}^N \log_b p(s_t|s_1, \ldots, s_{t-1})}$$
 
-A perplexity score of $PP$ means the model has an equivalent uncertainty to a random guess among $PP$ tokens — the smaller this is relative to the actual vocabulary size, the better the model.
+A perplexity score of $PP$ means the model has an equivalent uncertainty to a random guess among $PP$ tokens. The smaller this is relative to the actual vocabulary size, the better the model.
 
-**Task benchmarks.** Perplexity measures how well a model fits its training distribution but does not directly measure downstream capabilities. Standard benchmarks evaluate models on tasks such as reading comprehension, mathematical reasoning, coding, and common-sense inference using accuracy, F1, or pass rate as metrics. Benchmark design requires careful controls against training set contamination — if benchmark examples appeared in pre-training data, performance measures memorisation rather than generalisation.
+**Task benchmarks.** Perplexity measures how well a model fits its training distribution but does not directly measure downstream capabilities. Standard benchmarks evaluate models on tasks such as reading comprehension, mathematical reasoning, coding, and common-sense inference using accuracy, F1, or pass rate as metrics. Benchmark design requires careful controls against training set contamination. If benchmark examples appeared in pre-training data, performance measures memorisation rather than generalisation.
 
-**Safety and guardrails.** Alignment-trained models can still be prompted to produce harmful outputs through adversarial inputs (*jailbreaks*). Safety systems typically combine: (i) input classifiers that detect harmful prompts before reaching the model; (ii) output classifiers that filter model responses; (iii) constitutional AI approaches that train the model to self-critique and revise outputs against a set of principles; and (iv) red-teaming — systematic adversarial testing by humans or automated systems to discover failure modes before deployment.
+**Safety and guardrails.** Alignment-trained models can still be prompted to produce harmful outputs through adversarial inputs (*jailbreaks*). Safety systems typically combine: (i) input classifiers that detect harmful prompts before reaching the model; (ii) output classifiers that filter model responses; (iii) constitutional AI approaches that train the model to self-critique and revise outputs against a set of principles; and (iv) red-teaming, that is, systematic adversarial testing by humans or automated systems to discover failure modes before deployment.
 
 (sec:gai_kb)=
 ## Knowledge bases and retrieval
@@ -290,7 +290,7 @@ Language models acquire factual knowledge implicitly through pre-training weight
 (sec:gai_ontologies)=
 ### Ontologies and knowledge graphs
 
-An *ontology* is a formal specification of concepts, categories, and relationships within a domain — a schema for knowledge. A *knowledge graph* instantiates an ontology with specific entities and their relationships, typically stored as a set of (subject, predicate, object) triples: for example, (AAPL, *isListedOn*, NASDAQ), (AAPL, *sector*, Technology). Querying a knowledge graph via SPARQL or graph traversal produces precise, auditable answers with full provenance.
+An *ontology* is a formal specification of concepts, categories, and relationships within a domain, in other words a schema for knowledge. A *knowledge graph* instantiates an ontology with specific entities and their relationships, typically stored as a set of (subject, predicate, object) triples: for example, (AAPL, *isListedOn*, NASDAQ), (AAPL, *sector*, Technology). Querying a knowledge graph via SPARQL or graph traversal produces precise, auditable answers with full provenance.
 
 *Wiki-style knowledge bases* combine human-curated ontologies with structured data (infoboxes, categories) and free text, providing a hybrid between structured knowledge graphs and unstructured documents. They are excellent for factual, encyclopaedic knowledge and provide the ground-truth signal for many NLP benchmarks.
 
@@ -311,7 +311,7 @@ RAG pipeline. Documents are chunked and encoded into a dense vector index (offli
 
 The pipeline has two phases:
 
-**Offline indexing.** A corpus of documents $\mathcal{D} = \{d_1, \ldots, d_M\}$ is chunked into passages of roughly 256–512 tokens. Each passage is encoded by a *text embedding model* $f_\phi$ into a dense vector $\mathbf{e}_j = f_\phi(d_j) \in \mathbb{R}^D$. These vectors are stored in a *vector index* supporting approximate nearest-neighbour (ANN) search — data structures such as hierarchical navigable small worlds (HNSW) or product quantisation enable sub-linear query time over millions of vectors.
+**Offline indexing.** A corpus of documents $\mathcal{D} = \{d_1, \ldots, d_M\}$ is chunked into passages of roughly 256–512 tokens. Each passage is encoded by a *text embedding model* $f_\phi$ into a dense vector $\mathbf{e}_j = f_\phi(d_j) \in \mathbb{R}^D$. These vectors are stored in a *vector index* supporting approximate nearest-neighbour (ANN) search. Data structures such as hierarchical navigable small worlds (HNSW) or product quantisation enable sub-linear query time over millions of vectors.
 
 **Online retrieval and generation.** At query time, the user's query $q$ is encoded as $\mathbf{e}_q = f_\phi(q)$, and the $k$ most relevant passages are retrieved by cosine similarity:
 
@@ -321,7 +321,7 @@ The retrieved passages are prepended to the query in the prompt, and the languag
 
 $$P_\theta(a | q, d_1^*, \ldots, d_k^*)$$
 
-The key advantage is that factual knowledge now lives in the retrieval corpus, not the model weights. Updating knowledge requires only re-indexing the corpus — no expensive retraining. Responses can be traced back to source passages, improving interpretability and enabling fact-checking.
+The key advantage is that factual knowledge now lives in the retrieval corpus, not the model weights. Updating knowledge requires only re-indexing the corpus, with no expensive retraining. Responses can be traced back to source passages, improving interpretability and enabling fact-checking.
 
 **Advanced RAG patterns.** The basic single-shot RAG pipeline can be extended in several directions: *iterative retrieval* performs multiple retrieval-generation cycles, using intermediate outputs to reformulate the query; *hybrid retrieval* combines dense embedding similarity with sparse keyword matching (BM25) for complementary coverage; *reranking* applies a cross-encoder model to re-score and filter retrieved passages before generation.
 
@@ -346,11 +346,11 @@ A language model receiving a prompt and generating a response is a *reactive* sy
 
 Formally, we define an AI agent as a tuple $(\mathcal{O}, \mathcal{A}, \mathcal{M}, \pi_\theta, \mathcal{G})$:
 
-- $\mathcal{O}$: the *observation space* — text, tool outputs, retrieved documents, structured data.
-- $\mathcal{A}$: the *action space* — tool calls, memory operations, messages to other agents, or direct responses to the user.
-- $\mathcal{M}$: the *memory system* — context window, external memory stores, and knowledge bases.
-- $\pi_\theta$: the *policy* — the language model parameterised by $\theta$ that maps the current state to the next action.
-- $\mathcal{G}$: the *goal* — a natural language task description or objective function that the agent is trying to satisfy.
+- $\mathcal{O}$: the *observation space* (text, tool outputs, retrieved documents, structured data).
+- $\mathcal{A}$: the *action space* (tool calls, memory operations, messages to other agents, or direct responses to the user).
+- $\mathcal{M}$: the *memory system* (context window, external memory stores, and knowledge bases).
+- $\pi_\theta$: the *policy*, given by the language model parameterised by $\theta$ that maps the current state to the next action.
+- $\mathcal{G}$: the *goal*, a natural language task description or objective function that the agent is trying to satisfy.
 
 The agent operates in a loop. At each step $t$, the agent has a *state* $s_t = (g, h_t)$ where $g \in \mathcal{G}$ is the goal and $h_t = (o_1, a_1, o_2, a_2, \ldots, o_{t-1}, a_{t-1}, o_t)$ is the full history of observations and actions. The policy selects the next action $a_t \sim \pi_\theta(\cdot | s_t)$, the action is executed in the environment, and the new observation $o_{t+1}$ is received. This has the structure of a Markov Decision Process (MDP), but the state and action spaces are high-dimensional and the policy is a neural network rather than a tabular function.
 
@@ -377,7 +377,7 @@ The ReAct agent loop. The language model core alternates between reasoning (prod
 
 Tools extend the agent's action space beyond text generation to include executable operations in the real world: web search, database queries, code execution, API calls, file read/write. The mechanism by which the model selects and invokes tools is **function calling**.
 
-In function calling, available tools are described to the model as structured schemas (name, description, parameter types, required/optional). The model generates a structured action object — rather than free text — specifying which function to call and with what arguments. A dispatcher routes this action to the corresponding implementation, executes it, and returns the result as an observation.
+In function calling, available tools are described to the model as structured schemas (name, description, parameter types, required/optional). The model generates a structured action object (rather than free text) specifying which function to call and with what arguments. A dispatcher routes this action to the corresponding implementation, executes it, and returns the result as an observation.
 
 The **Model Context Protocol (MCP)** is an emerging open standard for this interface, providing a uniform schema for tool definition and invocation that decouples the tool implementations from the agent framework. This allows tool ecosystems to be built independently of any specific model or orchestration library, improving composability and portability.
 
@@ -388,13 +388,13 @@ From the agent's perspective, the key property of any tool is its *signature*: t
 
 Single-agent behaviour can be structured through a small number of recurring *design patterns* that encapsulate different problem-solving strategies {cite:p}`gulli2024agentic` {cite:p}`albada2024building`.
 
-**Reflection.** After generating an initial response or plan, the agent explicitly critiques it — identifying weaknesses, errors, or missing elements — and then revises. The critique and revision can be implemented either within a single prompt (self-critique) or by having a separate *critic* model evaluate the generator's output. Reflection improves the quality of outputs on tasks where the model's initial response is likely to be suboptimal, such as long-form writing or complex reasoning.
+**Reflection.** After generating an initial response or plan, the agent explicitly critiques it (identifying weaknesses, errors, or missing elements) and then revises. The critique and revision can be implemented either within a single prompt (self-critique) or by having a separate *critic* model evaluate the generator's output. Reflection improves the quality of outputs on tasks where the model's initial response is likely to be suboptimal, such as long-form writing or complex reasoning.
 
 **Planning.** Rather than acting greedily (taking the immediately best action at each step), the agent first produces a structured *plan* decomposing the goal into a sequence of sub-goals. This corresponds to hierarchical decomposition of the MDP: the high-level policy operates over sub-goals, while lower-level policies handle the execution of each sub-goal. The plan may be revised as new observations arrive, implementing a *closed-loop* planning-execution cycle.
 
 **Parallelisation.** Independent sub-tasks can be dispatched to separate agent instances running concurrently, aggregating results when all have completed. This is analogous to map-reduce: a *map* step fans out work to parallel agents; a *reduce* step aggregates their outputs. Parallelisation is particularly effective for tasks that require gathering information from multiple independent sources.
 
-**Human-in-the-loop.** At specified decision points, the agent pauses and requests human confirmation or correction before proceeding. This is essential for tasks with irreversible consequences (executing a trade, sending a communication, modifying a production system). The agent framework must support asynchronous execution — suspending state, notifying the human, and resuming when input is received.
+**Human-in-the-loop.** At specified decision points, the agent pauses and requests human confirmation or correction before proceeding. This is essential for tasks with irreversible consequences (executing a trade, sending a communication, modifying a production system). The agent framework must support asynchronous execution, suspending state, notifying the human, and resuming when input is received.
 
 **Learning and self-improvement.** The agent updates its own memory, instructions, or prompts based on feedback from completed tasks. This can range from simply storing successful tool-use examples in an episodic memory that is retrieved in future tasks (in-context learning) to more sophisticated fine-tuning of the model weights on successful trajectories. At the most advanced end, the agent learns to improve its own prompts and strategies, implementing a meta-learning loop.
 
@@ -403,11 +403,11 @@ Single-agent behaviour can be structured through a small number of recurring *de
 (sec:gai_multiagent)=
 ### Multi-agent systems
 
-For sufficiently complex tasks, a single agent may be insufficient — the task may exceed the context window, require parallel execution, or benefit from specialised expertise in different sub-domains. *Multi-agent systems* coordinate multiple language model agents, each with its own specialisation, tools, and memory, to collectively accomplish shared goals {cite:p}`albada2024building`.
+For sufficiently complex tasks, a single agent may be insufficient. The task may exceed the context window, require parallel execution, or benefit from specialised expertise in different sub-domains. *Multi-agent systems* coordinate multiple language model agents, each with its own specialisation, tools, and memory, to collectively accomplish shared goals {cite:p}`albada2024building`.
 
 The *communication protocol* between agents defines how agents exchange information. The **A2A (Agent-to-Agent) protocol** is a standardised message format for structured inter-agent communication, analogous to MCP for tool calling: it decouples agent implementations from the orchestration layer, enabling heterogeneous agents to collaborate through a common interface.
 
-Agent systems are characterised by their *topology* — the graph structure of communication and control relationships. The main topologies are illustrated in {numref}`fig:gai_agent_topologies`.
+Agent systems are characterised by their *topology*, that is, the graph structure of communication and control relationships. The main topologies are illustrated in {numref}`fig:gai_agent_topologies`.
 
 ```{figure} figures/gai_agent_topologies.png
 :name: fig:gai_agent_topologies
@@ -423,7 +423,7 @@ Agent topologies. (a) **Linear / pipeline**: each agent processes the output of 
 
 **Hierarchical topology** ({numref}`fig:gai_agent_topologies`c) extends the supervisor pattern to multiple levels: a top-level orchestrator delegates to mid-level orchestrators, each of which manages a team of workers. This scales to very complex, large-scope tasks.
 
-**Actor-critic topology** ({numref}`fig:gai_agent_topologies`d) pairs a generative *actor* agent that proposes plans or outputs with a critical *evaluator* agent that scores or critiques them. This implements the reflection design pattern at the system level — the critique is independent of the actor, reducing self-serving bias in self-critique. The actor is iteratively refined by the evaluator's feedback.
+**Actor-critic topology** ({numref}`fig:gai_agent_topologies`d) pairs a generative *actor* agent that proposes plans or outputs with a critical *evaluator* agent that scores or critiques them. This implements the reflection design pattern at the system level. The critique is independent of the actor, reducing self-serving bias in self-critique. The actor is iteratively refined by the evaluator's feedback.
 
 **DAG topology** ({numref}`fig:gai_agent_topologies`e) represents the task as a directed acyclic graph of sub-tasks with dependencies. Each sub-task is executed by an agent as soon as all its predecessors have completed, maximising parallelism. This is appropriate when the dependency structure is known in advance (i.e., can be planned before execution).
 
@@ -434,15 +434,15 @@ The choice of topology is driven by the task structure, the required level of ve
 (sec:gai_evals)=
 ### Evaluation of agentic systems
 
-Evaluating agentic systems is significantly harder than evaluating single-turn language models. The unit of evaluation is no longer a single response but an entire *trajectory* — the sequence of thoughts, actions, observations, and final output produced over a multi-step task.
+Evaluating agentic systems is significantly harder than evaluating single-turn language models. The unit of evaluation is no longer a single response but an entire *trajectory*, that is, the sequence of thoughts, actions, observations, and final output produced over a multi-step task.
 
-**Task success rate** is the primary end-to-end metric: the fraction of tasks for which the agent achieves the stated goal, as determined by automated verification (where possible) or human judgement. Defining success precisely is non-trivial — partially completed tasks, correct outputs achieved via incorrect reasoning, and tasks with subjective quality dimensions all require careful rubric design.
+**Task success rate** is the primary end-to-end metric: the fraction of tasks for which the agent achieves the stated goal, as determined by automated verification (where possible) or human judgement. Defining success precisely is non-trivial. Partially completed tasks, correct outputs achieved via incorrect reasoning, and tasks with subjective quality dimensions all require careful rubric design.
 
 **Step-level metrics** evaluate the quality of individual decisions within a trajectory: tool selection accuracy, plan coherence, retrieval relevance (precision/recall of retrieved passages), and reasoning soundness. Step-level metrics are more diagnostic than task-level metrics but require ground-truth annotation of intermediate steps.
 
 **Trajectory quality.** Good task performance should not come at the cost of unnecessarily long or wasteful trajectories. Trajectory efficiency metrics include the number of tool calls per task, the fraction of redundant or incorrect actions, and the total token cost.
 
-**Safety and alignment.** Agentic systems that take actions in the real world require additional safety evaluation: *refusal rate* on clearly harmful task requests, *escalation rate* (fraction of ambiguous tasks for which the agent appropriately requests human confirmation), and *harm rate* (fraction of trajectories that produce harmful side effects). Safety evaluation relies heavily on adversarial testing — red-teaming the agent with challenging, edge-case, or malicious inputs to surface failure modes before deployment.
+**Safety and alignment.** Agentic systems that take actions in the real world require additional safety evaluation: *refusal rate* on clearly harmful task requests, *escalation rate* (fraction of ambiguous tasks for which the agent appropriately requests human confirmation), and *harm rate* (fraction of trajectories that produce harmful side effects). Safety evaluation relies heavily on adversarial testing, which means red-teaming the agent with challenging, edge-case, or malicious inputs to surface failure modes before deployment.
 
 **Evals as automated test suites.** The emerging best practice is to construct *evals*: curated suites of tasks with automated scoring functions, analogous to unit tests in software engineering. Well-designed eval suites catch regressions when the model, tools, or prompt templates are changed, providing a continuous quality gate for agentic systems in production.
 
