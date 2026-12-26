@@ -48,7 +48,7 @@ where $\Omega(f) \geq 0$ measures complexity and $\lambda > 0$ is a hyperparamet
 
 ### Cross-validation and model selection
 
-The hyperparameter $\lambda$ — along with structural choices such as tree depth or network architecture — must be selected using data not in the training set. **$K$-fold cross-validation** divides $\mathcal{D}$ into $K$ equal folds, training on $K-1$ folds and evaluating on the remaining fold, then averaging over all $K$ splits:
+The hyperparameter $\lambda$, along with structural choices such as tree depth or network architecture, must be selected using data not in the training set. **$K$-fold cross-validation** divides $\mathcal{D}$ into $K$ equal folds, training on $K-1$ folds and evaluating on the remaining fold, then averaging over all $K$ splits:
 
 $$\widehat{CV}(\lambda) = \frac{1}{K} \sum_{k=1}^K \hat{R}_{\mathcal{D}_k}\!\left[\hat{f}_\lambda^{(-k)}\right]$$
 
@@ -82,7 +82,7 @@ $$\log p(\mathbf{y} \mid \boldsymbol{\Phi}, \mathbf{w}) = -\frac{N}{2}\log(2\pi\
 
 Maximising over $\mathbf{w}$ recovers the OLS estimator: least squares is maximum likelihood under Gaussian noise. Placing a Gaussian prior on $\mathbf{w}$ and computing the posterior leads to **Bayesian linear regression** and the predictive distribution, developed in {ref}`intro_bayesian`.
 
-**Gauss–Markov theorem.** Among all linear unbiased estimators, OLS achieves minimum variance — it is the Best Linear Unbiased Estimator (BLUE). This optimality can break down under high multicollinearity (when $\boldsymbol{\Phi}^T\boldsymbol{\Phi}$ is near-singular) or when some bias is acceptable in exchange for lower variance, motivating the regularised estimators of the next section.
+**Gauss–Markov theorem.** Among all linear unbiased estimators, OLS achieves minimum variance. In other words, it is the Best Linear Unbiased Estimator (BLUE). This optimality can break down under high multicollinearity (when $\boldsymbol{\Phi}^T\boldsymbol{\Phi}$ is near-singular) or when some bias is acceptable in exchange for lower variance, motivating the regularised estimators of the next section.
 
 (sec:ddm_regularization)=
 ### Regularisation
@@ -207,7 +207,7 @@ The gradient with respect to the weight matrix is $\nabla_{\mathbf{W}^{(\ell)}}\
 
 $$\boldsymbol{\theta}_{t+1} = \boldsymbol{\theta}_t - \eta_t \cdot \frac{1}{|\mathcal{B}|}\sum_{n \in \mathcal{B}} \nabla_{\boldsymbol{\theta}}\,\ell(y_n, f(\mathbf{x}_n;\boldsymbol{\theta}_t))$$
 
-Adaptive optimisers — Adam, RMSProp — maintain per-parameter step sizes and converge faster in practice. Regularisation of neural networks uses **weight decay** ($\ell_2$ penalty on $\boldsymbol{\theta}$), **dropout** (randomly zeroing activations during training, equivalent to an ensemble of thinned networks), and early stopping based on validation loss ({numref}`fig:ddm_nn_training`).
+Adaptive optimisers (Adam, RMSProp) maintain per-parameter step sizes and converge faster in practice. Regularisation of neural networks uses **weight decay** ($\ell_2$ penalty on $\boldsymbol{\theta}$), **dropout** (randomly zeroing activations during training, equivalent to an ensemble of thinned networks), and early stopping based on validation loss ({numref}`fig:ddm_nn_training`).
 
 ```{figure} figures/ddm_nn_training.png
 :name: fig:ddm_nn_training
@@ -215,12 +215,12 @@ Adaptive optimisers — Adam, RMSProp — maintain per-parameter step sizes and 
 Training and validation MSE for an MLP on a simulated regression task, without regularisation (left) and with $\ell_2$ weight decay (right). Without regularisation the model overfits: training loss falls while validation loss rises after an early minimum. Weight decay maintains a small gap between the two curves.
 ```
 
-Deep neural networks — including recurrent networks for sequential data and the Transformer architecture — build on these foundations and are covered in {ref}`generative_ai` in the context of language modelling and generative AI.
+Deep neural networks, including recurrent networks for sequential data and the Transformer architecture, build on these foundations and are covered in {ref}`generative_ai` in the context of language modelling and generative AI.
 
 (sec:ddm_unsupervised)=
 ## Unsupervised Learning
 
-Unsupervised learning addresses settings where no target label $y$ is available and the objective is to discover structure in the marginal distribution $p(\mathbf{x})$. The two main themes are **dimensionality reduction** — finding a low-dimensional representation that preserves information — and **clustering** — identifying groups or modes in $p(\mathbf{x})$.
+Unsupervised learning addresses settings where no target label $y$ is available and the objective is to discover structure in the marginal distribution $p(\mathbf{x})$. The two main themes are **dimensionality reduction** (finding a low-dimensional representation that preserves information) and **clustering** (identifying groups or modes in $p(\mathbf{x})$).
 
 (sec:ddm_pca)=
 ### Principal Component Analysis
@@ -248,7 +248,7 @@ PCA finds a linear subspace that best reconstructs the data. An **autoencoder** 
 
 $$\mathcal{L}(\phi, \psi) = \frac{1}{N}\sum_{n=1}^N \|\mathbf{x}_n - g_\psi(f_\phi(\mathbf{x}_n))\|^2$$
 
-by gradient descent through both encoder and decoder simultaneously. When encoder and decoder are restricted to affine maps and the bottleneck dimension is $M$, the optimal solution recovers the $M$-dimensional PCA subspace — autoencoders are therefore a strict generalisation of PCA.
+by gradient descent through both encoder and decoder simultaneously. When encoder and decoder are restricted to affine maps and the bottleneck dimension is $M$, the optimal solution recovers the $M$-dimensional PCA subspace. Autoencoders are therefore a strict generalisation of PCA.
 
 With nonlinear activations, the latent code $\mathbf{z}$ can capture curved manifolds and interactions between variables that a linear projection misses. For a yield curve with $D = 30$ maturities, for example, a nonlinear autoencoder with $M = 3$ latent dimensions can reconstruct shapes that lie far from any three-dimensional linear subspace, provided the yield curve moves tend to concentrate on a smooth manifold in $\mathbb{R}^{30}$.
 
@@ -258,7 +258,7 @@ $$\mathcal{L}_{\text{ELBO}}(\phi, \psi) = \mathbb{E}_{q_\phi(\mathbf{z}|\mathbf{
 
 The first term is the reconstruction likelihood; the second regularises the posterior toward the prior, encouraging a smooth and interpretable latent space. The ELBO is maximised using the **reparameterisation trick**: sample $\boldsymbol{\varepsilon} \sim \mathcal{N}(\mathbf{0}, \mathbf{I})$ and set $\mathbf{z} = \boldsymbol{\mu}_\phi(\mathbf{x}) + \boldsymbol{\sigma}_\phi(\mathbf{x}) \odot \boldsymbol{\varepsilon}$, making the gradient with respect to $\phi$ tractable.
 
-**Financial applications.** Autoencoders are used in finance wherever PCA's linearity is a binding constraint. Three recurring applications are: (i) **yield curve compression** — learning a 3–5 dimensional nonlinear representation of a 30-point yield curve for risk management; (ii) **covariance matrix estimation** — using the latent structure to denoise the sample covariance, reducing estimation error for large portfolios; and (iii) **factor hedging** — computing instrument sensitivities with respect to the latent factors by automatic differentiation through the decoder, giving nonlinear hedging coefficients that generalise the linear PCA hedge ({ref}`optimal_hedging`).
+**Financial applications.** Autoencoders are used in finance wherever PCA's linearity is a binding constraint. Three recurring applications are: (i) **yield curve compression**, learning a 3–5 dimensional nonlinear representation of a 30-point yield curve for risk management; (ii) **covariance matrix estimation**, using the latent structure to denoise the sample covariance, reducing estimation error for large portfolios; and (iii) **factor hedging**, computing instrument sensitivities with respect to the latent factors by automatic differentiation through the decoder, giving nonlinear hedging coefficients that generalise the linear PCA hedge ({ref}`optimal_hedging`).
 
 ```{figure} figures/ddm_autoencoder.png
 :name: fig:ddm_autoencoder
@@ -300,8 +300,8 @@ $$J = \sum_{k=1}^K \sum_{n \in C_k} \|\mathbf{x}_n - \boldsymbol{\mu}_k\|^2$$
 
 The standard algorithm alternates between two steps:
 
-- **Assignment:** $z_n = \arg\min_k\|\mathbf{x}_n - \boldsymbol{\mu}_k\|^2$ — assign each point to the nearest centroid.
-- **Update:** $\boldsymbol{\mu}_k = \frac{1}{|C_k|}\sum_{n \in C_k}\mathbf{x}_n$ — recompute centroids as cluster means.
+- **Assignment:** $z_n = \arg\min_k\|\mathbf{x}_n - \boldsymbol{\mu}_k\|^2$, which assigns each point to the nearest centroid.
+- **Update:** $\boldsymbol{\mu}_k = \frac{1}{|C_k|}\sum_{n \in C_k}\mathbf{x}_n$, which recomputes centroids as cluster means.
 
 Each step decreases $J$, guaranteeing convergence to a local minimum. $K$-means is a special case of the **EM algorithm** applied to a Gaussian mixture model (GMM) with equal, isotropic covariances and equal mixing weights: the E-step is a hard assignment of each point to the nearest component, and the M-step re-estimates the means. The soft-assignment GMM ({ref}`intro_bayesian`) replaces hard assignments with responsibilities $r_{nk} = p(z=k\mid\mathbf{x}_n)$ and also learns the covariance structure of each component, yielding a proper density model.
 
@@ -344,7 +344,7 @@ When the transition kernel $P$ is unknown, **model-free** methods learn $Q^*$ di
 
 $$Q(s_t, a_t) \leftarrow Q(s_t, a_t) + \alpha\bigl[r_t + \gamma\max_{a'}Q(s_{t+1}, a') - Q(s_t, a_t)\bigr]$$
 
-The bracketed term is the **temporal-difference (TD) error** between the current estimate and the one-step bootstrapped target. When $Q$ is represented by a neural network — the **deep Q-network** (DQN) — this approach scales to high-dimensional state spaces such as order book snapshots.
+The bracketed term is the **temporal-difference (TD) error** between the current estimate and the one-step bootstrapped target. When $Q$ is represented by a neural network (the **deep Q-network**, or DQN), this approach scales to high-dimensional state spaces such as order book snapshots.
 
 **Policy gradient** methods directly parameterise the policy $\pi_\theta$ and maximise $J(\theta) = \mathbb{E}_{\pi_\theta}[G_0]$ by gradient ascent. The **policy gradient theorem** provides an unbiased gradient estimator:
 
