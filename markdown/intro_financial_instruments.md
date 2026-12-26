@@ -399,7 +399,7 @@ The sensitivity of an option's price to its inputs is captured by the **Greeks**
 - **Vega** $\mathcal{V} = \partial C / \partial \sigma$: the sensitivity to changes in volatility. Options are long vega, so their value increases when volatility rises. Vega is largest for at-the-money options with long expiry.
 - **Rho** $\rho = \partial C / \partial r$: the sensitivity to the risk-free rate. Rho is typically small for short-dated options but more relevant for long-dated equity options or interest rate options.
 
-The fundamental result of Black-Scholes-Merton theory ({ref}`fair_price_estimation`) is that, under log-normal dynamics for the underlying, a delta-hedged option position earns or loses money at a rate proportional to $\frac{1}{2}\Gamma S^2(\sigma_{\text{realized}}^2 - \sigma_{\text{implied}}^2)$, that is, to the difference between realized and implied variance. This connection makes options the natural instrument for trading views on volatility.
+The fundamental result of Black-Scholes-Merton theory ({ref}`fair_price_estimation`) is that, under log-normal dynamics for the underlying, a delta-hedged option position earns or loses money at a rate proportional to $\frac{1}{2}\Gamma S^2(\sigma_{\text{realized}}^2 - \sigma_{\text{implied}}^2)$, where the term in parentheses is the difference between realized and implied variance. This connection makes options the natural instrument for trading views on volatility.
 
 #### Implied volatility and volatility surface
 
