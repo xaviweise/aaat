@@ -10,6 +10,62 @@ This appendix provides worked solutions to the exercises at the end of each chap
 
 ---
 
+## Financial Markets
+
+**Exercise 1: Liquidity buffer.**
+
+(a) For a large pool, the withdrawn fraction given the common shock is $W(Z) = \Phi\left(\frac{\Phi^{-1}(p)+\sqrt\rho\,Z}{\sqrt{1-\rho}}\right)$, which increases with $Z$. The event $W > b$ is therefore equivalent to $Z$ exceeding a threshold, and the $(1-\alpha)$ quantile of $W$ is $W(Z)$ evaluated at the $(1-\alpha)$ quantile of $Z$, that is, at $Z = \Phi^{-1}(1-\alpha)$. This gives the stated $b^*$.
+
+(b) $b^* = \Phi\left(\frac{-1.645 + 0.447 \times 2.326}{0.894}\right) = \Phi(-0.676) \approx 25.0\%$.
+
+(c) $P(W > 10\%) = \Phi\left(\frac{-1.645 + 0.894 \times 1.282}{0.447}\right) = \Phi(-1.115) \approx 13.2\%$.
+
+(d) An insured depositor has little reason to react to bad news about the bank or to the withdrawals of others, so insurance reduces $\rho$. As $\rho \to 0$ the required buffer tends to $p$. It can also reduce $p$ in periods of stress.
+
+---
+
+**Exercise 2: Liquidity versus capital.**
+
+(a) Interest income is $80 \times 5\% + 20 \times 2\% = 4.4$ and the cost of deposits is $90 \times 1.5\% = 1.35$. After €1 million of operating costs, the profit is $4.4 - 1.35 - 1 = 2.05$ million euros.
+
+(b) A default rate $d$ produces a loss of $80 \times 0.6 \times d = 48d$. The profit is zero at $d = 2.05/48 \approx 4.3\%$.
+
+(c) The capital is exhausted when the loss equals the profit plus the capital: $d = (2.05 + 10)/48 \approx 25.1\%$.
+
+(d) If depositors withdraw more than €20 million, the buffer runs out, although the bank is still solvent. It then has to sell loans quickly, probably at a discount. If the discount is larger than its capital, the liquidity problem becomes a solvency problem.
+
+---
+
+**Exercise 3: Lit market versus dark pool.**
+
+(a) The midpoint is €20.02 and the half-spread is €0.02, so the cost is $50{,}000 \times 0.02 = 1{,}000$ euros.
+
+(b) The 20,000 shares filled at the midpoint have no cost. The remaining 30,000 cost $30{,}000 \times 0.02 = 600$ euros. The expected saving is €400.
+
+(c) If the price rises by $\Delta$, the 30,000 remaining shares cost an additional $30{,}000\,\Delta$. The saving disappears at $\Delta = 400/30{,}000 \approx 0.013$ euros, about a third of the spread.
+
+(d) A buy order in a dark pool is left unfilled when there are more buyers than sellers, and that imbalance also pushes the price up. The investor therefore tends to be filled when the price is about to fall and to be left waiting when it is about to rise. This is a form of adverse selection.
+
+---
+
+**Exercise 4: Payment for order flow.**
+
+(a) The half-spread is 1 cent. The expected profit is $1 - 0.4 - 0.2 - 0.1 = 0.3$ cents per share.
+
+(b) At $1 - 0.4 - 0.2 = 0.4$ cents per share.
+
+(c) The client prefers the competitor, whose price is 0.15 cents better per share. The broker prefers the first wholesaler, which pays 0.15 cents more. Both cost the wholesaler the same 0.6 cents per share, so the only difference is who receives the money.
+
+(d) The ban removes the incentive described in (c). The risk is that the revenue is replaced by explicit commissions or by other forms of payment, so whether clients end up better off is an empirical question.
+
+---
+
+**Exercise 5: Choosing a market structure.**
+
+(a) The order is small, standardized, and uninformed. An exchange or a wholesaler that improves the quote are both reasonable, and information leakage is not a concern. (b) The bond is illiquid, so an order book would be almost empty. A request for quote to a few dealers uses their balance sheet, and limiting the number of dealers limits the leakage. An all-to-all RfQ can add counterparties. (c) The contract is standardized and very liquid: a central limit order book, with the order split over time if it is large relative to the visible depth. (d) The order is very large relative to the daily volume and leakage is the main concern. Dark pools with large-in-scale orders or a block trade negotiated with a dealer are preferable, possibly combined with a slow execution in the lit market.
+
+---
+
 ## Mechanics of Financial Instruments
 
 **Exercise 1 — Bond pricing and yield.**
