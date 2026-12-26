@@ -68,51 +68,75 @@ This appendix provides worked solutions to the exercises at the end of each chap
 
 ## Mechanics of Financial Instruments
 
-**Exercise 1 — Bond pricing and yield.**
+**Exercise 1: Bond pricing and yield.**
 
-(a) Annual coupon $C = 0.03 \times 1000 = 30$. Price at $y=4\%$:
+(a) The annual coupon is $C = 0.03 \times 1000 = 30$. The price at $y=4\%$ is
 
 $$P = \frac{30}{1.04} + \frac{30}{1.04^2} + \frac{30}{1.04^3} + \frac{30}{1.04^4} + \frac{1030}{1.04^5} = 955.48$$
 
-(b) At $y = 5\%$: $P' = 28.57 + 27.21 + 25.92 + 24.69 + 887.00 = 913.41$.
+(b) At $y = 5\%$, $P' = 28.57 + 27.21 + 25.92 + 24.68 + 807.03 = 913.41$.
 
-(c) Duration approximation (using $D_\text{mod} \approx 4.45$ from Exercise 2): $\Delta P \approx -4.45 \times 955.48 \times 0.01 = -42.52$. Actual change: $913.41 - 955.48 = -42.07$. The approximation captures about 99% of the move; the residual is convexity.
+(c) With $D_\text{mod} = 4.53$ from Exercise 2, $\Delta P \approx -4.53 \times 955.48 \times 0.01 = -43.27$. The actual change is $913.41 - 955.48 = -42.07$, so duration overestimates the fall and gives about 103% of it. The difference of $1.20$ is explained by convexity: with a convexity of $25.6$, the second-order term adds $\frac{1}{2} \times 25.6 \times 955.48 \times 0.01^2 = 1.22$.
 
-(d) A bond's cash flows are fixed. When yields rise, the present value of each cash flow falls, so the price falls. The longer the duration, the more sensitive the price.
-
----
-
-**Exercise 2 — Duration and DV01.**
-
-(a) Macaulay duration at $y = 4\%$:
-
-$$D_\text{mac} = \frac{1}{955.48}\left(\frac{1\cdot30}{1.04} + \frac{2\cdot30}{1.04^2} + \frac{3\cdot30}{1.04^3} + \frac{4\cdot30}{1.04^4} + \frac{5\cdot1030}{1.04^5}\right) = \frac{4,252}{955.48} \approx 4.45 \text{ years}$$
-
-(b) $D_\text{mod} = 4.45/1.04 = 4.28$.
-
-(c) $\text{DV01} = D_\text{mod} \times P \times 0.0001 = 4.28 \times 955.48 \times 0.0001 = \$0.409$ per €1,000 face. Approximated price change for $+100$ bp: $-4.08 \times 10 \times 0.01 = -\$40.9$. Actual (Ex.1): $-\$42.1$. Close.
-
-(d) Required offsetting DV01: $10{,}000 \times 0.409 \times 50 / 100 \approx \$2{,}045$ of DV01.
+(d) The cash flows of a bond are fixed. When yields rise, the present value of each cash flow falls, and so does the price. The longer the duration, the more sensitive the price.
 
 ---
 
-**Exercise 3 — Option payoffs and put-call parity.**
+**Exercise 2: Duration and DV01.**
 
-(a) $T = 0.25$. Put-call parity: $P = C - S_0 + Ke^{-rT} = 5.20 - 102 + 100 e^{-0.02 \times 0.25} = 5.20 - 102 + 99.50 = 2.70$.
+(a) The Macaulay duration at $y = 4\%$ is
 
-(b) Quoted put $P' = 2.80 > 2.70$: the put is overpriced. Arbitrage: sell the put, sell the bond (borrow $Ke^{-rT}$), buy the call, and buy the stock short. More precisely — sell put, buy call, short stock, invest $Ke^{-rT}$ at the risk-free rate. At $T$: call-put spread replicates the forward and the invested cash repays $K$.
+$$D_\text{mac} = \frac{1}{955.48}\left(\frac{1\cdot30}{1.04} + \frac{2\cdot30}{1.04^2} + \frac{3\cdot30}{1.04^3} + \frac{4\cdot30}{1.04^4} + \frac{5\cdot1030}{1.04^5}\right) = \frac{4{,}499.8}{955.48} = 4.71 \text{ years}$$
 
-(c) At $S_T = 95$: call expires worthless ($C_T = 0$); put you sold pays out $100 - 95 = 5$; short stock gains $102 - 95 = 7$; bond investment returns $100$. Net: $-5.20 + 2.80 + (102 - 95) - (100 - 99.50) = -5.20 + 2.80 + 7.00 - 0.50 = \$4.10$ profit at time $0$ + riskless position at $T$. The actual arbitrage profit is the initial mis-pricing $2.80 - 2.70 = \$0.10$ per share, risklessly locked in at inception.
+(b) $D_\text{mod} = 4.71/1.04 = 4.53$.
+
+(c) $\text{DV01} = D_\text{mod} \times P \times 0.0001 = 4.53 \times 955.48 \times 0.0001 = 0.433$ euros per 1,000 euros of face value. For an increase of 100 basis points, this gives a fall of about $43.3$ euros, compared with the actual fall of $42.1$ euros found in Exercise 1.
+
+(d) The position is equivalent to 10,000 bonds of 1,000 euros, so its DV01 is $10{,}000 \times 0.4327 = 4{,}327$ euros. The hedge needs the same DV01 with the opposite sign, whatever the size of the shift. A shift of 50 basis points would cost about $50 \times 4{,}327 \approx 216{,}000$ euros without the hedge.
 
 ---
 
-**Exercise 4 — Forward pricing.**
+**Exercise 3: Option payoffs and put-call parity.**
 
-(a) No-arbitrage forward: $F = (S_0 - D e^{-r t_D}) e^{rT}$ with $t_D = 1/12$, $T = 6/12 = 0.5$.
+(a) With $T = 0.25$, $P = C - S_0 + Ke^{-rT} = 5.20 - 102 + 100\, e^{-0.02 \times 0.25} = 5.20 - 102 + 99.50 = 2.70$.
 
-(b) $F = (50 - 1 \cdot e^{-0.03/12}) e^{0.03 \times 0.5} = (50 - 0.9975) \times 1.01511 = 49.0025 \times 1.01511 = \$49.74$.
+(b) The quoted put is overpriced. Sell the put at $2.80$ and replicate it at $2.70$: buy the call ($-5.20$), short the stock ($+102$), and lend $Ke^{-rT}$ at the risk-free rate ($-99.50$). The initial cash flow is $2.80 - 5.20 + 102 - 99.50 = 0.10$. At expiry the loan returns $100$ and there are two cases. If $S_T > 100$, the call pays $S_T - 100$ and the put expires worthless, so the total is $(S_T - 100) - S_T + 100 = 0$. If $S_T \leq 100$, the call expires worthless and the put costs $100 - S_T$, so the total is $-(100 - S_T) - S_T + 100 = 0$.
 
-(c) $F' = 51 > 49.74$: the forward is overpriced. Cash-and-carry: borrow $S_0 - De^{-rt_D} = 49.00$ today, buy the stock, enter a short forward. At $T=0.5$: receive $F'=51$ from the forward, repay loan $49.00 \times e^{0.03 \times 0.5} = 49.74$. Riskless profit: $51 - 49.74 = \$1.26$ per share.
+(c) At $S_T = 95$, the call pays $0$, the put costs $5$, buying back the stock costs $95$, and the loan returns $100$. The total is $0$, as in any other scenario. The profit is the $0.10$ per share received at inception, without risk.
+
+---
+
+**Exercise 4: Forward pricing.**
+
+(a) Buy the stock today and sell it forward. The present value of the dividend, $De^{-r t_D}$, can be deducted from the cost of the stock, and the rest has to be financed until $T$. The absence of arbitrage requires $F = (S_0 - D e^{-r t_D})\, e^{rT}$, with $t_D = 1/12$ and $T = 0.5$.
+
+(b) $F = (50 - e^{-0.03/12})\, e^{0.03 \times 0.5} = (50 - 0.9975) \times 1.01511 = 49.74$.
+
+(c) The forward is overpriced, so the arbitrage is a cash-and-carry. Sell the forward at $51$ and buy the stock for $50$, borrowing $0.9975$ for one month and $49.0025$ for six months. The dividend repays the first loan. At $T$, deliver the stock, receive $51$, and repay $49.0025 \times e^{0.03 \times 0.5} = 49.74$. The riskless profit is $51 - 49.74 = 1.26$ per share.
+
+---
+
+**Exercise 5: Covered interest parity.**
+
+(a) $F = 1.0800 \times \frac{1 + 0.045 \times 0.5}{1 + 0.025 \times 0.5} = 1.0907$. The swap points are $10{,}000 \times (1.0907 - 1.0800) \approx 107$.
+
+(b) The euro, because its interest rate is lower. The holder of euros gives up interest, and the forward premium compensates for it.
+
+(c) The forward undervalues the euro, so the investor buys euros forward. Borrow the equivalent of one million dollars in euros ($1{,}000{,}000/1.08 = 925{,}926$ euros), sell them spot, and lend the million dollars, which grows to $1{,}022{,}500$ dollars. The debt in euros grows to $925{,}926 \times 1.0125 = 937{,}500$ euros, which cost $937{,}500 \times 1.0850 = 1{,}017{,}188$ dollars with the forward. The profit is about $5{,}313$ dollars.
+
+(d) The bid-ask spread in the four transactions, the difference between borrowing and lending rates, the credit line used with the counterparty, and the capital that the bank has to hold against a larger balance sheet.
+
+---
+
+**Exercise 6: Principal-protected note.**
+
+(a) The zero-coupon bond costs $100\,e^{-0.03 \times 5} = 86.07$, so the budget is $13.93$ and the participation rate is $13.93/17.92 \approx 78\%$.
+
+(b) The budget falls to $11.93$ and the participation rate to about $67\%$.
+
+(c) Without fees, the investor receives $100 + 0.78 \times 30 \approx 123.3$ if the index ends at 130, and $100$ if it ends at 70.
+
+(d) The deposit would have grown to $100\,e^{0.15} = 116.2$. The protection is not free: its cost is the interest given up, and the principal is protected only in nominal terms, as long as the issuer does not default.
 
 ---
 
