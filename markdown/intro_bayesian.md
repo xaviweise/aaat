@@ -3,9 +3,9 @@
 
 ## Introduction 
 
-Probability theory, interpreted as a calculus for reasoning under uncertainty, is the common thread running through much of modern algorithmic trading and quantitative finance. This chapter develops the **Bayesian** perspective: one in which probabilities represent degrees of belief that are updated consistently as new evidence arrives. Starting from first principles—Cox's derivation of probability as an extension of logic—we build up a toolkit that spans statistical inference, machine learning, and sequential decision-making.
+Probability theory, interpreted as a calculus for reasoning under uncertainty, is the common thread running through much of modern algorithmic trading and quantitative finance. This chapter develops the **Bayesian** perspective: one in which probabilities represent degrees of belief that are updated consistently as new evidence arrives. Starting from first principles (Cox's derivation of probability as an extension of logic), we build up a toolkit that spans statistical inference, machine learning, and sequential decision-making.
 
-The chapter is organized as follows. The opening section establishes the foundations of Bayesian probability: Bayes' theorem, prior and posterior distributions, and methods for assigning prior probabilities when data is scarce. We then cover **Bayesian decision theory**, which links probabilistic beliefs to optimal actions via a loss function; this includes the connections between mean, median, and MAP estimators, and closes with **Thompson Sampling** as a principled strategy for exploration–exploitation in sequential decisions. The next sections address **Bayesian Machine Learning**: Bayesian learning and prediction, online updating, and model selection via Bayes factors. We then develop **Bayesian Linear Regression** in detail, including conjugate priors, the predictive distribution, and the connection to Gaussian Processes. The chapter continues with **Probabilistic Graphical Models** — Bayesian Networks and Markov Random Fields — which provide the language for {ref}`intro_causal` and {ref}`rfq_models`. It closes with **latent variable models** covering Gaussian Mixture Models, Hidden Markov Models, and the Kalman filter, with parameter estimation via the EM algorithm.
+The chapter is organized as follows. The opening section establishes the foundations of Bayesian probability: Bayes' theorem, prior and posterior distributions, and methods for assigning prior probabilities when data is scarce. We then cover **Bayesian decision theory**, which links probabilistic beliefs to optimal actions via a loss function; this includes the connections between mean, median, and MAP estimators, and closes with **Thompson Sampling** as a principled strategy for exploration–exploitation in sequential decisions. The next sections address **Bayesian Machine Learning**: Bayesian learning and prediction, online updating, and model selection via Bayes factors. We then develop **Bayesian Linear Regression** in detail, including conjugate priors, the predictive distribution, and the connection to Gaussian Processes. The chapter continues with **Probabilistic Graphical Models** (Bayesian Networks and Markov Random Fields), which provide the language for {ref}`intro_causal` and {ref}`rfq_models`. It closes with **latent variable models** covering Gaussian Mixture Models, Hidden Markov Models, and the Kalman filter, with parameter estimation via the EM algorithm.
 
 ## Bayesian probability
 
@@ -49,7 +49,7 @@ $$P(X) = \sum_Y P(X, Y) = \sum_Y P(X | Y) P(Y)$$
 
 by taking the continuum limit starting from a discrete and complete set of events. We leave it as an exercise for the interested reader.
 
-The work of Cox was continued by E.T. Jaynes, who would extensively work on the interpretation of probability as an extension of deductive logic, and tackle many of the controversial views on this interpretation—like the role of prior probabilities that we will discuss later on. Another typical criticism is its supposedly lack of objectivity  as a universal theory of knowledge, since degrees of belief are attached to individuals and therefore they lack the objectivity needed for consensual agreement on the validity of a proposition. As Jaynes points out, such subjectivity disappears if we introduce explicitly the set of information available to the observers: two rational observers with the same information available must agree on the degrees of belief assigned to a proposition, otherwise either they are not rational or they don't share the same information. We can formalize this by introducing the set of information available, $I$ into the definition of the probabilities, namely $P(X|I)$.
+The work of Cox was continued by E.T. Jaynes, who would extensively work on the interpretation of probability as an extension of deductive logic, and tackle many of the controversial views on this interpretation (like the role of prior probabilities, which we will discuss later on). Another typical criticism is its supposedly lack of objectivity  as a universal theory of knowledge, since degrees of belief are attached to individuals and therefore they lack the objectivity needed for consensual agreement on the validity of a proposition. As Jaynes points out, such subjectivity disappears if we introduce explicitly the set of information available to the observers: two rational observers with the same information available must agree on the degrees of belief assigned to a proposition, otherwise either they are not rational or they don't share the same information. We can formalize this by introducing the set of information available, $I$ into the definition of the probabilities, namely $P(X|I)$.
 
 ### Probability as an extension of logic 
 
@@ -275,7 +275,7 @@ A natural Bayesian approach to this trade-off is **Thompson Sampling** (also kno
 2. Choose the action that is optimal under the sampled parameters: $a^* = \arg\max_a \mathbb{E}[R | a, \theta_{\text{sampled}}]$.
 3. Execute action $a^*$, observe outcome, and update the posterior: $P(\theta | \mathcal{D}_{n+1}) \propto P(\text{outcome} | a^*, \theta) P(\theta | \mathcal{D}_n)$.
 
-**Exploitation** arises naturally because, most of the time, the sampled parameters will be close to the posterior mean — the current best estimate — and the optimal action under the mean is also the optimal action under a typical sample. **Exploration** arises because the posterior is not a point mass: occasionally the sampler will draw parameters from the tail of the posterior, temporarily favoring a less-tried action. As data accumulates and the posterior concentrates, exploration decays automatically without requiring a separate tuning schedule.
+**Exploitation** arises naturally because, most of the time, the sampled parameters will be close to the posterior mean (the current best estimate), and the optimal action under the mean is also the optimal action under a typical sample. **Exploration** arises because the posterior is not a point mass: occasionally the sampler will draw parameters from the tail of the posterior, temporarily favoring a less-tried action. As data accumulates and the posterior concentrates, exploration decays automatically without requiring a separate tuning schedule.
 
 **Application: Bayesian demand estimation.** In the dynamic pricing setting described in {ref}`rfq_models`, a dealer continuously estimates a demand curve $D(\delta; w) = Q e^{-w_1 \delta}$ from historical price–demand pairs $\mathcal{D}_n = \{(\delta_i, d_i)\}_{i=1}^n$. Using log-linearization ($\log d_i = \log Q - w_1 \delta_i + \varepsilon_i$) and a Gaussian prior $w \sim \mathcal{N}(w_0, \Lambda_0)$, the posterior remains Gaussian (see {numref}`Section %s <blr-section>`):
 
@@ -288,7 +288,7 @@ $$\delta^*_{\text{sampled}} = \arg\max_\delta \; \delta \cdot D(\delta; w_{\text
 
 where the last equality uses the closed-form solution for the exponential demand curve. The dealer quotes $\delta^*_{\text{sampled}}$, observes the client's response, and updates the posterior.
 
-As the posterior $\mathcal{N}(\mu_n, \Lambda_n)$ narrows with more data, the sampled weights concentrate around $\mu_n$ and Thompson Sampling converges to pure exploitation. The trade-off is thus controlled automatically by the posterior uncertainty — a principled alternative to heuristic $\epsilon$-greedy or UCB (Upper Confidence Bound) strategies. Thompson Sampling is known to achieve asymptotically optimal regret (the cumulative loss from not always choosing the best action) in a broad class of sequential decision problems, making it an attractive choice whenever the Bayesian model is well-specified.
+As the posterior $\mathcal{N}(\mu_n, \Lambda_n)$ narrows with more data, the sampled weights concentrate around $\mu_n$ and Thompson Sampling converges to pure exploitation. The trade-off is thus controlled automatically by the posterior uncertainty, which offers a principled alternative to heuristic $\epsilon$-greedy or UCB (Upper Confidence Bound) strategies. Thompson Sampling is known to achieve asymptotically optimal regret (the cumulative loss from not always choosing the best action) in a broad class of sequential decision problems, making it an attractive choice whenever the Bayesian model is well-specified.
 
 ### Example: estimating the probability of heads in a coin toss experiment
 
@@ -575,7 +575,7 @@ When data are generated by a single coin ($p = 0.3$), the Bayes factor grows ste
 Bayes factor $BF_{1,2}$ as a function of the number of observations when data are generated by a single coin ($H_1$, $p = 0.3$). Both the exact value and the BIC approximation grow well above the strong-evidence threshold of 10, correctly supporting $H_1$.
 ```
 
-When the data instead come from two alternating coins ($p_1 = 0.3$, $p_2 = 0.7$), the Bayes factor first exceeds 1 — reflecting the parsimony advantage of $H_1$ with little data — but then collapses as the growing evidence for two different bias levels overwhelmingly favors $H_2$:
+When the data instead come from two alternating coins ($p_1 = 0.3$, $p_2 = 0.7$), the Bayes factor first exceeds 1 (reflecting the parsimony advantage of $H_1$ with little data), but then collapses as the growing evidence for two different bias levels overwhelmingly favors $H_2$:
 
 ```{figure} figures/BML_bayes_factor_h2.png
 :name: fig:BML_bayes_factor_h2
@@ -591,7 +591,7 @@ The linear regression model is one of the most widely used in Machine Learning a
 
 ### Linear Regression Model
 
-As its name states, this is a regression model — the target is a continuous variable (possibly a vector) — where the relationship between the inputs $x_i$ and the target $y$ is linear. The model allows for a degree of misfitting between observations and the linear relationship by adding a noise term $\epsilon$:
+As its name states, this is a regression model (the target is a continuous variable, possibly a vector) where the relationship between the inputs $x_i$ and the target $y$ is linear. The model allows for a degree of misfitting between observations and the linear relationship by adding a noise term $\epsilon$:
 
 $$y = a + \sum_i b_i x_i + \epsilon, \quad \epsilon \sim \mathcal{N}(0, \sigma^2)$$
 
@@ -708,7 +708,7 @@ Any finite collection of such variables follows a multivariate Gaussian distribu
 
 $$E[f(\mathbf{x}_i) \mid D] = \mathbf{b}_N^t \mathbf{x}_i, \quad \text{cov}(f(\mathbf{x}_i), f(\mathbf{x}_j) \mid D) = (V_N)_{ij}\, x_i x_j + \sigma^2$$
 
-This is a specific instance of a **Gaussian process** — a collection of (potentially infinitely many) random variables such that the joint distribution of any finite subset is multivariate Gaussian:
+This is a specific instance of a **Gaussian process**, that is, a collection of (potentially infinitely many) random variables such that the joint distribution of any finite subset is multivariate Gaussian:
 
 $$f(x) \sim \mathcal{GP}(\boldsymbol{\mu}(x),\, k(x, x'))$$
 
@@ -720,7 +720,7 @@ Replacing the linear model with a non-linear feature map $\boldsymbol{\phi}(\mat
 
 $$k(x, x') = \sigma^2 + \boldsymbol{\phi}(\mathbf{x})^t V_N \boldsymbol{\phi}(\mathbf{x}')$$
 
-In modern Gaussian process modelling, the kernel is specified directly — encoding prior beliefs about the smoothness and structure of the function to be learnt — rather than derived from a basis expansion. A widely-used choice is the Radial Basis Function (RBF) kernel:
+In modern Gaussian process modelling, the kernel is specified directly (encoding prior beliefs about the smoothness and structure of the function to be learnt) rather than derived from a basis expansion. A widely-used choice is the Radial Basis Function (RBF) kernel:
 
 $$k(x, x') = \exp\!\left(-\gamma \| x - x' \|^2\right)$$
 
@@ -784,7 +784,7 @@ $$P(d, p, W) = P(d \mid p, W)\, P(p \mid W)\, P(W)$$
 Bayesian Network for demand-driven pricing. Demand $d$ is influenced by price $p$ and client wealth $W$; the observed pricing policy is also influenced by $W$, making it a confounder.
 ```
 
-#### Rules of Conditional Independence — d-Separation
+#### Rules of Conditional Independence: d-Separation
 
 A key benefit of the Bayesian Network structure is the ability to read off conditional independence relationships directly from the graph without specifying the distributions. Two nodes are *d-separated* given a conditioning set $Z$ if every path connecting them is blocked. Three structural patterns govern blocking:
 
@@ -808,7 +808,7 @@ $$P(d \mid p) = \sum_i P(d \mid p, W_i)\, P(W_i)$$
 
 This differs from the naive application of the law of total probability, which would use $P(W_i|p)$ rather than $P(W_i)$, conflating the pricing policy with the structural price elasticity.
 
-The d-separation rules discussed above are also the foundation of *causal inference*, which extends probabilistic graphical models to reason about the effect of active interventions rather than passive observations. This is a rich topic with important applications throughout the book — from demand modelling and pricing to strategy evaluation — and is covered in depth in the dedicated chapter {ref}`intro_causal`.
+The d-separation rules discussed above are also the foundation of *causal inference*, which extends probabilistic graphical models to reason about the effect of active interventions rather than passive observations. This is a rich topic with important applications throughout the book, from demand modelling and pricing to strategy evaluation, and is covered in depth in the dedicated chapter {ref}`intro_causal`.
 
 ## Latent variable models
 
@@ -1207,7 +1207,7 @@ From these estimators, we can easily verify that indeed they are of the form of 
 
 Let us now illustrate the algorithm in practice. We apply the *Good and Bad Data Model* (GBDM) to detect anomalies in the daily returns of BBVA stock. 
 
-The intuition behind GBDM is that, under normal market conditions, price returns approximately follow a Gaussian distribution, consistent with the Geometric Brownian Motion (GBM) model for stock prices first proposed by Samuelson. Yet, it is well established that financial markets can experience episodes of extreme stress in which returns deviate sharply from the predictions of GBM—for example, during the COVID-19 confinement, the Brexit referendum, or the first election of Donald Trump. The GBDM captures these empirical features by combining two components: a Gaussian distribution representing the *good* regime of normal market behavior, and a second Gaussian distribution accounting for the *bad* regime of stressed conditions. In this way, the model provides a simple but powerful generative framework for distinguishing between typical fluctuations and anomalous events in financial time series.
+The intuition behind GBDM is that, under normal market conditions, price returns approximately follow a Gaussian distribution, consistent with the Geometric Brownian Motion (GBM) model for stock prices first proposed by Samuelson. Yet, it is well established that financial markets can experience episodes of extreme stress in which returns deviate sharply from the predictions of GBM (for example, during the COVID-19 confinement, the Brexit referendum, or the first election of Donald Trump). The GBDM captures these empirical features by combining two components: a Gaussian distribution representing the *good* regime of normal market behavior, and a second Gaussian distribution accounting for the *bad* regime of stressed conditions. In this way, the model provides a simple but powerful generative framework for distinguishing between typical fluctuations and anomalous events in financial time series.
 
 Specifically, we consider a fixed 10-year window, compute daily returns, and fit the model to this time series using the Expectation–Maximization (EM) algorithm. For initialization, we set the mean of the historical returns as the common mean of both the good and bad data components. The standard deviation of the good data distribution is initialized with the historical standard deviation of returns, while the bad data distribution is initialized with twice this value. As a prior probability, we assume that 95% of observations belong to the good regime. Importantly, the final results are quite robust to these initialization choices, which suggests that the model reliably captures the distinction between normal and anomalous returns.
 
