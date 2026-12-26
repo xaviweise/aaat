@@ -72,6 +72,7 @@ project:
         - file: markdown/references.md
     - title: Notebooks
       children:
+        - file: notebooks/financial_markets.ipynb
         - file: notebooks/stochastic_calculus.ipynb
         - file: notebooks/bayesian_theory.ipynb
         - file: notebooks/market_microstructure.ipynb
