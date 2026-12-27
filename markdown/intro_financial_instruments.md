@@ -254,7 +254,7 @@ Duration provides a first-order approximation. The second-order correction, **co
 
 $$\Delta P \approx -\mathcal{D} \cdot P \cdot \Delta y + \frac{1}{2} \cdot \text{Convexity} \cdot P \cdot (\Delta y)^2$$
 
-Positive convexity means that a bond gains more than duration predicts when yields fall, and loses less than duration predicts when yields rise, which is a desirable property. {numref}`fig:ifi_bond_convexity` shows it for a 30-year bond. For an increase in yield of one percentage point, the price falls by 16.3%, compared with 18.4% according to duration and 16.1% with the convexity correction. For an increase of three points, the exact fall is 39.1%, and duration alone predicts 55.1%. The calculations are in the [Mechanics of Financial Instruments notebook](../notebooks/financial_instruments.ipynb).
+Positive convexity means that a bond gains more than duration predicts when yields fall, and loses less than duration predicts when yields rise, which is a desirable property. {numref}`fig:ifi_bond_convexity` shows it for a 30-year bond. For an increase in yield of one percentage point, the price falls by 16.3%, compared with 18.4% according to duration and 16.1% with the convexity correction. For an increase of three points, the exact fall is 39.1%, and duration alone predicts 55.1%.
 
 ```{figure} figures/ifi_bond_convexity.png
 ---
@@ -467,18 +467,18 @@ Hybrid and structured products combine features of multiple instruments to creat
 
 A structured note is a debt instrument issued by a financial institution that embeds one or more derivative payoffs within a bond-like wrapper. The issuer borrows at a spread to the risk-free rate and uses part of that spread (or accepts a below-market coupon) to purchase an embedded option, the payoff of which is passed on to the investor.
 
-The two archetypal designs are **principal-protected notes** and **principal-at-risk notes**. A principal-protected note guarantees the return of face value at maturity (via a zero-coupon bond) while allocating the remaining budget to call options on an underlying index. The investor receives a fraction of the rise of the index, the *participation rate*, which depends on market conditions. For a note of maturity $T$ issued at 100, with interest rate $r$ and an at-the-money call that costs $C$, the participation rate is
+The two archetypal designs are **principal-protected notes** and **principal-at-risk notes**. A principal-protected note guarantees the return of face value at maturity (via a zero-coupon bond) while allocating the remaining budget to call options on an underlying index.
 
-$$\alpha = \frac{100\,(1 - e^{-rT})}{C}$$
+The investor does not always receive the full rise of the index. {numref}`fig:ifi_ppn_construction` shows why, with a five-year note issued at 100. The issuer first buys the zero-coupon bond that will pay 100 at maturity. If interest rates are at 1%, this bond costs about 95, so only 5 are left for options. A five-year call on the index costs about 14, so the issuer can afford only about a third of a call per note, and the investor receives about a third of the rise of the index. This fraction is known as the *participation rate*. If interest rates are at 5%, the bond costs only 78 and the 22 that are left are enough to buy a whole call. This is why these products are less attractive when interest rates are low, or when volatility is high and options are expensive.
 
-With a maturity of five years, a volatility of 20%, and a dividend yield of 2%, it is about 100% when interest rates are at 5%, but only 34% when they are at 1% ({numref}`fig:ifi_ppn_participation`). When interest rates are low, issuers can only offer these products with low participation rates, longer maturities, or capped payoffs. The protection also depends on the issuer: the holders of notes issued by Lehman Brothers suffered large losses in 2008, whatever the terms of the note said.
+Nor is the principal free of risk, since its return depends on the solvency of the issuer: the holders of notes issued by Lehman Brothers suffered large losses in 2008, whatever the terms of the note said.
 
-```{figure} figures/ifi_ppn_participation.png
+```{figure} figures/ifi_ppn_construction.png
 ---
-width: 80%
-name: fig:ifi_ppn_participation
+width: 100%
+name: fig:ifi_ppn_construction
 ---
-Participation rate of a five-year principal-protected note as a function of the interest rate, for three levels of volatility of the index, with a dividend yield of 2% and before fees and issuer spread.
+A five-year principal-protected note. Left: how the issuer uses the 100 received, for three levels of interest rates. Right: amount received by the investor at maturity, compared with the index. Options are priced with a volatility of 20% and a dividend yield of 2%, before fees and issuer spread.
 ```
 
  A reverse convertible is a principal-at-risk structure: the investor receives an enhanced coupon, but if the underlying falls below a barrier, the principal is repaid in shares (or at a loss), effectively because the investor has sold a put option to the issuer.
