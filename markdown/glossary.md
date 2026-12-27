@@ -282,7 +282,7 @@ numbering: false
 
 **Self-excitation**: The property of a Hawkes process whereby past events increase the probability of future events; models order-flow clustering and volatility clustering. See {numref}`Section %s <sec:lob_order_arrival>`.
 
-**Sharpe ratio** ($S_a$): The ratio of expected excess return to volatility: $S_a = \mathbb{E}[R_a - R_b]/\sigma_a$; the primary risk-adjusted performance metric. See {ref}`algorithmic_trading`.
+**Sharpe ratio** ($S_a$): The ratio of the expected excess return to its volatility: $S_a = \mathbb{E}[R_a - R_b]/\sigma_a$; the primary risk-adjusted performance metric. See {ref}`algorithmic_trading`.
 
 **Smart order routing (SOR)**: An algorithm that automatically routes child orders across multiple trading venues to achieve best execution, minimising total cost by accounting for venue liquidity, fees, and latency. See {numref}`Section %s <sec:tact_sor>`.
 
