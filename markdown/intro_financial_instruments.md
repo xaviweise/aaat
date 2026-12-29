@@ -509,6 +509,14 @@ Hybrid securities occupy the boundary between debt and equity in the capital str
 
 **Preferred shares** rank between debt and common equity in the capital structure. They typically carry a fixed dividend that must be paid before any dividend is paid on common shares, but they rank behind all creditors in the event of liquidation. In *cumulative* preferred shares, unpaid dividends accumulate and must be paid later. Banks also issue preferred shares, but these must be *non-cumulative* to count as Additional Tier 1 (AT1) capital under Basel III. Preferred shares are common in private equity structures as well, where their seniority in distributions and liquidation preferences are negotiated contractually.
 
+## Summary
+
+Behind the variety of instruments in this chapter there are only a few ideas. The first is that the value of an instrument is the value today of its future cash flows, which depends on how certain they are and on the rate at which they are discounted. The second is that an instrument is a bundle of exposures to market risk factors: equity prices, interest rates, credit spreads, exchange rates, and volatility. A dealer does not hedge a bond or an option as such, but the risk factors behind it.
+
+The third idea is no-arbitrage. Forwards, futures, and swaps can be replicated with cash instruments and funding, so their prices follow from the cost of carry. Options are different, because their payoffs are nonlinear and their value depends on volatility. Hybrid and structured products combine these pieces, and the best way to understand them is to take them apart.
+
+These ideas return throughout the book. {ref}`stochastic_calculus` introduces the models for the dynamics of the risk factors, {ref}`fair_price_estimation` uses them to value instruments, and {ref}`optimal_hedging` deals with managing their risks. The next chapter, {ref}`algorithmic_trading`, moves from the instruments to the algorithms that trade them.
+
 ## Exercises
 
 1. **Bond pricing and yield.** A 5-year government bond has face value €1,000, annual coupon rate 3%, and yield to maturity (YTM) 4%. (a) Compute the bond price $P = \sum_{t=1}^{5} \frac{C}{(1+y)^t} + \frac{F}{(1+y)^5}$. (b) Recompute the price if the YTM rises to 5%. (c) What percentage of the price change is accounted for by the duration approximation $\Delta P \approx -D_{\text{mod}} \cdot P \cdot \Delta y$? (d) Explain intuitively why the bond price falls when yields rise.

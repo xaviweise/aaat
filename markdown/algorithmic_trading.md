@@ -625,6 +625,16 @@ Across all three jurisdictions, the regulatory philosophy governing algorithmic 
 
 For practitioners, these obligations translate into significant compliance costs and operational complexity. Testing environments, synchronized clocks, five-year data archives, and annual self-assessments represent substantial investments. At the same time, they align closely with the operational best practices that responsible algorithmic trading firms would adopt in any case, because the cost of failing to detect a misbehaving algorithm, as the Knight Capital episode demonstrated, can far exceed the cost of prevention.
 
+## Summary
+
+A trading algorithm automates one of three jobs: executing an order at a low cost, providing liquidity to others, or investing according to a signal. The job determines everything else in this chapter: the benchmark used to measure the algorithm, the data it needs, the speed required from the infrastructure, and the risks to control.
+
+Measuring the performance of an algorithm is as hard as designing it. A backtest cannot reproduce how the market would have reacted to our orders, and it flatters whoever tries enough variants. Simulated markets, tests out of sample, and a gradual release to production compensate for part of these limitations, but not for all of them.
+
+Automation has reduced trading costs in normal conditions, but it has also created new ways to fail. The Flash Crash and the losses of Knight Capital show how fast a feedback loop or a software error can grow, and explain why regulators require risk controls that act at the same speed as the algorithms.
+
+The rest of the book builds the models behind these algorithms. The next part covers the quantitative tools. Execution, market making, and investment then have their own parts, which start in {ref}`execution_fundamentals`, {ref}`market_making_fundamentals`, and {ref}`quant_investment_fundamentals`.
+
 ## Exercises
 
 1. **What counts as algorithmic trading?** Use the MiFID II definition and the 2026 clarification by ESMA to decide whether each of the following is algorithmic trading: (a) a program proposes the price and size of an order, and a trader presses a button to send it; (b) a trader sends a stop order that is implemented by the exchange itself; (c) a program on the trader's computer follows the market and moves the price of a stop-loss order; (d) an employee types 20 client orders, whose price and size have been decided by the clients, and a system only chooses the venue. In which cases does the activity look like high-frequency trading?
