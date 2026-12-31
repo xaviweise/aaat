@@ -140,6 +140,64 @@ $$D_\text{mac} = \frac{1}{955.48}\left(\frac{1\cdot30}{1.04} + \frac{2\cdot30}{1
 
 ---
 
+## Algorithmic Trading
+
+**Exercise 1: What counts as algorithmic trading?**
+
+(a) Yes. The algorithm determines parameters of the order, and the final confirmation by a human does not change this. (b) No. The order is part of the functionality of the exchange, and the trader has fixed its parameters. (c) Yes, although it is a very simple algorithm: it decides the price of the order without human intervention. (d) No. MiFID II excludes systems that are used only to route orders to one or more venues. None of them looks like high-frequency trading, which also requires low-latency infrastructure, no human intervention in individual orders, and high message rates.
+
+---
+
+**Exercise 2: Execution benchmarks.**
+
+(a) The fills are 49.98, 49.78, and 49.68, so the average is $(3 \times 49.98 + 2 \times 49.78 + 49.68)/6 \approx 49.863$.
+
+(b) For a sell order, $s = -1$. Against the decision price of 50.10, the slippage is $10^4 \times (50.10 - 49.863)/50.10 \approx 47.2$ basis points. The TWAP is 49.833, so the slippage is $-6.0$. The VWAP is $(50.00 + 49.80 + 2 \times 49.70)/4 = 49.80$, so the slippage is $-12.7$. The negative signs mean that the algorithm did better than these benchmarks.
+
+(c) Not by itself. The algorithm sold half of the order in the first interval, and the price fell afterwards. Any front-loaded schedule beats TWAP and VWAP when the price moves against the order, and does worse when it moves in favor. One order cannot distinguish skill from luck. It would be necessary to compare many orders, taking into account the direction of the market.
+
+---
+
+**Exercise 3: The best of many backtests.**
+
+(a) The standard error is approximately $1/\sqrt{4} = 0.5$, so the Sharpe ratio is $1.6/0.5 = 3.2$ standard errors above zero.
+
+(b) $\Phi^{-1}(1 - 1/200) \approx 2.576$ and $\Phi^{-1}(1 - 1/(200e)) \approx 2.904$. The expected maximum is $(0.4228 \times 2.576 + 0.5772 \times 2.904)/2 \approx 1.38$. The result of 1.6 is only slightly better than what chance alone would produce.
+
+(c) $T = (2.766/0.5)^2 \approx 30.6$ years.
+
+(d) Too severe. If the variants are strongly correlated, the effective number of independent trials is much lower than 200, and so is the expected maximum.
+
+---
+
+**Exercise 4: Adjusted prices.**
+
+(a) With raw prices, the return is $78.78/80 - 1 \approx -1.5\%$. The adjustment factor is $A = 78/80 = 0.975$ and the adjusted previous close is 78, so the return is $78.78/78 - 1 = 1.0\%$. The investor earned money, and the raw series shows a loss.
+
+(b) With raw prices, $100/80 - 1 = 25\%$. With the additive adjustment, the prices of the expiring contract are shifted by $+4$, and the return is $104/84 - 1 \approx 23.8\%$. With the multiplicative adjustment, they are multiplied by $1.04$, and the return is $104/83.2 - 1 = 25\%$, the correct one.
+
+(c) The additive one, because it preserves price differences. The P&L of one contract over the year is 20 points both in reality and in the adjusted series, while the multiplicative series gives 20.8.
+
+---
+
+**Exercise 5: A program that chases its own volume.**
+
+(a) $h = 1/0.12 - 1 \approx 7.3$.
+
+(b) $m = 0.12 \times 6 = 0.72$, so the volume converges to $5{,}000/0.28 \approx 17{,}857$ contracts per minute and the program sells $0.12 \times 17{,}857 \approx 2{,}143$. A trader who ignores the feedback expects $0.12 \times 5{,}000 = 600$ per minute. The program is 3.6 times faster.
+
+(c) Not completely. The relevant volume becomes $V_0 + h\,n_t$, so $m = \phi h$ and the critical value rises only to $h = 1/0.12 \approx 8.3$. The program still reacts to the trades between intermediaries that its own sales provoke, and cannot tell them apart from the rest.
+
+(d) A maximum number of contracts per minute, a limit on price (for instance, stopping if the price falls more than a given percentage), or a minimum execution time. Any of the first two breaks the feedback, and the third is equivalent to a limit on the average pace.
+
+---
+
+**Exercise 6: Designing controls.**
+
+There are several valid answers. A throttle on repeated executions would have acted first: 212 customer orders generated millions of child orders, so the router was executing the same orders again and again. A limit on the number of messages would have detected the same anomaly. A maximum position or order volume for the firm would have stopped the accumulation of shares. Real-time alerts would have shown it to the staff within seconds. A kill switch depends on somebody understanding what is happening and deciding to use it. In 45 minutes the firm did not identify the cause, which is why automatic controls must act before a human does.
+
+---
+
 ## Market Microstructure
 
 **Exercise 1 — Roll estimator.**
